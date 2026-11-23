@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://ddrhfue64346a"]
+
+[ext_resource type="Script" uid="uid://bmhc37xd4627i" path="res://projectile_class.gd" id="1_mflbl"]
+[ext_resource type="Script" uid="uid://hkbrp2xyemv6" path="res://explosion_class.gd" id="2_o361s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mflbl"]
+radius = 3.5
+
+[sub_resource type="Gradient" id="Gradient_mflbl"]
+colors = PackedColorArray(0, 0, 0, 0, 0.9137255, 1, 0.5372549, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_o361s"]
+gradient = SubResource("Gradient_mflbl")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o361s"]
+radius = 5.0
+
+[node name="CapBullet" type="RigidBody2D" unique_id=1949552945 node_paths=PackedStringArray("CollisionExplosion")]
+collision_layer = 4
+collision_mask = 3
+contact_monitor = true
+max_contacts_reported = 10
+script = ExtResource("1_mflbl")
+CollisionExplosion = NodePath("")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517380716]
+shape = SubResource("CircleShape2D_mflbl")
+debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
+
+[node name="VisualRoot" type="Node2D" parent="." unique_id=1122685903]
+
+[node name="Sprite2D" type="Sprite2D" parent="VisualRoot" unique_id=493130700]
+position = Vector2(-26, 0)
+scale = Vector2(0.925, 0.1)
+texture = SubResource("GradientTexture2D_o361s")
+
+[node name="Explosion" type="StaticBody2D" parent="." unique_id=876610602]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("2_o361s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=1526595495]
+shape = SubResource("CircleShape2D_o361s")
+disabled = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="mouse_shape_entered" from="Explosion" to="Explosion" method="_on_mouse_shape_entered"]
