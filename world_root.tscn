@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ba0sbvhpvf4m5" path="res://game_controller.gd" id="1_0pku2"]
 [ext_resource type="PackedScene" uid="uid://dbyw2blmw0qnf" path="res://ship_root.tscn" id="1_fo4su"]
 [ext_resource type="PackedScene" uid="uid://ddrhfue64346a" path="res://cap_bullet.tscn" id="3_3sann"]
+[ext_resource type="Script" uid="uid://j1bu22ymwcx" path="res://game_rigidbody.gd" id="3_8dww3"]
 [ext_resource type="Script" uid="uid://b4jxv6uaeiexr" path="res://ui_root.gd" id="4_bpw3s"]
 [ext_resource type="PackedScene" uid="uid://sftqawobatpw" path="res://projectile_ui_container.tscn" id="5_8dww3"]
 
@@ -28,7 +29,7 @@ gradient = SubResource("Gradient_3sann")
 fill_from = Vector2(0, 1)
 fill_to = Vector2(0.5, 0)
 
-[node name="WorldRoot" type="Node2D" unique_id=1104468223 node_paths=PackedStringArray("SELECTED_LOADOUT")]
+[node name="GameController" type="Node2D" unique_id=1104468223 node_paths=PackedStringArray("SELECTED_LOADOUT")]
 script = ExtResource("1_0pku2")
 SELECTED_LOADOUT = [null, null, null, null, null]
 
@@ -50,6 +51,7 @@ shape = SubResource("RectangleShape2D_xuhna")
 position = Vector2(-352, -180)
 collision_layer = 2
 collision_mask = 3
+script = ExtResource("3_8dww3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlanetRoot/Wall" unique_id=1222498093]
 shape = SubResource("RectangleShape2D_0pku2")
@@ -114,7 +116,6 @@ texture = SubResource("GradientTexture2D_xuhna")
 
 [node name="CapBullet" parent="." unique_id=1153932015 instance=ExtResource("3_3sann")]
 position = Vector2(740, 244)
-Force = 25.0
 
 [node name="UI_Root" type="Control" parent="." unique_id=1003115678]
 layout_mode = 3

@@ -51,7 +51,13 @@ func _on_body_shape_entered(body_rid: RID, Body : Node, body_shape_index: int, l
 	self.Collisions += 1
 	
 	if self.Collisions >= CollisionLimit:
+		if CollisionExplosion:
+			CollisionExplosion.Active = true
+			self.call_deferred("_situate_explosion")
 		self.queue_free()
+
+func _situate_explosion():
+	CollisionExplosion.reparent(GameController.This, true)
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
