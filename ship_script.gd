@@ -5,6 +5,8 @@ extends Node2D
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
 var MousePos : Vector2 = Vector2.ZERO
+var MouseIsOnButton : bool = false
+
 @onready var CanonRoot = $ShipBody/CanonRoot
 @onready var BarrelRoot : Node2D = $ShipBody/CanonRoot/BarrelRoot
 @onready var barrel_sprite_2d: Sprite2D = $ShipBody/CanonRoot/BarrelRoot/BarrelSprite2D
@@ -22,7 +24,8 @@ func _process(DT : float) -> void:
 func _input(event):
 	if event is InputEventMouseButton:
 		#print("Mouse Click/Unclick at: ", event.position)
-		_on_clicked()
+		if event.pressed:
+			_on_clicked()
 	elif event is InputEventMouseMotion:
 		MousePos = event.position
 		#print("Mouse Motion at: ", event.position)

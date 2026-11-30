@@ -13,7 +13,7 @@ colors = PackedColorArray(0, 0, 0, 0, 0.9137255, 1, 0.5372549, 1)
 gradient = SubResource("Gradient_mflbl")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o361s"]
-radius = 5.0
+radius = 44.17
 
 [node name="CapBullet" type="RigidBody2D" unique_id=1949552945 node_paths=PackedStringArray("CollisionExplosion")]
 collision_layer = 4
@@ -21,7 +21,7 @@ collision_mask = 3
 contact_monitor = true
 max_contacts_reported = 10
 script = ExtResource("1_mflbl")
-CollisionExplosion = NodePath("")
+CollisionExplosion = NodePath("Explosion")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517380716]
 shape = SubResource("CircleShape2D_mflbl")
@@ -38,6 +38,7 @@ texture = SubResource("GradientTexture2D_o361s")
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("2_o361s")
+Force = 20.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=1526595495]
 shape = SubResource("CircleShape2D_o361s")

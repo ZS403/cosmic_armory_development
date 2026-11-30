@@ -7,9 +7,12 @@ class_name Projectile
 
 @onready var VisualRoot : Node2D = $VisualRoot
 
+@export var Weight : float = 1.0
 @export var GravityInfluence : float = 1.0
+
 @export var InitialVelocity : Vector2 = Vector2.ZERO
 @export var CollisionExplosion : Explosion
+@export var CollisionLimit : int = 1
 
 var CurrentFrameVelocity : Vector2 = Vector2.ZERO
 var Collisions : int = 0
@@ -20,12 +23,10 @@ var LastFramePosition : Vector2 = Vector2.ZERO
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
-	pass
+	self.mass = Weight
+	self.gravity_scale = GravityInfluence
 
-## Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
 	pass

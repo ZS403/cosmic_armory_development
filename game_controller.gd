@@ -6,6 +6,8 @@ static var This = null
 static var CurrentGravity = 30.0
 @onready var ship_root: Node2D = $ShipRoot
 
+@export var SELECTED_LOADOUT : Array[Projectile] = []
+
 enum PRIMARY_GAME_STAGES {
 	LOADING,
 	MENUS,
