@@ -23,9 +23,7 @@ var HOVERING_CONTAINER : CapsuleContainer = null;
 
 func _ready() -> void:
 	GUIController.This = self
-	pass # Replace with function body.
 
 func _process(delta: float) -> void:
 	if HOVERING_CONTAINER:
 		GameController.This.MouseIsOnButton = true
-	pass

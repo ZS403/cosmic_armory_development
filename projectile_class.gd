@@ -9,6 +9,7 @@ class_name Projectile
 
 @export var Weight : float = 1.0
 @export var GravityInfluence : float = 1.0
+@export var Force : float
 
 @export var InitialVelocity : Vector2 = Vector2.ZERO
 @export var CollisionExplosion : Explosion
@@ -28,7 +29,6 @@ func _ready() -> void:
 	self.gravity_scale = GravityInfluence
 
 func _process(delta: float) -> void:
-	
 	pass
 
 func _physics_process(DT : float) -> void:
@@ -41,10 +41,13 @@ func _physics_process(DT : float) -> void:
 	
 	LastFramePosition = self.global_position
 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+
 func _on_body_shape_entered(body_rid: RID, Body : Node, body_shape_index: int, local_shape_index: int) -> void:
 	print(Body.name)
-	
-	pass 
+	if Body is RigidBody2D: Body.apply_impulse(CurrentFrameVelocity.normalized() * Force, self.global_position)
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -60,5 +63,4 @@ func _super_on_physics_process(DT : float):
 	pass
 
 func _super_on_collision(Body : Node):
-	print("COLLIDED !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 	pass
