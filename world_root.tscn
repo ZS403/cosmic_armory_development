@@ -132,17 +132,17 @@ offset_bottom = 156.0
 [node name="RegularFireContainer" parent="UI_Root/HFlowContainer" unique_id=187374617 instance=ExtResource("5_8dww3")]
 layout_mode = 2
 
-[node name="ProjectileContainer2" parent="UI_Root/HFlowContainer" unique_id=1937876105 instance=ExtResource("5_8dww3")]
+[node name="ProjectileContainer1" parent="UI_Root/HFlowContainer" unique_id=1937876105 instance=ExtResource("5_8dww3")]
 layout_mode = 2
 
-[node name="ProjectileContainer3" parent="UI_Root/HFlowContainer" unique_id=323486235 instance=ExtResource("5_8dww3")]
+[node name="ProjectileContainer2" parent="UI_Root/HFlowContainer" unique_id=323486235 instance=ExtResource("5_8dww3")]
 layout_mode = 2
 
-[node name="ProjectileContainer4" parent="UI_Root/HFlowContainer" unique_id=1378761040 instance=ExtResource("5_8dww3")]
+[node name="ProjectileContainer3" parent="UI_Root/HFlowContainer" unique_id=1378761040 instance=ExtResource("5_8dww3")]
 layout_mode = 2
 
-[node name="ProjectileContainer5" parent="UI_Root/HFlowContainer" unique_id=586059283 instance=ExtResource("5_8dww3")]
+[node name="ProjectileContainer4" parent="UI_Root/HFlowContainer" unique_id=586059283 instance=ExtResource("5_8dww3")]
 layout_mode = 2
 
-[node name="ProjectileContainer6" parent="UI_Root/HFlowContainer" unique_id=13779589 instance=ExtResource("5_8dww3")]
+[node name="ProjectileContainer5" parent="UI_Root/HFlowContainer" unique_id=13779589 instance=ExtResource("5_8dww3")]
 layout_mode = 2

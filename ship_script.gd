@@ -5,7 +5,6 @@ extends Node2D
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
 var MousePos : Vector2 = Vector2.ZERO
-var MouseIsOnButton : bool = false
 
 @onready var CanonRoot = $ShipBody/CanonRoot
 @onready var BarrelRoot : Node2D = $ShipBody/CanonRoot/BarrelRoot

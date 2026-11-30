@@ -248,10 +248,8 @@ layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5s0m3")
 
 [node name="Button" type="Button" parent="." unique_id=1769973705]
-visible = false
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
-toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_xok3q")
 text = "BUTTON"
@@ -259,4 +257,5 @@ text = "BUTTON"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=643983933]
 libraries/ = SubResource("AnimationLibrary_co678")
 
-[connection signal="toggled" from="Button" to="." method="_on_button_toggled"]
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
