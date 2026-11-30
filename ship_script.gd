@@ -40,8 +40,13 @@ var BarrelShotOffset = -45
 var CurrentBarrelInsetPosition = 0
 
 func _process_barrel_aiming(DT):
+	var LookingAt = MousePos
+	
+	if GameController.This.MouseIsOnButton:
+		LookingAt = BarrelRoot.global_position + Vector2(250, 250)
+	
 	var BarrelTrans : Transform2D = BarrelRoot.global_transform
-	var RotatedTrans = BarrelTrans.looking_at(MousePos).get_rotation()
+	var RotatedTrans = BarrelTrans.looking_at(LookingAt).get_rotation()
 	
 	var LerpedRotation = lerp(BarrelRoot.rotation, RotatedTrans, DT * 10.0)
 	BarrelRoot.rotation = LerpedRotation

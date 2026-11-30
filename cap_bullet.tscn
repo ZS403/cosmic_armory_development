@@ -39,8 +39,8 @@ texture = SubResource("GradientTexture2D_o361s")
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("2_o361s")
-Duration = 0.298
-Force = 45.0
+Duration = 0.043
+Force = 1.26
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=1526595495]
 shape = SubResource("CircleShape2D_o361s")

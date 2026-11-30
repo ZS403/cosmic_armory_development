@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ba0sbvhpvf4m5" path="res://game_controller.gd" id="1_0pku2"]
 [ext_resource type="PackedScene" uid="uid://dbyw2blmw0qnf" path="res://ship_root.tscn" id="1_fo4su"]
 [ext_resource type="PackedScene" uid="uid://ddrhfue64346a" path="res://cap_bullet.tscn" id="3_3sann"]
-[ext_resource type="Script" uid="uid://j1bu22ymwcx" path="res://game_rigidbody.gd" id="3_8dww3"]
+[ext_resource type="PackedScene" uid="uid://bdt2563g14755" path="res://WallObject1.tscn" id="3_8dww3"]
 [ext_resource type="Script" uid="uid://b4jxv6uaeiexr" path="res://ui_root.gd" id="4_bpw3s"]
 [ext_resource type="PackedScene" uid="uid://sftqawobatpw" path="res://projectile_ui_container.tscn" id="5_8dww3"]
 
@@ -17,17 +17,6 @@ height = 196
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xuhna"]
 size = Vector2(1340, 196)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0pku2"]
-size = Vector2(20, 156)
-
-[sub_resource type="Gradient" id="Gradient_3sann"]
-colors = PackedColorArray(0.23031491, 0.23031494, 0.23031494, 1, 0.07683582, 0.07683582, 0.07683582, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_xuhna"]
-gradient = SubResource("Gradient_3sann")
-fill_from = Vector2(0, 1)
-fill_to = Vector2(0.5, 0)
 
 [node name="GameController" type="Node2D" unique_id=1104468223 node_paths=PackedStringArray("SELECTED_LOADOUT")]
 script = ExtResource("1_0pku2")
@@ -47,72 +36,21 @@ texture = SubResource("GradientTexture2D_3sann")
 position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_xuhna")
 
-[node name="Wall" type="RigidBody2D" parent="PlanetRoot" unique_id=2033525536]
+[node name="Wall" parent="PlanetRoot" unique_id=429086308 instance=ExtResource("3_8dww3")]
 position = Vector2(-352, -180)
-collision_layer = 2
-collision_mask = 3
-script = ExtResource("3_8dww3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanetRoot/Wall" unique_id=1222498093]
-shape = SubResource("RectangleShape2D_0pku2")
-debug_color = Color(0.4482211, 0.59703106, 0, 0.41960785)
+[node name="Wall5" parent="PlanetRoot" unique_id=1220742781 instance=ExtResource("3_8dww3")]
+position = Vector2(-352, -300)
+rotation = 1.4381514
 
-[node name="Sprite2D" type="Sprite2D" parent="PlanetRoot/Wall" unique_id=949794635]
-scale = Vector2(0.325, 2.425)
-texture = SubResource("GradientTexture2D_xuhna")
+[node name="Wall2" parent="PlanetRoot" unique_id=1505651334 instance=ExtResource("3_8dww3")]
+position = Vector2(-327.215, -180)
 
-[node name="Wall2" type="RigidBody2D" parent="PlanetRoot" unique_id=1103457874]
-position = Vector2(-322, -178)
-collision_layer = 2
-collision_mask = 3
+[node name="Wall3" parent="PlanetRoot" unique_id=829213233 instance=ExtResource("3_8dww3")]
+position = Vector2(-301.75, -180)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanetRoot/Wall2" unique_id=126545626]
-shape = SubResource("RectangleShape2D_0pku2")
-debug_color = Color(0.4482211, 0.59703106, 0, 0.41960785)
-
-[node name="Sprite2D" type="Sprite2D" parent="PlanetRoot/Wall2" unique_id=1673938618]
-scale = Vector2(0.325, 2.425)
-texture = SubResource("GradientTexture2D_xuhna")
-
-[node name="Wall3" type="RigidBody2D" parent="PlanetRoot" unique_id=1068790080]
-position = Vector2(-291, -182)
-collision_layer = 2
-collision_mask = 3
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanetRoot/Wall3" unique_id=2141460258]
-shape = SubResource("RectangleShape2D_0pku2")
-debug_color = Color(0.4482211, 0.59703106, 0, 0.41960785)
-
-[node name="Sprite2D" type="Sprite2D" parent="PlanetRoot/Wall3" unique_id=1745508858]
-scale = Vector2(0.325, 2.425)
-texture = SubResource("GradientTexture2D_xuhna")
-
-[node name="Wall5" type="RigidBody2D" parent="PlanetRoot" unique_id=734998845]
-position = Vector2(-253, -180)
-collision_layer = 2
-collision_mask = 3
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanetRoot/Wall5" unique_id=500431353]
-shape = SubResource("RectangleShape2D_0pku2")
-debug_color = Color(0.4482211, 0.59703106, 0, 0.41960785)
-
-[node name="Sprite2D" type="Sprite2D" parent="PlanetRoot/Wall5" unique_id=322488247]
-scale = Vector2(0.325, 2.425)
-texture = SubResource("GradientTexture2D_xuhna")
-
-[node name="Wall4" type="RigidBody2D" parent="PlanetRoot" unique_id=75209606]
-position = Vector2(-345, -278)
-rotation = -1.5899949
-collision_layer = 2
-collision_mask = 3
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanetRoot/Wall4" unique_id=1358782108]
-shape = SubResource("RectangleShape2D_0pku2")
-debug_color = Color(0.4482211, 0.59703106, 0, 0.41960785)
-
-[node name="Sprite2D" type="Sprite2D" parent="PlanetRoot/Wall4" unique_id=1758027609]
-scale = Vector2(0.325, 2.425)
-texture = SubResource("GradientTexture2D_xuhna")
+[node name="Wall4" parent="PlanetRoot" unique_id=1314314930 instance=ExtResource("3_8dww3")]
+position = Vector2(-377.055, -180)
 
 [node name="CapBullet" parent="." unique_id=1153932015 instance=ExtResource("3_3sann")]
 position = Vector2(740, 244)

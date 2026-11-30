@@ -1,6 +1,10 @@
 extends Control
 class_name GUIController
 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+
 static var This = null
 
 @onready var RegularFireContainer: CapsuleContainer = $HFlowContainer/RegularFireContainer
@@ -10,6 +14,10 @@ static var This = null
 @onready var projectile_container_4: CapsuleContainer = $HFlowContainer/ProjectileContainer4
 @onready var projectile_container_5: CapsuleContainer = $HFlowContainer/ProjectileContainer5
 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+
 var PROJECTILE_CONTAINERS : Array[CapsuleContainer] = [
 	RegularFireContainer, 
 	projectile_container_1,
@@ -18,8 +26,12 @@ var PROJECTILE_CONTAINERS : Array[CapsuleContainer] = [
 	projectile_container_4,
 	projectile_container_5]
 
-var SELECTED_CONTAINER : CapsuleContainer = null;
-var HOVERING_CONTAINER : CapsuleContainer = null;
+@export var SELECTED_CONTAINER : CapsuleContainer = null
+@export var HOVERING_CONTAINER : CapsuleContainer = null
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
 func _ready() -> void:
 	GUIController.This = self
@@ -27,3 +39,5 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if HOVERING_CONTAINER:
 		GameController.This.MouseIsOnButton = true
+	else:
+		GameController.This.MouseIsOnButton = false
