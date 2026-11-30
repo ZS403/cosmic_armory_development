@@ -21,7 +21,7 @@ collision_mask = 3
 contact_monitor = true
 max_contacts_reported = 10
 script = ExtResource("1_mflbl")
-CollisionExplosion = NodePath("Explosion")
+CollisionExplosion = NodePath("")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517380716]
 shape = SubResource("CircleShape2D_mflbl")
@@ -34,7 +34,7 @@ position = Vector2(-26, 0)
 scale = Vector2(0.925, 0.1)
 texture = SubResource("GradientTexture2D_o361s")
 
-[node name="Explosion" type="StaticBody2D" parent="." unique_id=876610602]
+[node name="Explosion" type="Area2D" parent="." unique_id=1341019732]
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("2_o361s")
@@ -46,4 +46,5 @@ disabled = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
-[connection signal="mouse_shape_entered" from="Explosion" to="Explosion" method="_on_mouse_shape_entered"]
+[connection signal="body_entered" from="Explosion" to="Explosion" method="_on_body_entered"]
+[connection signal="body_exited" from="Explosion" to="Explosion" method="_on_body_exited"]

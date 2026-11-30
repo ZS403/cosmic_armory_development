@@ -99,7 +99,7 @@ scale = Vector2(0.325, 2.425)
 texture = SubResource("GradientTexture2D_xuhna")
 
 [node name="Wall4" type="RigidBody2D" parent="PlanetRoot" unique_id=75209606]
-position = Vector2(-306, -370)
+position = Vector2(-345, -278)
 rotation = -1.5899949
 collision_layer = 2
 collision_mask = 3
@@ -113,7 +113,8 @@ scale = Vector2(0.325, 2.425)
 texture = SubResource("GradientTexture2D_xuhna")
 
 [node name="CapBullet" parent="." unique_id=1153932015 instance=ExtResource("3_3sann")]
-position = Vector2(568, 244)
+position = Vector2(740, 244)
+Force = 25.0
 
 [node name="UI_Root" type="Control" parent="." unique_id=1003115678]
 layout_mode = 3
