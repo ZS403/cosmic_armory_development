@@ -20,7 +20,17 @@ border_width_bottom = 10
 border_color = Color(0.37938496, 0.34853387, 0.33311626, 1)
 border_blend = true
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_xok3q"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ngltu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a6ebd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jrknt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l7ach"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yxw34"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_t4sea"]
 
 [sub_resource type="Animation" id="Animation_5s0m3"]
 length = 0.001
@@ -119,6 +129,58 @@ tracks/7/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(100, 100)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Panel2:theme_override_styles/panel:bg_color")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.1584723, 0.15847233, 0.1584723, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_co678"]
+resource_name = "button_hovered"
+length = 0.101
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 0.15389317),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.015, 1.015)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel2:theme_override_styles/panel:bg_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.1584723, 0.15847233, 0.1584723, 1), Color(0.09998604, 0.099985994, 0.09998598, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_wsajk"]
@@ -224,6 +286,7 @@ tracks/7/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_co678"]
 _data = {
 &"RESET": SubResource("Animation_5s0m3"),
+&"button_hovered": SubResource("Animation_co678"),
 &"button_pressed": SubResource("Animation_wsajk")
 }
 
@@ -250,9 +313,16 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_5s0m3")
 [node name="Button" type="Button" parent="." unique_id=1769973705]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ngltu")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_a6ebd")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_jrknt")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_l7ach")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yxw34")
 action_mode = 0
-button_group = SubResource("ButtonGroup_xok3q")
-text = "BUTTON"
+icon = SubResource("ViewportTexture_t4sea")
+alignment = 0
+autowrap_mode = 1
+vertical_icon_alignment = 0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=643983933]
 libraries/ = SubResource("AnimationLibrary_co678")
