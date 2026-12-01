@@ -30,11 +30,29 @@ border_width_bottom = 39
 border_color = Color(0.06053038, 0.06053035, 0.060530283, 1)
 border_blend = true
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_35ggv"]
+bg_color = Color(0.18, 0.18, 0.18, 0)
+skew = Vector2(-0.705, 0)
+border_width_top = 384
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkqfw"]
+bg_color = Color(0.36326233, 0, 0.056676656, 1)
+skew = Vector2(-0.705, 0)
+border_width_left = 40
+border_width_top = 40
+border_width_right = 40
+border_width_bottom = 39
+border_color = Color(0.13027391, 2.466701e-06, 0.09905214, 1)
+border_blend = true
+
 [node name="GameController" type="Node2D" unique_id=1104468223]
 script = ExtResource("1_0pku2")
 SELECTED_LOADOUT = Array[PackedScene]([ExtResource("3_3sann"), null, null, null, null, null])
 
 [node name="ShipRoot" parent="." unique_id=694269702 instance=ExtResource("1_fo4su")]
+position = Vector2(0, 120.14)
 
 [node name="PlanetRoot" type="Node2D" parent="." unique_id=874904609]
 position = Vector2(1153, 647)
@@ -80,6 +98,13 @@ offset_left = 244.0
 offset_right = 949.0
 offset_bottom = 112.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
+
+[node name="Panel2" type="Panel" parent="UI_Root" unique_id=1371882388]
+layout_mode = 0
+offset_left = -68.0
+offset_right = 237.0
+offset_bottom = 112.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_35ggv")
 
 [node name="ResourcePanel" type="Panel" parent="UI_Root" unique_id=415135920]
 layout_mode = 0
@@ -148,6 +173,13 @@ scroll_active = false
 autowrap_mode = 0
 tab_size = 0
 vertical_alignment = 1
+
+[node name="ResourcePanel3" type="Panel" parent="UI_Root" unique_id=1943390367]
+layout_mode = 0
+offset_left = 1069.0
+offset_right = 1223.0
+offset_bottom = 54.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jkqfw")
 
 [node name="HFlowContainer" type="HFlowContainer" parent="UI_Root" unique_id=1880135756]
 layout_mode = 0
