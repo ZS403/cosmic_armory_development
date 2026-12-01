@@ -13,7 +13,7 @@ colors = PackedColorArray(0, 0, 0, 0, 0.9137255, 1, 0.5372549, 1)
 gradient = SubResource("Gradient_mflbl")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o361s"]
-radius = 196.55
+radius = 49.03
 
 [node name="CapBullet" type="RigidBody2D" unique_id=1949552945 node_paths=PackedStringArray("CollisionExplosion")]
 collision_layer = 4

@@ -371,6 +371,20 @@ custom_minimum_size = Vector2(94, 94)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5s0m3")
 
+[node name="Panel" type="Panel" parent="Panel2" unique_id=1656728553]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 68.0
+offset_right = 94.0
+offset_bottom = 94.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel2" unique_id=934565611]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 68.0
+offset_right = 94.0
+offset_bottom = 94.0
+
 [node name="Button" type="Button" parent="." unique_id=1769973705]
 custom_minimum_size = Vector2(110, 110)
 layout_mode = 2

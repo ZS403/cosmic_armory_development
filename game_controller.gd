@@ -9,7 +9,7 @@ static var MouseIsOnButton : bool = false
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
-@export var SELECTED_LOADOUT : Array[Projectile] = []
+@export var SELECTED_LOADOUT : Array[PackedScene] = []
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 

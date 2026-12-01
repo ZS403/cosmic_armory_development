@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ba0sbvhpvf4m5" path="res://game_controller.gd" id="1_0pku2"]
 [ext_resource type="PackedScene" uid="uid://dbyw2blmw0qnf" path="res://ship_root.tscn" id="1_fo4su"]
-[ext_resource type="PackedScene" uid="uid://ddrhfue64346a" path="res://cap_bullet.tscn" id="3_3sann"]
+[ext_resource type="Script" uid="uid://bmhc37xd4627i" path="res://projectile_class.gd" id="2_5crvj"]
+[ext_resource type="PackedScene" uid="uid://ddrhfue64346a" path="res://caps/cap_bullet.tscn" id="3_3sann"]
 [ext_resource type="PackedScene" uid="uid://bdt2563g14755" path="res://WallObject1.tscn" id="3_8dww3"]
 [ext_resource type="Script" uid="uid://b4jxv6uaeiexr" path="res://ui_root.gd" id="4_bpw3s"]
 [ext_resource type="PackedScene" uid="uid://sftqawobatpw" path="res://projectile_ui_container.tscn" id="5_8dww3"]
@@ -18,9 +19,9 @@ height = 196
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xuhna"]
 size = Vector2(1340, 196)
 
-[node name="GameController" type="Node2D" unique_id=1104468223 node_paths=PackedStringArray("SELECTED_LOADOUT")]
+[node name="GameController" type="Node2D" unique_id=1104468223]
 script = ExtResource("1_0pku2")
-SELECTED_LOADOUT = [null, null, null, null, null]
+SELECTED_LOADOUT = Array[ExtResource("2_5crvj")]([null, null, null, null, null])
 
 [node name="ShipRoot" parent="." unique_id=694269702 instance=ExtResource("1_fo4su")]
 
