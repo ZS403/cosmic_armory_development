@@ -36,7 +36,15 @@ var PROJECTILE_CONTAINERS : Array[CapsuleContainer] = [
 func _ready() -> void:
 	GUIController.This = self
 
-func _process(delta: float) -> void:
+func _process(DT : float) -> void:
+	for Con in PROJECTILE_CONTAINERS:
+		if Con is not CapsuleContainer: continue
+		
+		if SELECTED_CONTAINER == Con:
+			Con.top_level = true
+		else:
+			Con.top_level = false
+	
 	if HOVERING_CONTAINER:
 		GameController.This.MouseIsOnButton = true
 	else:

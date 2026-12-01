@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://b4jxv6uaeiexr" path="res://ui_root.gd" id="4_bpw3s"]
 [ext_resource type="PackedScene" uid="uid://sftqawobatpw" path="res://projectile_ui_container.tscn" id="5_8dww3"]
 [ext_resource type="Texture2D" uid="uid://laiftbcv6vr3" path="res://ui_images/resource_symbol.png" id="6_5crvj"]
+[ext_resource type="Texture2D" uid="uid://cxetga0qm2is8" path="res://ui_images/skull.png" id="7_jkqfw"]
 
 [sub_resource type="Gradient" id="Gradient_0pku2"]
 colors = PackedColorArray(0.008202022, 0.008202025, 0.008202025, 1, 0.24840015, 0.24840018, 0.24840015, 1)
@@ -83,14 +84,70 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
 [node name="ResourcePanel" type="Panel" parent="UI_Root" unique_id=415135920]
 layout_mode = 0
 offset_left = 936.0
-offset_right = 1173.0
-offset_bottom = 57.0
+offset_right = 1064.0
+offset_bottom = 54.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
 
 [node name="ResourceSymbol" type="Sprite2D" parent="UI_Root/ResourcePanel" unique_id=867707354]
-position = Vector2(42.999992, 28)
-scale = Vector2(0.66249985, 0.66249985)
+position = Vector2(35.00001, 28)
+scale = Vector2(0.53125036, 0.53125036)
 texture = ExtResource("6_5crvj")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI_Root/ResourcePanel" unique_id=1129517148]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 2.0
+offset_right = 110.0
+offset_bottom = 50.0
+theme_override_colors/default_color = Color(1, 0.7833333, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.45761013, 0.020189695, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 10
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+text = " 99"
+fit_content = true
+scroll_active = false
+tab_size = 0
+vertical_alignment = 1
+
+[node name="ResourcePanel2" type="Panel" parent="UI_Root" unique_id=999981512]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 58.0
+offset_right = 1218.0
+offset_bottom = 112.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
+
+[node name="ResourceSymbol" type="Sprite2D" parent="UI_Root/ResourcePanel2" unique_id=1227919687]
+position = Vector2(41.000034, 28.000002)
+scale = Vector2(0.5499997, 0.5499997)
+texture = ExtResource("7_jkqfw")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI_Root/ResourcePanel2" unique_id=251086054]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 3.0
+offset_right = 179.0
+offset_bottom = 50.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.4817897, 0.4817894, 0.48178947, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 17
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+text = " 99/99"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+tab_size = 0
+vertical_alignment = 1
 
 [node name="HFlowContainer" type="HFlowContainer" parent="UI_Root" unique_id=1880135756]
 layout_mode = 0
