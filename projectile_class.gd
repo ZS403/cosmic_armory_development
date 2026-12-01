@@ -7,6 +7,16 @@ class_name Projectile
 
 @onready var VisualRoot : Node2D = $VisualRoot
 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+
+#@onready var VisualRoot : Node2D = $VisualRoot
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+
 @export var Weight : float = 1.0
 @export var GravityInfluence : float = 1.0
 @export var Force : float = 1.0
@@ -14,6 +24,10 @@ class_name Projectile
 @export var InitialVelocity : Vector2 = Vector2.ZERO
 @export var CollisionExplosion : Explosion
 @export var CollisionLimit : int = 1
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
 var CurrentFrameVelocity : Vector2 = Vector2.ZERO
 var Collisions : int = 0

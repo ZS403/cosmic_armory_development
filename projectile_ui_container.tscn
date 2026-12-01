@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://sftqawobatpw"]
 
 [ext_resource type="Script" uid="uid://d2krl8vsjvsrx" path="res://ui_capsule_button.gd" id="1_5s0m3"]
+[ext_resource type="Texture2D" uid="uid://83hq8fkqfen1" path="res://ui_images/resource_symbol2.png" id="2_wsajk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xok3q"]
 resource_local_to_scene = true
@@ -20,6 +21,18 @@ border_width_right = 10
 border_width_bottom = 10
 border_color = Color(0.37938496, 0.34853387, 0.33311626, 1)
 border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_co678"]
+bg_color = Color(0.288518, 0.288518, 0.28851795, 1)
+skew = Vector2(0.325, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.05197095, 0.051970974, 0.051970884, 1)
+border_blend = true
+shadow_color = Color(1, 1, 1, 0.6)
+shadow_size = 3
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ngltu"]
 
@@ -368,6 +381,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_xok3q")
 
 [node name="Panel2" type="Panel" parent="." unique_id=1922640769]
 custom_minimum_size = Vector2(94, 94)
+clip_contents = true
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5s0m3")
 
@@ -375,15 +389,35 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_5s0m3")
 layout_mode = 0
 offset_left = 38.0
 offset_top = 68.0
-offset_right = 94.0
+offset_right = 112.0
 offset_bottom = 94.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_co678")
+
+[node name="ResourceSymbol2" type="Sprite2D" parent="Panel2/Panel" unique_id=876569022]
+position = Vector2(13, 13.000002)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_wsajk")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Panel2" unique_id=934565611]
 layout_mode = 0
-offset_left = 38.0
-offset_top = 68.0
+offset_left = 60.0
+offset_top = 63.0
 offset_right = 94.0
-offset_bottom = 94.0
+offset_bottom = 98.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.11858135, 0.11858139, 0.11858138, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 8
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = " 99"
+fit_content = true
+scroll_active = false
+tab_size = 0
+vertical_alignment = 1
 
 [node name="Button" type="Button" parent="." unique_id=1769973705]
 custom_minimum_size = Vector2(110, 110)

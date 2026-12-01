@@ -8,11 +8,20 @@ class_name CapsuleContainer
 @onready var button: Button = $Button
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
+@onready var resource_label : RichTextLabel = $Panel2/RichTextLabel
+var resource_texture = preload("uid://laiftbcv6vr3")
+
+@export var ProjectileInUse : Projectile = null
+
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
+
+
 func _ready() -> void:
+	resource_label.text = " " + "1"
+	
 	pass
 
 func _process(DT : float) -> void:
