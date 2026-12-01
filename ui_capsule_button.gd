@@ -15,15 +15,12 @@ class_name CapsuleContainer
 func _ready() -> void:
 	pass
 
-func _process(delta: float) -> void:
-	if GUIController.This.HOVERING_CONTAINER == self: return
-	
+func _process(DT : float) -> void:
 	if button.is_hovered():
-		if GUIController.This.HOVERING_CONTAINER is CapsuleContainer:
-			GUIController.This.HOVERING_CONTAINER._toggle_hovering_visuals(false)
-		
 		GUIController.This.HOVERING_CONTAINER = self
-		self._toggle_hovering_visuals(true)
+	else:
+		if GUIController.This.HOVERING_CONTAINER == self:
+			GUIController.This.HOVERING_CONTAINER = null
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -47,12 +44,7 @@ func _on_button_pressed() -> void:
 
 func _toggle_selected_visuals(Toggle : bool):
 	if Toggle:
-		animation_player.play("button_pressed")
-	else:
 		animation_player.play("RESET")
-
-func _toggle_hovering_visuals(Toggle : bool):
-	if Toggle:
-		animation_player.play("button_hovered")
+		animation_player.play("button_pressed")
 	else:
 		animation_player.play("RESET")

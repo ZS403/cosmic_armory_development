@@ -12,6 +12,7 @@ shadow_size = 6
 shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5s0m3"]
+resource_local_to_scene = true
 bg_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
 border_width_left = 10
 border_width_top = 10
@@ -154,10 +155,34 @@ tracks/9/keys = {
 "update": 0,
 "values": [Color(0.1584723, 0.15847233, 0.1584723, 1)]
 }
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Panel2:theme_override_styles/panel:border_color")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.37938496, 0.34853387, 0.33311626, 1)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Panel2:theme_override_styles/panel:skew")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_co678"]
 resource_name = "button_hovered"
-length = 0.101
+length = 0.0675
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -165,10 +190,10 @@ tracks/0/path = NodePath(".:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
+"times": PackedFloat32Array(0, 0.06666667),
 "transitions": PackedFloat32Array(1, 0.15389317),
 "update": 0,
-"values": [Vector2(1, 1), Vector2(1.015, 1.015)]
+"values": [Vector2(1, 1), Vector2(0.95, 0.95)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -177,10 +202,22 @@ tracks/1/path = NodePath("Panel2:theme_override_styles/panel:bg_color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1),
+"times": PackedFloat32Array(0, 0.06666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(0.1584723, 0.15847233, 0.1584723, 1), Color(0.09998604, 0.099985994, 0.09998598, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Panel2:theme_override_styles/panel:border_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.37938496, 0.34853387, 0.33311626, 1), Color(0.36730582, 0.2859195, 0.20719874, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_wsajk"]
@@ -282,6 +319,30 @@ tracks/7/keys = {
 "update": 0,
 "values": [Vector2(100, 100), Vector2(114.535, 112.71), Vector2(100, 100)]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Panel2:theme_override_styles/panel:skew")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.03407536, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0.09, 0.08), Vector2(0, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.03407536, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.045, 1.045), Vector2(1.1, 1.1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_co678"]
 _data = {
@@ -311,7 +372,7 @@ layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5s0m3")
 
 [node name="Button" type="Button" parent="." unique_id=1769973705]
-custom_minimum_size = Vector2(100, 100)
+custom_minimum_size = Vector2(110, 110)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ngltu")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_a6ebd")

@@ -57,9 +57,8 @@ func _process_barrel_aiming(DT):
 	barrel_sprite_2d.position.x = CurrentBarrelInsetPosition
 
 func _on_clicked():
-	CurrentBarrelInsetPosition = BarrelShotOffset
-	pass
+	if GameController.This.MouseIsOnButton: return
+	_shoot()
 
 func _shoot():
 	CurrentBarrelInsetPosition = BarrelShotOffset
-	pass
