@@ -1,17 +1,13 @@
 [gd_scene format=3 uid="uid://bdt2563g14755"]
 
 [ext_resource type="Script" uid="uid://j1bu22ymwcx" path="res://game_rigidbody.gd" id="1_8u2i2"]
+[ext_resource type="Texture2D" uid="uid://emstvnnrcgky" path="res://game_images/wall1.png" id="2_fihxr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0pku2"]
-size = Vector2(11.355, 120.415)
+size = Vector2(22, 110)
 
-[sub_resource type="Gradient" id="Gradient_3sann"]
-colors = PackedColorArray(0.23031491, 0.23031494, 0.23031494, 1, 0.07683582, 0.07683582, 0.07683582, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_xuhna"]
-gradient = SubResource("Gradient_3sann")
-fill_from = Vector2(0, 1)
-fill_to = Vector2(0.5, 0)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fihxr"]
+load_path = "res://.godot/imported/broken1.png-e84fa19d810e7fbd02649a67f9d1c428.ctex"
 
 [node name="Wall" type="RigidBody2D" unique_id=429086308]
 collision_layer = 2
@@ -20,9 +16,14 @@ mass = 4.781
 script = ExtResource("1_8u2i2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1001111900]
+position = Vector2(0, 1.9073486e-06)
 shape = SubResource("RectangleShape2D_0pku2")
 debug_color = Color(0.4482211, 0.59703106, 0, 0.41960785)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=516214710]
-scale = Vector2(0.175, 1.875)
-texture = SubResource("GradientTexture2D_xuhna")
+[node name="Wall1" type="Sprite2D" parent="." unique_id=1736769766]
+texture = ExtResource("2_fihxr")
+
+[node name="BrokenSprite" type="Sprite2D" parent="." unique_id=1205557645]
+position = Vector2(-4.7683716e-07, 9.536743e-07)
+scale = Vector2(0.44000003, 2.24)
+texture = SubResource("CompressedTexture2D_fihxr")

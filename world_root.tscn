@@ -3,55 +3,9 @@
 [ext_resource type="Script" uid="uid://ba0sbvhpvf4m5" path="res://game_controller.gd" id="1_0pku2"]
 [ext_resource type="PackedScene" uid="uid://dbyw2blmw0qnf" path="res://ship_root.tscn" id="1_fo4su"]
 [ext_resource type="PackedScene" uid="uid://ddrhfue64346a" path="res://caps/cap_bullet.tscn" id="3_3sann"]
+[ext_resource type="PackedScene" uid="uid://1rjtviq80dl1" path="res://ui_root.tscn" id="3_5crvj"]
 [ext_resource type="PackedScene" uid="uid://bdt2563g14755" path="res://WallObject1.tscn" id="3_8dww3"]
-[ext_resource type="Script" uid="uid://b4jxv6uaeiexr" path="res://ui_root.gd" id="4_bpw3s"]
-[ext_resource type="PackedScene" uid="uid://sftqawobatpw" path="res://projectile_ui_container.tscn" id="5_8dww3"]
-[ext_resource type="Texture2D" uid="uid://laiftbcv6vr3" path="res://ui_images/resource_symbol.png" id="6_5crvj"]
-[ext_resource type="Texture2D" uid="uid://cxetga0qm2is8" path="res://ui_images/skull.png" id="7_jkqfw"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5aggc"]
-bg_color = Color(0.18000486, 0.1800049, 0.18000478, 1)
-skew = Vector2(-0.705, 0)
-border_width_left = 40
-border_width_top = 40
-border_width_right = 40
-border_width_bottom = 39
-border_color = Color(0.06053038, 0.06053035, 0.060530283, 1)
-border_blend = true
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_35ggv"]
-bg_color = Color(0.18, 0.18, 0.18, 0)
-skew = Vector2(-0.705, 0)
-border_width_top = 384
-border_color = Color(0, 0, 0, 1)
-border_blend = true
-
-[sub_resource type="SystemFont" id="SystemFont_pppj3"]
-font_names = PackedStringArray("Frank Ruehl CLM")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ta1kb"]
-bg_color = Color(0, 0, 0, 1)
-skew = Vector2(-0.705, 0)
-border_width_top = 25
-border_color = Color(0.14044744, 0.14044744, 0.14044744, 1)
-border_blend = true
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntps4"]
-bg_color = Color(1, 1, 1, 1)
-skew = Vector2(-0.705, 0)
-border_width_top = 25
-border_color = Color(0.99999994, 0.7569786, 0.36808679, 1)
-border_blend = true
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkqfw"]
-bg_color = Color(0.36326233, 0, 0.056676656, 1)
-skew = Vector2(-0.705, 0)
-border_width_left = 40
-border_width_top = 40
-border_width_right = 40
-border_width_bottom = 39
-border_color = Color(0.13027391, 2.466701e-06, 0.09905214, 1)
-border_blend = true
+[ext_resource type="Texture2D" uid="uid://chp1g34vda7ai" path="res://game_images/planet_surface.png" id="9_35ggv"]
 
 [sub_resource type="Gradient" id="Gradient_0pku2"]
 colors = PackedColorArray(0.008202022, 0.008202025, 0.008202025, 1, 0.24840015, 0.24840018, 0.24840015, 1)
@@ -62,165 +16,19 @@ width = 1342
 height = 196
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xuhna"]
-size = Vector2(1340, 196)
+size = Vector2(286, 91.86322)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_35ggv"]
+size = Vector2(263.71417, 92.183304)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ta1kb"]
+size = Vector2(311.2957, 92.77525)
 
 [node name="GameController" type="Node2D" unique_id=1104468223]
 script = ExtResource("1_0pku2")
 SELECTED_LOADOUT = Array[PackedScene]([ExtResource("3_3sann"), null, null, null, null, null])
 
-[node name="UI_Root" type="Control" parent="." unique_id=1003115678]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 1153.0
-offset_bottom = 647.0
-script = ExtResource("4_bpw3s")
-
-[node name="Panel" type="Panel" parent="UI_Root" unique_id=1773286853]
-layout_mode = 0
-offset_left = 244.0
-offset_right = 949.0
-offset_bottom = 112.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
-
-[node name="InfoPanel" type="Panel" parent="UI_Root" unique_id=1371882388]
-layout_mode = 0
-offset_left = -68.0
-offset_right = 237.0
-offset_bottom = 112.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_35ggv")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="UI_Root/InfoPanel" unique_id=150160304]
-layout_mode = 0
-offset_left = 73.0
-offset_right = 272.0
-offset_bottom = 44.0
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_outline_size = 1
-theme_override_constants/shadow_offset_x = 4
-theme_override_constants/shadow_offset_y = 4
-theme_override_constants/outline_size = 7
-theme_override_fonts/normal_font = SubResource("SystemFont_pppj3")
-theme_override_font_sizes/normal_font_size = 22
-text = " [ CAPSULE NAME ]"
-vertical_alignment = 1
-
-[node name="InfoPanel2" type="Panel" parent="UI_Root/InfoPanel" unique_id=19290071]
-layout_mode = 0
-offset_left = -8.0
-offset_top = 97.0
-offset_right = 339.0
-offset_bottom = 112.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_ta1kb")
-
-[node name="BarPanel" type="Panel" parent="UI_Root/InfoPanel/InfoPanel2" unique_id=1001404356]
-layout_mode = 0
-offset_right = 340.0
-offset_bottom = 9.0
-offset_transform_enabled = true
-offset_transform_position = Vector2(3, 3)
-theme_override_styles/panel = SubResource("StyleBoxFlat_ntps4")
-
-[node name="ResourcePanel" type="Panel" parent="UI_Root" unique_id=415135920]
-layout_mode = 0
-offset_left = 936.0
-offset_right = 1064.0
-offset_bottom = 54.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
-
-[node name="ResourceSymbol" type="Sprite2D" parent="UI_Root/ResourcePanel" unique_id=867707354]
-position = Vector2(35.00001, 28)
-scale = Vector2(0.53125036, 0.53125036)
-texture = ExtResource("6_5crvj")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="UI_Root/ResourcePanel" unique_id=1129517148]
-layout_mode = 0
-offset_left = 50.0
-offset_top = 2.0
-offset_right = 110.0
-offset_bottom = 50.0
-theme_override_colors/default_color = Color(1, 0.7833333, 0, 1)
-theme_override_colors/font_outline_color = Color(1, 0.45761013, 0.020189695, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_outline_size = 10
-theme_override_constants/shadow_offset_x = 0
-theme_override_constants/shadow_offset_y = 0
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/normal_font_size = 34
-bbcode_enabled = true
-text = " 99"
-fit_content = true
-scroll_active = false
-tab_size = 0
-vertical_alignment = 1
-
-[node name="ResourcePanel2" type="Panel" parent="UI_Root" unique_id=999981512]
-layout_mode = 0
-offset_left = 976.0
-offset_top = 58.0
-offset_right = 1218.0
-offset_bottom = 112.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
-
-[node name="ResourceSymbol" type="Sprite2D" parent="UI_Root/ResourcePanel2" unique_id=1227919687]
-position = Vector2(41.000034, 28.000002)
-scale = Vector2(0.5499997, 0.5499997)
-texture = ExtResource("7_jkqfw")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="UI_Root/ResourcePanel2" unique_id=251086054]
-layout_mode = 0
-offset_left = 64.0
-offset_top = 3.0
-offset_right = 179.0
-offset_bottom = 50.0
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0.4817897, 0.4817894, 0.48178947, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_outline_size = 17
-theme_override_constants/shadow_offset_x = 0
-theme_override_constants/shadow_offset_y = 0
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/normal_font_size = 34
-bbcode_enabled = true
-text = " 99/99"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
-tab_size = 0
-vertical_alignment = 1
-
-[node name="ResourcePanel3" type="Panel" parent="UI_Root" unique_id=1943390367]
-layout_mode = 0
-offset_left = 1069.0
-offset_right = 1223.0
-offset_bottom = 54.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_jkqfw")
-
-[node name="HFlowContainer" type="HFlowContainer" parent="UI_Root" unique_id=1880135756]
-layout_mode = 0
-offset_left = 337.0
-offset_top = 56.0
-offset_right = 965.0
-offset_bottom = 156.0
-
-[node name="RegularFireContainer" parent="UI_Root/HFlowContainer" unique_id=187374617 instance=ExtResource("5_8dww3")]
-layout_mode = 2
-
-[node name="ProjectileContainer1" parent="UI_Root/HFlowContainer" unique_id=1937876105 instance=ExtResource("5_8dww3")]
-layout_mode = 2
-
-[node name="ProjectileContainer2" parent="UI_Root/HFlowContainer" unique_id=323486235 instance=ExtResource("5_8dww3")]
-layout_mode = 2
-
-[node name="ProjectileContainer3" parent="UI_Root/HFlowContainer" unique_id=1378761040 instance=ExtResource("5_8dww3")]
-layout_mode = 2
-
-[node name="ProjectileContainer4" parent="UI_Root/HFlowContainer" unique_id=586059283 instance=ExtResource("5_8dww3")]
-layout_mode = 2
-
-[node name="ProjectileContainer5" parent="UI_Root/HFlowContainer" unique_id=13779589 instance=ExtResource("5_8dww3")]
-layout_mode = 2
+[node name="UI_Root" parent="." unique_id=1453647320 instance=ExtResource("3_5crvj")]
 
 [node name="ShipRoot" parent="." unique_id=694269702 instance=ExtResource("1_fo4su")]
 position = Vector2(0, 169.17)
@@ -229,26 +37,48 @@ position = Vector2(0, 169.17)
 position = Vector2(1153, 647)
 
 [node name="Sprite2D" type="Sprite2D" parent="PlanetRoot" unique_id=812599656]
+position = Vector2(-64, 31)
+scale = Vector2(1.0953801, 0.68367344)
 texture = SubResource("GradientTexture2D_3sann")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="PlanetRoot" unique_id=1493074199]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlanetRoot/StaticBody2D" unique_id=125745940]
-position = Vector2(-1, 0)
+position = Vector2(-144, -1.5)
 shape = SubResource("RectangleShape2D_xuhna")
 
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="PlanetRoot/StaticBody2D" unique_id=2040903001]
+position = Vector2(-416.62195, 5.0303955)
+rotation = -0.04886922
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_35ggv")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="PlanetRoot/StaticBody2D" unique_id=902830692]
+position = Vector2(-699.39, 30.04065)
+rotation = -0.12042772
+scale = Vector2(0.9999993, 0.9999993)
+shape = SubResource("RectangleShape2D_ta1kb")
+
+[node name="PlanetSurface" type="Sprite2D" parent="PlanetRoot/StaticBody2D" unique_id=1965015064]
+position = Vector2(-678, -209)
+scale = Vector2(1.3968009, 1)
+texture = ExtResource("9_35ggv")
+
 [node name="Wall" parent="PlanetRoot" unique_id=429086308 instance=ExtResource("3_8dww3")]
-position = Vector2(-352, -180)
+position = Vector2(-163.945, -114)
 
 [node name="Wall5" parent="PlanetRoot" unique_id=1220742781 instance=ExtResource("3_8dww3")]
-position = Vector2(-352, -300)
+position = Vector2(-163.945, -234)
 rotation = 1.4381514
 
 [node name="Wall2" parent="PlanetRoot" unique_id=1505651334 instance=ExtResource("3_8dww3")]
-position = Vector2(-327.215, -180)
+position = Vector2(-139.16, -114)
 
 [node name="Wall3" parent="PlanetRoot" unique_id=829213233 instance=ExtResource("3_8dww3")]
-position = Vector2(-301.75, -180)
+position = Vector2(-113.69501, -114)
 
 [node name="Wall4" parent="PlanetRoot" unique_id=1314314930 instance=ExtResource("3_8dww3")]
-position = Vector2(-377.055, -180)
+position = Vector2(-189, -114)
+
+[node name="CapBullet" parent="." unique_id=1949552945 instance=ExtResource("3_3sann")]
+position = Vector2(999, 277)

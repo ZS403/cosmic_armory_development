@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://1rjtviq80dl1"]
+
+[ext_resource type="Script" uid="uid://b4jxv6uaeiexr" path="res://ui_root.gd" id="1_2apv3"]
+[ext_resource type="Texture2D" uid="uid://laiftbcv6vr3" path="res://ui_images/resource_symbol.png" id="2_sif21"]
+[ext_resource type="Texture2D" uid="uid://cxetga0qm2is8" path="res://ui_images/skull.png" id="3_omih6"]
+[ext_resource type="PackedScene" uid="uid://sftqawobatpw" path="res://projectile_ui_container.tscn" id="4_yeqjh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5aggc"]
+bg_color = Color(0.18000486, 0.1800049, 0.18000478, 1)
+skew = Vector2(-0.705, 0)
+border_width_left = 40
+border_width_top = 40
+border_width_right = 40
+border_width_bottom = 39
+border_color = Color(0.06053038, 0.06053035, 0.060530283, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_35ggv"]
+bg_color = Color(0.18, 0.18, 0.18, 0)
+skew = Vector2(-0.705, 0)
+border_width_top = 384
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="SystemFont" id="SystemFont_pppj3"]
+font_names = PackedStringArray("Frank Ruehl CLM")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ta1kb"]
+bg_color = Color(0, 0, 0, 1)
+skew = Vector2(-0.705, 0)
+border_width_top = 25
+border_color = Color(0.14044744, 0.14044744, 0.14044744, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntps4"]
+bg_color = Color(1, 1, 1, 1)
+skew = Vector2(-0.705, 0)
+border_width_top = 25
+border_color = Color(0.99999994, 0.7569786, 0.36808679, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkqfw"]
+bg_color = Color(0.36326233, 0, 0.056676656, 1)
+skew = Vector2(-0.705, 0)
+border_width_left = 40
+border_width_top = 40
+border_width_right = 40
+border_width_bottom = 39
+border_color = Color(0.13027391, 2.466701e-06, 0.09905214, 1)
+border_blend = true
+
+[node name="UI_Root" type="Control" unique_id=1453647320]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1153.0
+offset_bottom = 647.0
+script = ExtResource("1_2apv3")
+
+[node name="Panel" type="Panel" parent="." unique_id=1577590212]
+layout_mode = 0
+offset_left = 244.0
+offset_right = 949.0
+offset_bottom = 112.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
+
+[node name="InfoPanel" type="Panel" parent="." unique_id=1915509364]
+layout_mode = 0
+offset_left = -68.0
+offset_right = 237.0
+offset_bottom = 112.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_35ggv")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="InfoPanel" unique_id=169089658]
+layout_mode = 0
+offset_left = 73.0
+offset_right = 272.0
+offset_bottom = 44.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 7
+theme_override_fonts/normal_font = SubResource("SystemFont_pppj3")
+theme_override_font_sizes/normal_font_size = 22
+text = " [ CAPSULE NAME ]"
+vertical_alignment = 1
+
+[node name="InfoPanel2" type="Panel" parent="InfoPanel" unique_id=1476459926]
+layout_mode = 0
+offset_left = -8.0
+offset_top = 97.0
+offset_right = 339.0
+offset_bottom = 112.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ta1kb")
+
+[node name="BarPanel" type="Panel" parent="InfoPanel/InfoPanel2" unique_id=1938444458]
+layout_mode = 0
+offset_right = 340.0
+offset_bottom = 9.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, 3)
+theme_override_styles/panel = SubResource("StyleBoxFlat_ntps4")
+
+[node name="ResourcePanel" type="Panel" parent="." unique_id=272441533]
+layout_mode = 0
+offset_left = 936.0
+offset_right = 1064.0
+offset_bottom = 54.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
+
+[node name="ResourceSymbol" type="Sprite2D" parent="ResourcePanel" unique_id=1977028262]
+position = Vector2(35.00001, 28)
+scale = Vector2(0.53125036, 0.53125036)
+texture = ExtResource("2_sif21")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ResourcePanel" unique_id=645216924]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 2.0
+offset_right = 110.0
+offset_bottom = 50.0
+theme_override_colors/default_color = Color(1, 0.7833333, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.45761013, 0.020189695, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 10
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+text = " 99"
+fit_content = true
+scroll_active = false
+tab_size = 0
+vertical_alignment = 1
+
+[node name="ResourcePanel2" type="Panel" parent="." unique_id=1229136998]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 58.0
+offset_right = 1218.0
+offset_bottom = 112.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
+
+[node name="ResourceSymbol" type="Sprite2D" parent="ResourcePanel2" unique_id=1612834515]
+position = Vector2(41.000034, 28.000002)
+scale = Vector2(0.5499997, 0.5499997)
+texture = ExtResource("3_omih6")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ResourcePanel2" unique_id=631094997]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 3.0
+offset_right = 179.0
+offset_bottom = 50.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.4817897, 0.4817894, 0.48178947, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 17
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+text = " 99/99"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+tab_size = 0
+vertical_alignment = 1
+
+[node name="ResourcePanel3" type="Panel" parent="." unique_id=1600880659]
+layout_mode = 0
+offset_left = 1069.0
+offset_right = 1223.0
+offset_bottom = 54.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jkqfw")
+
+[node name="HFlowContainer" type="HFlowContainer" parent="." unique_id=941200218]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 56.0
+offset_right = 965.0
+offset_bottom = 156.0
+
+[node name="RegularFireContainer" parent="HFlowContainer" unique_id=13779589 instance=ExtResource("4_yeqjh")]
+layout_mode = 2
+
+[node name="ProjectileContainer1" parent="HFlowContainer" unique_id=1162507504 instance=ExtResource("4_yeqjh")]
+layout_mode = 2
+
+[node name="ProjectileContainer2" parent="HFlowContainer" unique_id=587340451 instance=ExtResource("4_yeqjh")]
+layout_mode = 2
+
+[node name="ProjectileContainer3" parent="HFlowContainer" unique_id=710934 instance=ExtResource("4_yeqjh")]
+layout_mode = 2
+
+[node name="ProjectileContainer4" parent="HFlowContainer" unique_id=701991839 instance=ExtResource("4_yeqjh")]
+layout_mode = 2
+
+[node name="ProjectileContainer5" parent="HFlowContainer" unique_id=985636395 instance=ExtResource("4_yeqjh")]
+layout_mode = 2
