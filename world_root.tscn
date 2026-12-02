@@ -9,17 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://laiftbcv6vr3" path="res://ui_images/resource_symbol.png" id="6_5crvj"]
 [ext_resource type="Texture2D" uid="uid://cxetga0qm2is8" path="res://ui_images/skull.png" id="7_jkqfw"]
 
-[sub_resource type="Gradient" id="Gradient_0pku2"]
-colors = PackedColorArray(0.008202022, 0.008202025, 0.008202025, 1, 0.24840015, 0.24840018, 0.24840015, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_3sann"]
-gradient = SubResource("Gradient_0pku2")
-width = 1342
-height = 196
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xuhna"]
-size = Vector2(1340, 196)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5aggc"]
 bg_color = Color(0.18000486, 0.1800049, 0.18000478, 1)
 skew = Vector2(-0.705, 0)
@@ -47,43 +36,20 @@ border_width_bottom = 39
 border_color = Color(0.13027391, 2.466701e-06, 0.09905214, 1)
 border_blend = true
 
+[sub_resource type="Gradient" id="Gradient_0pku2"]
+colors = PackedColorArray(0.008202022, 0.008202025, 0.008202025, 1, 0.24840015, 0.24840018, 0.24840015, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3sann"]
+gradient = SubResource("Gradient_0pku2")
+width = 1342
+height = 196
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xuhna"]
+size = Vector2(1340, 196)
+
 [node name="GameController" type="Node2D" unique_id=1104468223]
 script = ExtResource("1_0pku2")
 SELECTED_LOADOUT = Array[PackedScene]([ExtResource("3_3sann"), null, null, null, null, null])
-
-[node name="ShipRoot" parent="." unique_id=694269702 instance=ExtResource("1_fo4su")]
-position = Vector2(0, 120.14)
-
-[node name="PlanetRoot" type="Node2D" parent="." unique_id=874904609]
-position = Vector2(1153, 647)
-
-[node name="Sprite2D" type="Sprite2D" parent="PlanetRoot" unique_id=812599656]
-texture = SubResource("GradientTexture2D_3sann")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="PlanetRoot" unique_id=1493074199]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanetRoot/StaticBody2D" unique_id=125745940]
-position = Vector2(-1, 0)
-shape = SubResource("RectangleShape2D_xuhna")
-
-[node name="Wall" parent="PlanetRoot" unique_id=429086308 instance=ExtResource("3_8dww3")]
-position = Vector2(-352, -180)
-
-[node name="Wall5" parent="PlanetRoot" unique_id=1220742781 instance=ExtResource("3_8dww3")]
-position = Vector2(-352, -300)
-rotation = 1.4381514
-
-[node name="Wall2" parent="PlanetRoot" unique_id=1505651334 instance=ExtResource("3_8dww3")]
-position = Vector2(-327.215, -180)
-
-[node name="Wall3" parent="PlanetRoot" unique_id=829213233 instance=ExtResource("3_8dww3")]
-position = Vector2(-301.75, -180)
-
-[node name="Wall4" parent="PlanetRoot" unique_id=1314314930 instance=ExtResource("3_8dww3")]
-position = Vector2(-377.055, -180)
-
-[node name="CapBullet" parent="." unique_id=1153932015 instance=ExtResource("3_3sann")]
-position = Vector2(740, 244)
 
 [node name="UI_Root" type="Control" parent="." unique_id=1003115678]
 layout_mode = 3
@@ -205,3 +171,34 @@ layout_mode = 2
 
 [node name="ProjectileContainer5" parent="UI_Root/HFlowContainer" unique_id=13779589 instance=ExtResource("5_8dww3")]
 layout_mode = 2
+
+[node name="ShipRoot" parent="." unique_id=694269702 instance=ExtResource("1_fo4su")]
+position = Vector2(0, 169.17)
+
+[node name="PlanetRoot" type="Node2D" parent="." unique_id=874904609]
+position = Vector2(1153, 647)
+
+[node name="Sprite2D" type="Sprite2D" parent="PlanetRoot" unique_id=812599656]
+texture = SubResource("GradientTexture2D_3sann")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="PlanetRoot" unique_id=1493074199]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanetRoot/StaticBody2D" unique_id=125745940]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_xuhna")
+
+[node name="Wall" parent="PlanetRoot" unique_id=429086308 instance=ExtResource("3_8dww3")]
+position = Vector2(-352, -180)
+
+[node name="Wall5" parent="PlanetRoot" unique_id=1220742781 instance=ExtResource("3_8dww3")]
+position = Vector2(-352, -300)
+rotation = 1.4381514
+
+[node name="Wall2" parent="PlanetRoot" unique_id=1505651334 instance=ExtResource("3_8dww3")]
+position = Vector2(-327.215, -180)
+
+[node name="Wall3" parent="PlanetRoot" unique_id=829213233 instance=ExtResource("3_8dww3")]
+position = Vector2(-301.75, -180)
+
+[node name="Wall4" parent="PlanetRoot" unique_id=1314314930 instance=ExtResource("3_8dww3")]
+position = Vector2(-377.055, -180)

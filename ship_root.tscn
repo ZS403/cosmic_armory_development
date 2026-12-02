@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://dbyw2blmw0qnf"]
 
 [ext_resource type="Script" uid="uid://bjyfuswvh7gmm" path="res://ship_script.gd" id="1_7jimn"]
+[ext_resource type="Texture2D" uid="uid://dwjlh7qxddlql" path="res://game_images/spaceship.png" id="2_lmppf"]
+[ext_resource type="Texture2D" uid="uid://betvv1cdi7et6" path="res://game_images/barrel.png" id="3_5krru"]
+[ext_resource type="Texture2D" uid="uid://cymwekrj51e8i" path="res://game_images/canon_cap.png" id="3_jka1v"]
 
 [sub_resource type="Gradient" id="Gradient_lrsmi"]
 offsets = PackedFloat32Array(0, 0.8833922, 0.97879857, 0.98233217, 1)
@@ -27,26 +30,6 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
-[sub_resource type="Gradient" id="Gradient_7jimn"]
-offsets = PackedFloat32Array(0.014134276, 1)
-colors = PackedColorArray(0.0018410676, 0.0018410684, 0.0018410675, 1, 0.15847215, 0.15847239, 0.15847221, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_lmppf"]
-gradient = SubResource("Gradient_7jimn")
-width = 115
-height = 100
-fill_to = Vector2(0.5, 0)
-
-[sub_resource type="Gradient" id="Gradient_5krru"]
-offsets = PackedFloat32Array(0.014134276, 0.6713781, 0.7632509, 0.93639576, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0.50688875, 0.50688934, 0.5068888, 1, 0.8047423, 0.8047428, 0.80474234, 1, 0.59539604, 0.5953965, 0.5953961, 1, 0.7750634, 0.7750634, 0.7750634, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_enfyk"]
-gradient = SubResource("Gradient_5krru")
-width = 119
-height = 110
-fill_to = Vector2(0.5, 0)
-
 [sub_resource type="Gradient" id="Gradient_jka1v"]
 interpolation_mode = 2
 offsets = PackedFloat32Array(0, 0.96466434, 0.99646646, 1)
@@ -65,7 +48,12 @@ script = ExtResource("1_7jimn")
 
 [node name="ShipBody" type="Node2D" parent="." unique_id=37401522]
 
+[node name="Spaceship" type="Sprite2D" parent="ShipBody" unique_id=1472245551]
+position = Vector2(36, 158)
+texture = ExtResource("2_lmppf")
+
 [node name="BodySprite2D" type="Sprite2D" parent="ShipBody" unique_id=325460440]
+visible = false
 position = Vector2(-5, 124)
 texture = SubResource("GradientTexture2D_7jimn")
 
@@ -73,21 +61,20 @@ texture = SubResource("GradientTexture2D_7jimn")
 position = Vector2(127, 150)
 
 [node name="BodySprite2D2" type="Sprite2D" parent="ShipBody/CanonRoot" unique_id=1300154118]
+visible = false
 texture = SubResource("GradientTexture2D_jka1v")
 
 [node name="BarrelRoot" type="Node2D" parent="ShipBody/CanonRoot" unique_id=1693910172]
 
-[node name="BarrelSprite2D" type="Sprite2D" parent="ShipBody/CanonRoot/BarrelRoot" unique_id=47335155]
-position = Vector2(11.641304, 0)
-scale = Vector2(0.726087, 0.225)
-texture = SubResource("GradientTexture2D_lmppf")
-offset = Vector2(100, 0)
-
-[node name="BarrelSprite2D2" type="Sprite2D" parent="ShipBody/CanonRoot/BarrelRoot/BarrelSprite2D" unique_id=1525013533]
-show_behind_parent = true
-scale = Vector2(0.99999994, 0.99999994)
-texture = SubResource("GradientTexture2D_enfyk")
-offset = Vector2(100, 0)
+[node name="BarrelSprite2D" type="Sprite2D" parent="ShipBody/CanonRoot/BarrelRoot" unique_id=1378315225]
+position = Vector2(0, 1)
+texture = ExtResource("3_5krru")
+offset = Vector2(85.17, 0)
 
 [node name="CanonCapSprite2D" type="Sprite2D" parent="ShipBody/CanonRoot" unique_id=1068939985]
+visible = false
 texture = SubResource("GradientTexture2D_5krru")
+
+[node name="CanonCap" type="Sprite2D" parent="ShipBody/CanonRoot" unique_id=238160345]
+position = Vector2(0, -1)
+texture = ExtResource("3_jka1v")
