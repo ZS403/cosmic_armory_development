@@ -26,6 +26,23 @@ border_width_top = 384
 border_color = Color(0, 0, 0, 1)
 border_blend = true
 
+[sub_resource type="SystemFont" id="SystemFont_pppj3"]
+font_names = PackedStringArray("Frank Ruehl CLM")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ta1kb"]
+bg_color = Color(0, 0, 0, 1)
+skew = Vector2(-0.705, 0)
+border_width_top = 25
+border_color = Color(0.14044744, 0.14044744, 0.14044744, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntps4"]
+bg_color = Color(1, 1, 1, 1)
+skew = Vector2(-0.705, 0)
+border_width_top = 25
+border_color = Color(0.99999994, 0.7569786, 0.36808679, 1)
+border_blend = true
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkqfw"]
 bg_color = Color(0.36326233, 0, 0.056676656, 1)
 skew = Vector2(-0.705, 0)
@@ -65,12 +82,45 @@ offset_right = 949.0
 offset_bottom = 112.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
 
-[node name="Panel2" type="Panel" parent="UI_Root" unique_id=1371882388]
+[node name="InfoPanel" type="Panel" parent="UI_Root" unique_id=1371882388]
 layout_mode = 0
 offset_left = -68.0
 offset_right = 237.0
 offset_bottom = 112.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_35ggv")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI_Root/InfoPanel" unique_id=150160304]
+layout_mode = 0
+offset_left = 73.0
+offset_right = 272.0
+offset_bottom = 44.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 7
+theme_override_fonts/normal_font = SubResource("SystemFont_pppj3")
+theme_override_font_sizes/normal_font_size = 22
+text = " [ CAPSULE NAME ]"
+vertical_alignment = 1
+
+[node name="InfoPanel2" type="Panel" parent="UI_Root/InfoPanel" unique_id=19290071]
+layout_mode = 0
+offset_left = -8.0
+offset_top = 97.0
+offset_right = 339.0
+offset_bottom = 112.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ta1kb")
+
+[node name="BarPanel" type="Panel" parent="UI_Root/InfoPanel/InfoPanel2" unique_id=1001404356]
+layout_mode = 0
+offset_right = 340.0
+offset_bottom = 9.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, 3)
+theme_override_styles/panel = SubResource("StyleBoxFlat_ntps4")
 
 [node name="ResourcePanel" type="Panel" parent="UI_Root" unique_id=415135920]
 layout_mode = 0

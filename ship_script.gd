@@ -23,14 +23,14 @@ func _process(DT : float) -> void:
 	_process_barrel_aiming(DT)
 	
 	var TIME = Time.get_unix_time_from_system()
-	var SineY = sin((TIME + 161234) * 1.2) * 2.5;
+	var SineY = sin((TIME + 161234) * 1.2) * 1.3;
 	SineY += sin((TIME + 1614) * 1.3) * 1.7
-	SineY += sin((TIME + 134) * 0.64) * 2.34
+	SineY += sin((TIME + 134) * 0.64) * 1.34
 	
 	ship_body.position.y = SineY
 	
 	var SineX = sin((TIME + 16234) * 1.7) * 1.5;
-	SineX += sin((TIME + 114) * 1.3) * 2.7
+	SineX += sin((TIME + 114) * 1.3) * 1.7
 	SineX += sin((TIME + 24) * 0.3) * 1.34
 	
 	ship_body.position.x = SineX
