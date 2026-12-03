@@ -21,7 +21,7 @@ collision_mask = 3
 contact_monitor = true
 max_contacts_reported = 10
 script = ExtResource("1_mflbl")
-Force = 0.13
+Force = 17.39
 CollisionExplosion = NodePath("Explosion")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517380716]
@@ -40,7 +40,6 @@ collision_layer = 4
 collision_mask = 2
 script = ExtResource("2_o361s")
 Duration = 0.043
-Force = 1.26
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=1526595495]
 shape = SubResource("CircleShape2D_o361s")

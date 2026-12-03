@@ -51,7 +51,7 @@ func _input(event):
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
-var BarrelShotOffset = -45
+var BarrelShotOffset = -25
 var CurrentBarrelInsetPosition = 0
 
 var ShipMoveOffset = -5
@@ -73,7 +73,7 @@ func _process_barrel_aiming(DT):
 	
 	var LerpedRotation = lerp(BarrelRoot.rotation, RotatedTrans, DT * 10.0)
 	BarrelRoot.rotation = LerpedRotation
-	BarrelRoot.rotation_degrees = clampf(BarrelRoot.rotation_degrees, -375, 90)
+	BarrelRoot.rotation_degrees = clampf(BarrelRoot.rotation_degrees, -90, 90)
 	
 	LastLookingAt = LookingAt
 

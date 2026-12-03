@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://emstvnnrcgky" path="res://game_images/wall1.png" id="2_fihxr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0pku2"]
-size = Vector2(22, 110)
+size = Vector2(16, 80)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fihxr"]
 load_path = "res://.godot/imported/broken1.png-e84fa19d810e7fbd02649a67f9d1c428.ctex"
@@ -21,9 +21,11 @@ shape = SubResource("RectangleShape2D_0pku2")
 debug_color = Color(0.4482211, 0.59703106, 0, 0.41960785)
 
 [node name="Wall1" type="Sprite2D" parent="." unique_id=1736769766]
+position = Vector2(3.5762787e-07, 0.5)
+scale = Vector2(0.6956522, 0.72321427)
 texture = ExtResource("2_fihxr")
 
 [node name="BrokenSprite" type="Sprite2D" parent="." unique_id=1205557645]
-position = Vector2(-4.7683716e-07, 9.536743e-07)
-scale = Vector2(0.44000003, 2.24)
+position = Vector2(9.536743e-07, 0.5000062)
+scale = Vector2(0.32, 1.6200001)
 texture = SubResource("CompressedTexture2D_fihxr")

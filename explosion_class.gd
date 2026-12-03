@@ -7,6 +7,7 @@ class_name Explosion
 
 @export var Duration : float
 @export var Force : float
+@export var Damage : float = 1.0
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -38,9 +39,9 @@ func _physics_process(delta: float) -> void:
 	
 	var FPS = 1.0 / delta;
 	
-	for RigidBody : RigidBody2D in self.get_overlapping_bodies():
-		if RigidBody is not GameRigidBody: continue
-		
+	for RBody : RigidBody2D in self.get_overlapping_bodies():
+		if RBody is not GameRigidBody: continue
+		var RigidBody : GameRigidBody = RBody
 		#var CollidedPositions = CollisionShape.shape.collide_and_get_contacts(
 			#self.global_transform, 
 			#RigidBody.CollisionShape.shape, 
@@ -49,9 +50,12 @@ func _physics_process(delta: float) -> void:
 		var CollidedPosition = RigidBody.global_position
 		
 		#for CollidedPosition : Vector2 in CollidedPositions:
-		#var Distance = self.global_position.distance_to(CollidedPosition)
-		#var ClosenessToMid = smoothstep(CollisionShape.shape.radius, 0.0, Distance)
+		var Distance = self.global_position.distance_to(CollidedPosition)
+		var ClosenessToMid = smoothstep(CollisionShape.shape.radius, 0.0, Distance)
+		
 		var Direction = (CollidedPosition - self.global_position)
+		
+		RigidBody.Health -= (Damage * ClosenessToMid)
 		
 		print("EXPLOSION FORCE ACTIVE!")
 		

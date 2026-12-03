@@ -4,6 +4,15 @@
 [ext_resource type="Texture2D" uid="uid://laiftbcv6vr3" path="res://ui_images/resource_symbol.png" id="2_sif21"]
 [ext_resource type="Texture2D" uid="uid://cxetga0qm2is8" path="res://ui_images/skull.png" id="3_omih6"]
 [ext_resource type="PackedScene" uid="uid://sftqawobatpw" path="res://projectile_ui_container.tscn" id="4_yeqjh"]
+[ext_resource type="Texture2D" uid="uid://b3nim2yqw62pn" path="res://game_images/settings.png" id="5_omih6"]
+[ext_resource type="Texture2D" uid="uid://u2esq4qkkjjy" path="res://game_images/reset.png" id="5_sif21"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_35ggv"]
+bg_color = Color(0.18, 0.18, 0.18, 0)
+skew = Vector2(-0.705, 0)
+border_width_top = 384
+border_color = Color(0, 0, 0, 1)
+border_blend = true
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5aggc"]
 bg_color = Color(0.18000486, 0.1800049, 0.18000478, 1)
@@ -15,16 +24,6 @@ border_width_bottom = 39
 border_color = Color(0.06053038, 0.06053035, 0.060530283, 1)
 border_blend = true
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_35ggv"]
-bg_color = Color(0.18, 0.18, 0.18, 0)
-skew = Vector2(-0.705, 0)
-border_width_top = 384
-border_color = Color(0, 0, 0, 1)
-border_blend = true
-
-[sub_resource type="SystemFont" id="SystemFont_pppj3"]
-font_names = PackedStringArray("Frank Ruehl CLM")
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ta1kb"]
 bg_color = Color(0, 0, 0, 1)
 skew = Vector2(-0.705, 0)
@@ -33,14 +32,28 @@ border_color = Color(0.14044744, 0.14044744, 0.14044744, 1)
 border_blend = true
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntps4"]
-bg_color = Color(1, 1, 1, 1)
+bg_color = Color(0.73237574, 0.4420758, 0.4365741, 1)
 skew = Vector2(-0.705, 0)
 border_width_top = 25
-border_color = Color(0.99999994, 0.7569786, 0.36808679, 1)
+border_color = Color(0.95599574, 0, 0.19240484, 1)
 border_blend = true
 
+[sub_resource type="SystemFont" id="SystemFont_pppj3"]
+font_names = PackedStringArray("Frank Ruehl CLM")
+subpixel_positioning = 0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkqfw"]
-bg_color = Color(0.36326233, 0, 0.056676656, 1)
+bg_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+skew = Vector2(-0.705, 0)
+border_width_left = 40
+border_width_top = 40
+border_width_right = 40
+border_width_bottom = 39
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2apv3"]
+bg_color = Color(0.8436556, 0.0001584705, 0.18034545, 1)
 skew = Vector2(-0.705, 0)
 border_width_left = 40
 border_width_top = 40
@@ -56,79 +69,65 @@ offset_right = 1153.0
 offset_bottom = 647.0
 script = ExtResource("1_2apv3")
 
-[node name="Panel" type="Panel" parent="." unique_id=1577590212]
+[node name="BackShadow" type="Panel" parent="." unique_id=1915509364]
 layout_mode = 0
-offset_left = 244.0
-offset_right = 949.0
-offset_bottom = 112.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
-
-[node name="InfoPanel" type="Panel" parent="." unique_id=1915509364]
-layout_mode = 0
-offset_left = -68.0
-offset_right = 237.0
-offset_bottom = 112.0
+offset_left = -112.0
+offset_top = -2.0
+offset_right = 1268.0
+offset_bottom = 137.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_35ggv")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="InfoPanel" unique_id=169089658]
+[node name="Panel" type="Panel" parent="." unique_id=1577590212]
 layout_mode = 0
-offset_left = 73.0
-offset_right = 272.0
-offset_bottom = 44.0
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_outline_size = 1
-theme_override_constants/shadow_offset_x = 4
-theme_override_constants/shadow_offset_y = 4
-theme_override_constants/outline_size = 7
-theme_override_fonts/normal_font = SubResource("SystemFont_pppj3")
-theme_override_font_sizes/normal_font_size = 22
-text = " [ CAPSULE NAME ]"
-vertical_alignment = 1
-
-[node name="InfoPanel2" type="Panel" parent="InfoPanel" unique_id=1476459926]
-layout_mode = 0
-offset_left = -8.0
-offset_top = 97.0
-offset_right = 339.0
+offset_left = -38.585
+offset_right = 754.0
 offset_bottom = 112.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_ta1kb")
-
-[node name="BarPanel" type="Panel" parent="InfoPanel/InfoPanel2" unique_id=1938444458]
-layout_mode = 0
-offset_right = 340.0
-offset_bottom = 9.0
-offset_transform_enabled = true
-offset_transform_position = Vector2(3, 3)
-theme_override_styles/panel = SubResource("StyleBoxFlat_ntps4")
-
-[node name="ResourcePanel" type="Panel" parent="." unique_id=272441533]
-layout_mode = 0
-offset_left = 936.0
-offset_right = 1064.0
-offset_bottom = 54.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
 
-[node name="ResourceSymbol" type="Sprite2D" parent="ResourcePanel" unique_id=1977028262]
-position = Vector2(35.00001, 28)
-scale = Vector2(0.53125036, 0.53125036)
+[node name="HFlowContainer" type="HFlowContainer" parent="Panel" unique_id=941200218]
+layout_mode = 0
+offset_left = 94.585
+offset_top = 56.0
+offset_right = 721.0
+offset_bottom = 244.0
+
+[node name="RegularFireContainer" parent="Panel/HFlowContainer" unique_id=13779589 instance=ExtResource("4_yeqjh")]
+layout_mode = 2
+
+[node name="ProjectileContainer1" parent="Panel/HFlowContainer" unique_id=1162507504 instance=ExtResource("4_yeqjh")]
+layout_mode = 2
+
+[node name="ProjectileContainer2" parent="Panel/HFlowContainer" unique_id=587340451 instance=ExtResource("4_yeqjh")]
+layout_mode = 2
+
+[node name="ProjectileContainer3" parent="Panel/HFlowContainer" unique_id=710934 instance=ExtResource("4_yeqjh")]
+layout_mode = 2
+
+[node name="ProjectileContainer4" parent="Panel/HFlowContainer" unique_id=701991839 instance=ExtResource("4_yeqjh")]
+layout_mode = 2
+
+[node name="ProjectileContainer5" parent="Panel/HFlowContainer" unique_id=985636395 instance=ExtResource("4_yeqjh")]
+layout_mode = 2
+
+[node name="ResourceSymbol" type="Sprite2D" parent="Panel" unique_id=1977028262]
+position = Vector2(713.085, 43.5)
+scale = Vector2(0.96250004, 0.96250004)
 texture = ExtResource("2_sif21")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="ResourcePanel" unique_id=645216924]
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel" unique_id=645216924]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 2.0
-offset_right = 110.0
-offset_bottom = 50.0
+offset_left = 677.085
+offset_top = 10.5
+offset_right = 758.085
+offset_bottom = 74.5
 theme_override_colors/default_color = Color(1, 0.7833333, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 0.45761013, 0.020189695, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_outline_size = 10
+theme_override_colors/font_shadow_color = Color(0.12963259, 0.039895073, 2.1057204e-08, 1)
+theme_override_constants/shadow_outline_size = 22
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/normal_font_size = 34
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/normal_font_size = 46
 bbcode_enabled = true
 text = " 99"
 fit_content = true
@@ -136,27 +135,64 @@ scroll_active = false
 tab_size = 0
 vertical_alignment = 1
 
+[node name="InfoPanel2" type="Panel" parent="Panel" unique_id=1476459926]
+layout_mode = 0
+offset_left = 804.0
+offset_top = 57.0
+offset_right = 1026.0
+offset_bottom = 72.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ta1kb")
+
+[node name="BarPanel" type="Panel" parent="Panel/InfoPanel2" unique_id=1938444458]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 215.0
+offset_bottom = 9.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, 3)
+offset_transform_pivot = Vector2(-107, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_ntps4")
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Panel" unique_id=169089658]
+layout_mode = 0
+offset_left = 658.585
+offset_top = 82.0
+offset_right = 820.585
+offset_bottom = 114.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 9
+theme_override_fonts/normal_font = SubResource("SystemFont_pppj3")
+theme_override_font_sizes/normal_font_size = 17
+text = "[CAPSULE NAME]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="ResourcePanel2" type="Panel" parent="." unique_id=1229136998]
 layout_mode = 0
-offset_left = 976.0
-offset_top = 58.0
-offset_right = 1218.0
-offset_bottom = 112.0
+offset_left = 738.0
+offset_right = 961.0
+offset_bottom = 54.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
 
 [node name="ResourceSymbol" type="Sprite2D" parent="ResourcePanel2" unique_id=1612834515]
-position = Vector2(41.000034, 28.000002)
+modulate = Color(0.9999935, 0.36626852, 0.39659342, 1)
+position = Vector2(49.000034, 27)
 scale = Vector2(0.5499997, 0.5499997)
 texture = ExtResource("3_omih6")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="ResourcePanel2" unique_id=631094997]
 layout_mode = 0
-offset_left = 64.0
-offset_top = 3.0
-offset_right = 179.0
-offset_bottom = 50.0
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0.4817897, 0.4817894, 0.48178947, 1)
+offset_left = 83.0
+offset_top = 2.0
+offset_right = 198.0
+offset_bottom = 49.0
+theme_override_colors/default_color = Color(1, 0.3647059, 0.39607844, 1)
+theme_override_colors/font_outline_color = Color(0.4607873, 0.14810017, 0.25891978, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_outline_size = 17
 theme_override_constants/shadow_offset_x = 0
@@ -171,34 +207,28 @@ autowrap_mode = 0
 tab_size = 0
 vertical_alignment = 1
 
-[node name="ResourcePanel3" type="Panel" parent="." unique_id=1600880659]
+[node name="MENU" type="Panel" parent="." unique_id=1600880659]
 layout_mode = 0
-offset_left = 1069.0
+offset_left = 1079.0
 offset_right = 1223.0
 offset_bottom = 54.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_jkqfw")
 
-[node name="HFlowContainer" type="HFlowContainer" parent="." unique_id=941200218]
+[node name="Settings" type="Sprite2D" parent="MENU" unique_id=1188487940]
+modulate = Color(0.3553136, 0.35531354, 0.35531357, 1)
+position = Vector2(45.999996, 26.000004)
+scale = Vector2(0.7499999, 0.7499999)
+texture = ExtResource("5_omih6")
+
+[node name="RESET" type="Panel" parent="." unique_id=1627386615]
 layout_mode = 0
-offset_left = 337.0
-offset_top = 56.0
-offset_right = 965.0
-offset_bottom = 156.0
+offset_left = 965.0
+offset_right = 1075.0
+offset_bottom = 54.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_2apv3")
 
-[node name="RegularFireContainer" parent="HFlowContainer" unique_id=13779589 instance=ExtResource("4_yeqjh")]
-layout_mode = 2
-
-[node name="ProjectileContainer1" parent="HFlowContainer" unique_id=1162507504 instance=ExtResource("4_yeqjh")]
-layout_mode = 2
-
-[node name="ProjectileContainer2" parent="HFlowContainer" unique_id=587340451 instance=ExtResource("4_yeqjh")]
-layout_mode = 2
-
-[node name="ProjectileContainer3" parent="HFlowContainer" unique_id=710934 instance=ExtResource("4_yeqjh")]
-layout_mode = 2
-
-[node name="ProjectileContainer4" parent="HFlowContainer" unique_id=701991839 instance=ExtResource("4_yeqjh")]
-layout_mode = 2
-
-[node name="ProjectileContainer5" parent="HFlowContainer" unique_id=985636395 instance=ExtResource("4_yeqjh")]
-layout_mode = 2
+[node name="Reset" type="Sprite2D" parent="RESET" unique_id=462607463]
+modulate = Color(0.13465193, 0, 0.011695574, 1)
+position = Vector2(56.999966, 25.999998)
+scale = Vector2(0.7179488, 0.71794873)
+texture = ExtResource("5_sif21")

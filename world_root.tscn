@@ -5,15 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://ddrhfue64346a" path="res://caps/cap_bullet.tscn" id="3_3sann"]
 [ext_resource type="PackedScene" uid="uid://1rjtviq80dl1" path="res://ui_root.tscn" id="3_5crvj"]
 [ext_resource type="PackedScene" uid="uid://bdt2563g14755" path="res://WallObject1.tscn" id="3_8dww3"]
+[ext_resource type="Texture2D" uid="uid://v1a6thgedk2r" path="res://game_images/spacebg.png" id="5_5crvj"]
+[ext_resource type="Script" uid="uid://ca2ydig1ilqjj" path="res://planet_root.gd" id="5_ta1kb"]
+[ext_resource type="Texture2D" uid="uid://bpeba4eyej468" path="res://game_images/starsbg.png" id="6_35ggv"]
+[ext_resource type="Texture2D" uid="uid://64ww17vcy2n0" path="res://game_images/big_blur.png" id="7_ta1kb"]
 [ext_resource type="Texture2D" uid="uid://chp1g34vda7ai" path="res://game_images/planet_surface.png" id="9_35ggv"]
-
-[sub_resource type="Gradient" id="Gradient_0pku2"]
-colors = PackedColorArray(0.008202022, 0.008202025, 0.008202025, 1, 0.24840015, 0.24840018, 0.24840015, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_3sann"]
-gradient = SubResource("Gradient_0pku2")
-width = 1342
-height = 196
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xuhna"]
 size = Vector2(286, 91.86322)
@@ -33,13 +29,30 @@ SELECTED_LOADOUT = Array[PackedScene]([ExtResource("3_3sann"), null, null, null,
 [node name="ShipRoot" parent="." unique_id=694269702 instance=ExtResource("1_fo4su")]
 position = Vector2(0, 169.17)
 
+[node name="CapBullet" parent="." unique_id=1949552945 instance=ExtResource("3_3sann")]
+position = Vector2(941, 207)
+
 [node name="PlanetRoot" type="Node2D" parent="." unique_id=874904609]
 position = Vector2(1153, 647)
+script = ExtResource("5_ta1kb")
 
-[node name="Sprite2D" type="Sprite2D" parent="PlanetRoot" unique_id=812599656]
-position = Vector2(-64, 31)
-scale = Vector2(1.0953801, 0.68367344)
-texture = SubResource("GradientTexture2D_3sann")
+[node name="Spacebg" type="Sprite2D" parent="PlanetRoot" unique_id=111966851]
+modulate = Color(0.33123288, 0.1966416, 0.13945448, 1)
+z_index = -4096
+position = Vector2(-579, -321)
+scale = Vector2(1.4140435, 1.206642)
+texture = ExtResource("5_5crvj")
+
+[node name="Starsbg" type="Sprite2D" parent="PlanetRoot" unique_id=2009385191]
+position = Vector2(-585.50006, -305.5)
+scale = Vector2(1.5944308, 1.5590407)
+texture = ExtResource("6_35ggv")
+
+[node name="BigBlur" type="Sprite2D" parent="PlanetRoot" unique_id=2145141158]
+modulate = Color(1, 0.81, 0.81, 0.6039216)
+position = Vector2(-313, 193.99997)
+scale = Vector2(2.6712499, 0.94125)
+texture = ExtResource("7_ta1kb")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="PlanetRoot" unique_id=1493074199]
 
@@ -65,20 +78,18 @@ scale = Vector2(1.3968009, 1)
 texture = ExtResource("9_35ggv")
 
 [node name="Wall" parent="PlanetRoot" unique_id=429086308 instance=ExtResource("3_8dww3")]
-position = Vector2(-163.945, -114)
+position = Vector2(-214, -96)
+
+[node name="Wall2" parent="PlanetRoot" unique_id=1890176692 instance=ExtResource("3_8dww3")]
+position = Vector2(-153, -96)
+
+[node name="Wall3" parent="PlanetRoot" unique_id=919330936 instance=ExtResource("3_8dww3")]
+position = Vector2(-90, -94)
 
 [node name="Wall5" parent="PlanetRoot" unique_id=1220742781 instance=ExtResource("3_8dww3")]
-position = Vector2(-163.945, -234)
-rotation = 1.4381514
+position = Vector2(-195, -146)
+rotation = 1.5463617
 
-[node name="Wall2" parent="PlanetRoot" unique_id=1505651334 instance=ExtResource("3_8dww3")]
-position = Vector2(-139.16, -114)
-
-[node name="Wall3" parent="PlanetRoot" unique_id=829213233 instance=ExtResource("3_8dww3")]
-position = Vector2(-113.69501, -114)
-
-[node name="Wall4" parent="PlanetRoot" unique_id=1314314930 instance=ExtResource("3_8dww3")]
-position = Vector2(-189, -114)
-
-[node name="CapBullet" parent="." unique_id=1949552945 instance=ExtResource("3_3sann")]
-position = Vector2(999, 277)
+[node name="Wall6" parent="PlanetRoot" unique_id=2142795156 instance=ExtResource("3_8dww3")]
+position = Vector2(-111, -146)
+rotation = 1.6179202

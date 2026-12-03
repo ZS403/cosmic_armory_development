@@ -4,23 +4,31 @@ class_name GameRigidBody
 var CollisionShape : CollisionShape2D = null
 @onready var broken_sprite: Sprite2D = $BrokenSprite
 
-var MaxHealth : float = 0.0
+@export var MaxHealth : float = 5.0
 @export var Health : float = 5.0:
 	set(new_health):
-		Health = max(0, new_health)
+		Health = clamp(new_health, 0.0, MaxHealth)
 		
-		var RatioToFullHealth = MaxHealth / Health
+		if Health < 0.001:
+			self.queue_free()
+			return
+		
+		var RatioToFullHealth = (Health / MaxHealth)
+		
+		print("Health: ", Health)
 		
 		_set_broken_sprite(0)
 		
-		if RatioToFullHealth < 0.75:
-			_set_broken_sprite(1)
-		elif RatioToFullHealth < 0.5:
-			_set_broken_sprite(2)
-		elif RatioToFullHealth < 0.25:
+		if RatioToFullHealth < 0.3:
 			_set_broken_sprite(3)
+		elif RatioToFullHealth < 0.6:
+			_set_broken_sprite(2)
+		elif RatioToFullHealth < 0.8:
+			_set_broken_sprite(1)
 	get:
 		return Health
+
+var LastFrameVelocity = Vector2.ZERO
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -36,24 +44,27 @@ const BROKEN_3 = preload("uid://dgenno7ti2mtc")
 
 func _ready() -> void:
 	CollisionShape = self.find_child("CollisionShape2D")
-	MaxHealth = Health
 	
 	_set_broken_sprite(0)
 
 func _process(delta: float) -> void:
-	pass
-
-func _integrate_forces(state : PhysicsDirectBodyState2D) -> void:
-	var ContactCount = state.get_contact_count()
-	var TotalImpulse := Vector2.ZERO
+	var Vel = self.linear_velocity
+	if LastFrameVelocity == Vector2.ZERO: 
+		LastFrameVelocity = Vel
 	
-	for i in range(ContactCount):
-		var Imp := state.get_contact_impulse(i)
-		TotalImpulse += Imp
+	var VelocityLength = self.linear_velocity.length()
+	var OldVelocityLength = LastFrameVelocity.length()
 	
-	var ImpulseMagnitude := TotalImpulse.length()
+	if OldVelocityLength > 170 and VelocityLength < 30:
+		var Diff = abs(OldVelocityLength - VelocityLength)
+		var DiffRatio = smoothstep(100, 1500, Diff)
+		
+		var Damage = DiffRatio * 5.0
+		
+		print("damage dealt: ", Damage)
+		Health -= Damage
 	
-	print(ImpulseMagnitude)
+	LastFrameVelocity = self.linear_velocity
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 

@@ -20,6 +20,7 @@ class_name Projectile
 @export var Weight : float = 1.0
 @export var GravityInfluence : float = 1.0
 @export var Force : float = 1.0
+@export var Damage : float = 4.0
 
 @export var InitialVelocity : Vector2 = Vector2.ZERO
 @export var CollisionExplosion : Explosion
@@ -61,7 +62,10 @@ func _physics_process(DT : float) -> void:
 
 func _on_body_shape_entered(body_rid: RID, Body : Node, body_shape_index: int, local_shape_index: int) -> void:
 	print(Body.name)
-	if Body is RigidBody2D: Body.apply_impulse(-CurrentFrameVelocity.normalized() * Force, self.global_position)
+	if Body is GameRigidBody: 
+		Body.apply_impulse(-CurrentFrameVelocity.normalized() * Force, self.global_position)
+		Body.Health -= (Damage)
+	
 	self.Collisions += 1
 	
 	if self.Collisions >= CollisionLimit:
