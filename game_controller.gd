@@ -1,15 +1,19 @@
 extends Node2D
 class_name GameController
 
-static var This = null
+static var This : GameController = null
 static var CurrentGravity = 30.0
 static var MouseIsOnButton : bool = false
+
+var CurrentResources = 0
+var CurrentLevel : PlanetRoot = null
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
 @export var SELECTED_LOADOUT : Array[PackedScene] = []
+@export var SELECTED_PROJECTILE : Projectile = null
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -39,10 +43,25 @@ enum SECONDARY_GAME_STAGES {
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
+const PLANET_ROOT_1 = preload("uid://chjvoiu640qcn")
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 	This = self
-	pass # Replace with function body.
+	
+	_load_level(PLANET_ROOT_1)
 
 func _process(delta: float) -> void:
 	pass
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+
+func _load_level(Level : PackedScene):
+	if CurrentLevel: CurrentLevel.queue_free()
+	
+	CurrentLevel = PLANET_ROOT_1.instantiate()
+	self.add_child(CurrentLevel)
+	
+	GUIController.This._sync_slots()

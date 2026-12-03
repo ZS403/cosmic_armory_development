@@ -4,92 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://dbyw2blmw0qnf" path="res://ship_root.tscn" id="1_fo4su"]
 [ext_resource type="PackedScene" uid="uid://ddrhfue64346a" path="res://caps/cap_bullet.tscn" id="3_3sann"]
 [ext_resource type="PackedScene" uid="uid://1rjtviq80dl1" path="res://ui_root.tscn" id="3_5crvj"]
-[ext_resource type="PackedScene" uid="uid://bdt2563g14755" path="res://WallObject1.tscn" id="3_8dww3"]
-[ext_resource type="Texture2D" uid="uid://v1a6thgedk2r" path="res://game_images/spacebg.png" id="5_5crvj"]
-[ext_resource type="Script" uid="uid://ca2ydig1ilqjj" path="res://planet_root.gd" id="5_ta1kb"]
-[ext_resource type="Texture2D" uid="uid://bpeba4eyej468" path="res://game_images/starsbg.png" id="6_35ggv"]
-[ext_resource type="Texture2D" uid="uid://64ww17vcy2n0" path="res://game_images/big_blur.png" id="7_ta1kb"]
-[ext_resource type="Texture2D" uid="uid://chp1g34vda7ai" path="res://game_images/planet_surface.png" id="9_35ggv"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xuhna"]
-size = Vector2(286, 91.86322)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_35ggv"]
-size = Vector2(263.71417, 92.183304)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ta1kb"]
-size = Vector2(311.2957, 92.77525)
 
 [node name="GameController" type="Node2D" unique_id=1104468223]
 script = ExtResource("1_0pku2")
-SELECTED_LOADOUT = Array[PackedScene]([ExtResource("3_3sann"), null, null, null, null, null])
+SELECTED_LOADOUT = Array[PackedScene]([ExtResource("3_3sann"), ExtResource("3_3sann"), ExtResource("3_3sann"), null, null, null])
 
 [node name="UI_Root" parent="." unique_id=1453647320 instance=ExtResource("3_5crvj")]
 
 [node name="ShipRoot" parent="." unique_id=694269702 instance=ExtResource("1_fo4su")]
 position = Vector2(0, 169.17)
 
-[node name="CapBullet" parent="." unique_id=1949552945 instance=ExtResource("3_3sann")]
-position = Vector2(941, 207)
-
-[node name="PlanetRoot" type="Node2D" parent="." unique_id=874904609]
-position = Vector2(1153, 647)
-script = ExtResource("5_ta1kb")
-
-[node name="Spacebg" type="Sprite2D" parent="PlanetRoot" unique_id=111966851]
-modulate = Color(0.33123288, 0.1966416, 0.13945448, 1)
-z_index = -4096
-position = Vector2(-579, -321)
-scale = Vector2(1.4140435, 1.206642)
-texture = ExtResource("5_5crvj")
-
-[node name="Starsbg" type="Sprite2D" parent="PlanetRoot" unique_id=2009385191]
-position = Vector2(-585.50006, -305.5)
-scale = Vector2(1.5944308, 1.5590407)
-texture = ExtResource("6_35ggv")
-
-[node name="BigBlur" type="Sprite2D" parent="PlanetRoot" unique_id=2145141158]
-modulate = Color(1, 0.81, 0.81, 0.6039216)
-position = Vector2(-313, 193.99997)
-scale = Vector2(2.6712499, 0.94125)
-texture = ExtResource("7_ta1kb")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="PlanetRoot" unique_id=1493074199]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanetRoot/StaticBody2D" unique_id=125745940]
-position = Vector2(-144, -1.5)
-shape = SubResource("RectangleShape2D_xuhna")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="PlanetRoot/StaticBody2D" unique_id=2040903001]
-position = Vector2(-416.62195, 5.0303955)
-rotation = -0.04886922
-scale = Vector2(0.99999976, 0.99999976)
-shape = SubResource("RectangleShape2D_35ggv")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="PlanetRoot/StaticBody2D" unique_id=902830692]
-position = Vector2(-699.39, 30.04065)
-rotation = -0.12042772
-scale = Vector2(0.9999993, 0.9999993)
-shape = SubResource("RectangleShape2D_ta1kb")
-
-[node name="PlanetSurface" type="Sprite2D" parent="PlanetRoot/StaticBody2D" unique_id=1965015064]
-position = Vector2(-678, -209)
-scale = Vector2(1.3968009, 1)
-texture = ExtResource("9_35ggv")
-
-[node name="Wall" parent="PlanetRoot" unique_id=429086308 instance=ExtResource("3_8dww3")]
-position = Vector2(-214, -96)
-
-[node name="Wall2" parent="PlanetRoot" unique_id=1890176692 instance=ExtResource("3_8dww3")]
-position = Vector2(-153, -96)
-
-[node name="Wall3" parent="PlanetRoot" unique_id=919330936 instance=ExtResource("3_8dww3")]
-position = Vector2(-90, -94)
-
-[node name="Wall5" parent="PlanetRoot" unique_id=1220742781 instance=ExtResource("3_8dww3")]
-position = Vector2(-195, -146)
-rotation = 1.5463617
-
-[node name="Wall6" parent="PlanetRoot" unique_id=2142795156 instance=ExtResource("3_8dww3")]
-position = Vector2(-111, -146)
-rotation = 1.6179202
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2022400482]
+position = Vector2(576, 323)
+position_smoothing_enabled = true
+position_smoothing_speed = 5.4

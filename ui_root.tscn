@@ -77,44 +77,44 @@ offset_right = 1268.0
 offset_bottom = 137.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_35ggv")
 
-[node name="Panel" type="Panel" parent="." unique_id=1577590212]
+[node name="HotbarPanel" type="Panel" parent="." unique_id=1577590212]
 layout_mode = 0
 offset_left = -38.585
 offset_right = 754.0
 offset_bottom = 112.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
 
-[node name="HFlowContainer" type="HFlowContainer" parent="Panel" unique_id=941200218]
+[node name="HFlowContainer" type="HFlowContainer" parent="HotbarPanel" unique_id=941200218]
 layout_mode = 0
 offset_left = 94.585
 offset_top = 56.0
 offset_right = 721.0
 offset_bottom = 244.0
 
-[node name="RegularFireContainer" parent="Panel/HFlowContainer" unique_id=13779589 instance=ExtResource("4_yeqjh")]
+[node name="RegularFireContainer" parent="HotbarPanel/HFlowContainer" unique_id=13779589 instance=ExtResource("4_yeqjh")]
 layout_mode = 2
 
-[node name="ProjectileContainer1" parent="Panel/HFlowContainer" unique_id=1162507504 instance=ExtResource("4_yeqjh")]
+[node name="ProjectileContainer1" parent="HotbarPanel/HFlowContainer" unique_id=1162507504 instance=ExtResource("4_yeqjh")]
 layout_mode = 2
 
-[node name="ProjectileContainer2" parent="Panel/HFlowContainer" unique_id=587340451 instance=ExtResource("4_yeqjh")]
+[node name="ProjectileContainer2" parent="HotbarPanel/HFlowContainer" unique_id=587340451 instance=ExtResource("4_yeqjh")]
 layout_mode = 2
 
-[node name="ProjectileContainer3" parent="Panel/HFlowContainer" unique_id=710934 instance=ExtResource("4_yeqjh")]
+[node name="ProjectileContainer3" parent="HotbarPanel/HFlowContainer" unique_id=710934 instance=ExtResource("4_yeqjh")]
 layout_mode = 2
 
-[node name="ProjectileContainer4" parent="Panel/HFlowContainer" unique_id=701991839 instance=ExtResource("4_yeqjh")]
+[node name="ProjectileContainer4" parent="HotbarPanel/HFlowContainer" unique_id=701991839 instance=ExtResource("4_yeqjh")]
 layout_mode = 2
 
-[node name="ProjectileContainer5" parent="Panel/HFlowContainer" unique_id=985636395 instance=ExtResource("4_yeqjh")]
+[node name="ProjectileContainer5" parent="HotbarPanel/HFlowContainer" unique_id=985636395 instance=ExtResource("4_yeqjh")]
 layout_mode = 2
 
-[node name="ResourceSymbol" type="Sprite2D" parent="Panel" unique_id=1977028262]
+[node name="ResourceSymbol" type="Sprite2D" parent="HotbarPanel" unique_id=1977028262]
 position = Vector2(713.085, 43.5)
 scale = Vector2(0.96250004, 0.96250004)
 texture = ExtResource("2_sif21")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Panel" unique_id=645216924]
+[node name="RichTextLabel" type="RichTextLabel" parent="HotbarPanel" unique_id=645216924]
 layout_mode = 0
 offset_left = 677.085
 offset_top = 10.5
@@ -135,7 +135,7 @@ scroll_active = false
 tab_size = 0
 vertical_alignment = 1
 
-[node name="InfoPanel2" type="Panel" parent="Panel" unique_id=1476459926]
+[node name="InfoPanel2" type="Panel" parent="HotbarPanel" unique_id=1476459926]
 layout_mode = 0
 offset_left = 804.0
 offset_top = 57.0
@@ -143,7 +143,7 @@ offset_right = 1026.0
 offset_bottom = 72.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ta1kb")
 
-[node name="BarPanel" type="Panel" parent="Panel/InfoPanel2" unique_id=1938444458]
+[node name="BarPanel" type="Panel" parent="HotbarPanel/InfoPanel2" unique_id=1938444458]
 layout_mode = 0
 offset_left = 1.0
 offset_right = 215.0
@@ -153,7 +153,7 @@ offset_transform_position = Vector2(3, 3)
 offset_transform_pivot = Vector2(-107, 0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_ntps4")
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="Panel" unique_id=169089658]
+[node name="RichTextLabel2" type="RichTextLabel" parent="HotbarPanel" unique_id=169089658]
 layout_mode = 0
 offset_left = 658.585
 offset_top = 82.0
@@ -228,7 +228,7 @@ offset_bottom = 54.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_2apv3")
 
 [node name="Reset" type="Sprite2D" parent="RESET" unique_id=462607463]
-modulate = Color(0.13465193, 0, 0.011695574, 1)
+modulate = Color(0.7459508, 3.017798e-05, 0.18765524, 1)
 position = Vector2(56.999966, 25.999998)
 scale = Vector2(0.7179488, 0.71794873)
 texture = ExtResource("5_sif21")

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://sftqawobatpw"]
 
 [ext_resource type="Script" uid="uid://d2krl8vsjvsrx" path="res://ui_capsule_button.gd" id="1_5s0m3"]
+[ext_resource type="Texture2D" uid="uid://64ww17vcy2n0" path="res://game_images/big_blur.png" id="2_co678"]
 [ext_resource type="Texture2D" uid="uid://83hq8fkqfen1" path="res://ui_images/resource_symbol2.png" id="2_wsajk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xok3q"]
@@ -43,8 +44,6 @@ shadow_size = 3
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l7ach"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yxw34"]
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_t4sea"]
 
 [sub_resource type="Animation" id="Animation_5s0m3"]
 length = 0.001
@@ -385,6 +384,29 @@ clip_contents = true
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5s0m3")
 
+[node name="ColorBlur" type="Sprite2D" parent="Panel2" unique_id=905128157]
+modulate = Color(1, 0, 0, 1)
+self_modulate = Color(0.47397572, 0.47397572, 0.47397572, 1)
+position = Vector2(34, 67)
+scale = Vector2(0.24437504, 0.24437504)
+texture = ExtResource("2_co678")
+
+[node name="LightBlur" type="Sprite2D" parent="Panel2" unique_id=821015062]
+self_modulate = Color(0.47397572, 0.47397572, 0.47397572, 1)
+position = Vector2(93, 67.00001)
+scale = Vector2(0.2775, 0.2775)
+texture = ExtResource("2_co678")
+
+[node name="DarkBlur" type="Sprite2D" parent="Panel2" unique_id=1177982063]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(-15, 16)
+scale = Vector2(0.2775, 0.2775)
+texture = ExtResource("2_co678")
+
+[node name="CapArtSprite" type="Sprite2D" parent="Panel2" unique_id=1152120820]
+position = Vector2(46.500004, 47)
+scale = Vector2(1.1341465, 1.1463414)
+
 [node name="Panel" type="Panel" parent="Panel2" unique_id=1656728553]
 layout_mode = 0
 offset_left = 38.0
@@ -405,12 +427,12 @@ offset_top = 63.0
 offset_right = 94.0
 offset_bottom = 98.0
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0.11858135, 0.11858139, 0.11858138, 1)
+theme_override_colors/font_outline_color = Color(0.4974739, 0.4974736, 0.49747366, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_outline_size = 8
+theme_override_constants/shadow_outline_size = 13
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
-theme_override_constants/outline_size = 5
+theme_override_constants/outline_size = 4
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = " 99"
@@ -428,7 +450,8 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_jrknt")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_l7ach")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_yxw34")
 action_mode = 0
-icon = SubResource("ViewportTexture_t4sea")
+shortcut_feedback = false
+shortcut_in_tooltip = false
 alignment = 0
 autowrap_mode = 1
 vertical_icon_alignment = 0

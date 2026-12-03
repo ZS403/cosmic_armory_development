@@ -7,22 +7,19 @@ class_name CapsuleContainer
 
 @onready var button: Button = $Button
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var color_blur: Sprite2D = $Panel2/ColorBlur
 
 @onready var resource_label : RichTextLabel = $Panel2/RichTextLabel
 var resource_texture = preload("uid://laiftbcv6vr3")
 
-@export var ProjectileInUse : Projectile = null
+@export var ProjectileInSlot : PackedScene = null
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
-
-
 
 func _ready() -> void:
-	resource_label.text = " " + "1"
-	
-	pass
+	_sync_visual()
 
 func _process(DT : float) -> void:
 	if button.is_hovered():
@@ -50,6 +47,12 @@ func _on_button_pressed() -> void:
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+
+func _sync_visual():
+	if ProjectileInSlot == null: return
+	
+	resource_label.text = " " + str(ProjectileInSlot.CapResourcePrice)
+	color_blur.modulate = ProjectileInSlot.CapColor
 
 func _toggle_selected_visuals(Toggle : bool):
 	if Toggle:

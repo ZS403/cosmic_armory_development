@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bmhc37xd4627i" path="res://projectile_class.gd" id="1_mflbl"]
 [ext_resource type="Script" uid="uid://hkbrp2xyemv6" path="res://explosion_class.gd" id="2_o361s"]
+[ext_resource type="Texture2D" uid="uid://bt6n0aq12cmbn" path="res://game_images/capbullet.png" id="2_qybu2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mflbl"]
 radius = 3.5
@@ -23,6 +24,8 @@ max_contacts_reported = 10
 script = ExtResource("1_mflbl")
 Force = 17.39
 CollisionExplosion = NodePath("Explosion")
+CapArt = ExtResource("2_qybu2")
+CapColor = Color(0.9963439, 0.6475567, 0, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517380716]
 shape = SubResource("CircleShape2D_mflbl")

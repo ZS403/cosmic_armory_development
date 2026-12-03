@@ -23,7 +23,7 @@ script = ExtResource("1_7jimn")
 [node name="ShipBody" type="Node2D" parent="." unique_id=37401522]
 
 [node name="Spaceship" type="Sprite2D" parent="ShipBody" unique_id=1472245551]
-position = Vector2(70, 149)
+position = Vector2(146.34598, 174.5)
 scale = Vector2(0.6178452, 0.6178451)
 texture = ExtResource("2_lmppf")
 
@@ -33,7 +33,7 @@ position = Vector2(-5, 124)
 texture = SubResource("GradientTexture2D_7jimn")
 
 [node name="CanonRoot" type="Node2D" parent="ShipBody" unique_id=1365191086]
-position = Vector2(127, 144.115)
+position = Vector2(203.34598, 169.615)
 
 [node name="BarrelRoot" type="Node2D" parent="ShipBody/CanonRoot" unique_id=1693910172]
 
@@ -41,6 +41,9 @@ position = Vector2(127, 144.115)
 scale = Vector2(0.52337855, 0.52337855)
 texture = ExtResource("3_5krru")
 offset = Vector2(100.64, 0)
+
+[node name="ShotPoint" type="Node2D" parent="ShipBody/CanonRoot/BarrelRoot" unique_id=2120404429]
+position = Vector2(78, 0)
 
 [node name="CanonCap" type="Sprite2D" parent="ShipBody/CanonRoot" unique_id=238160345]
 scale = Vector2(0.66880345, 0.66880345)

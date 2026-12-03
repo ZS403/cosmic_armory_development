@@ -26,6 +26,10 @@ class_name Projectile
 @export var CollisionExplosion : Explosion
 @export var CollisionLimit : int = 1
 
+@export var CapResourcePrice : int = 1
+@export var CapArt : Texture = null
+@export var CapColor : Color = Color.ANTIQUE_WHITE
+
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 

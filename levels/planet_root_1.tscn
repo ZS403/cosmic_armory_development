@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://chjvoiu640qcn"]
+
+[ext_resource type="Script" uid="uid://ca2ydig1ilqjj" path="res://planet_root.gd" id="1_olmjc"]
+[ext_resource type="Texture2D" uid="uid://v1a6thgedk2r" path="res://game_images/spacebg.png" id="2_27r8d"]
+[ext_resource type="Texture2D" uid="uid://bpeba4eyej468" path="res://game_images/starsbg.png" id="3_c33pk"]
+[ext_resource type="Texture2D" uid="uid://64ww17vcy2n0" path="res://game_images/big_blur.png" id="4_pp18g"]
+[ext_resource type="Texture2D" uid="uid://chp1g34vda7ai" path="res://game_images/planet_surface.png" id="5_qlkj5"]
+[ext_resource type="PackedScene" uid="uid://bdt2563g14755" path="res://WallObject1.tscn" id="6_dirj6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xuhna"]
+size = Vector2(286, 91.86322)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_35ggv"]
+size = Vector2(263.71417, 92.183304)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ta1kb"]
+size = Vector2(394.86316, 289.23633)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65c7v"]
+size = Vector2(929.3482, 293.66705)
+
+[node name="PlanetRoot" type="Node2D" unique_id=297576868 node_paths=PackedStringArray("CameraFocusPoint")]
+script = ExtResource("1_olmjc")
+CameraFocusPoint = NodePath("Focus")
+
+[node name="Focus" type="Node2D" parent="." unique_id=1460089546]
+position = Vector2(1434, 311)
+
+[node name="Spacebg" type="Sprite2D" parent="." unique_id=938032815]
+modulate = Color(0.33123288, 0.1966416, 0.13945448, 1)
+z_index = -4096
+position = Vector2(708.00006, 331)
+scale = Vector2(1.8801454, 1.7066422)
+texture = ExtResource("2_27r8d")
+
+[node name="Starsbg" type="Sprite2D" parent="." unique_id=533367782]
+z_index = -85
+position = Vector2(576.4999, 342.00003)
+scale = Vector2(1.6234868, 1.6051661)
+texture = ExtResource("3_c33pk")
+
+[node name="BigBlur" type="Sprite2D" parent="." unique_id=1255317930]
+modulate = Color(1, 0.81, 0.81, 0.6039216)
+z_index = -49
+position = Vector2(1797.25, 805)
+scale = Vector2(3.430625, 0.94125)
+texture = ExtResource("4_pp18g")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=280806253]
+position = Vector2(916, -64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1588008057]
+position = Vector2(853.25, 662.5)
+shape = SubResource("RectangleShape2D_xuhna")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=154890127]
+position = Vector2(581.76807, 669)
+rotation = -0.04886922
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_35ggv")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1634391997]
+position = Vector2(269.32007, 796.549)
+rotation = -0.12042773
+scale = Vector2(0.99999917, 0.99999917)
+shape = SubResource("RectangleShape2D_ta1kb")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1209710995]
+position = Vector2(-362.52136, 924.4026)
+rotation = -0.22863813
+scale = Vector2(0.999999, 0.999999)
+shape = SubResource("RectangleShape2D_65c7v")
+
+[node name="PlanetSurface" type="Sprite2D" parent="StaticBody2D" unique_id=280534820]
+position = Vector2(319.25, 455)
+scale = Vector2(1.3968009, 1)
+texture = ExtResource("5_qlkj5")
+
+[node name="Wall" parent="." unique_id=429086308 instance=ExtResource("6_dirj6")]
+position = Vector2(1644, 500)
+
+[node name="Wall2" parent="." unique_id=73968254 instance=ExtResource("6_dirj6")]
+position = Vector2(1705, 500)
+
+[node name="Wall3" parent="." unique_id=2119276790 instance=ExtResource("6_dirj6")]
+position = Vector2(1768, 502)
+
+[node name="Wall5" parent="." unique_id=1033923904 instance=ExtResource("6_dirj6")]
+position = Vector2(1663, 450)
+rotation = 1.5463617
+
+[node name="Wall6" parent="." unique_id=1247489033 instance=ExtResource("6_dirj6")]
+position = Vector2(1747, 450)
+rotation = 1.6179202

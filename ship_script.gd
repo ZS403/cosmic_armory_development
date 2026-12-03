@@ -11,6 +11,7 @@ var MousePos : Vector2 = Vector2.ZERO
 @onready var barrel_sprite_2d: Sprite2D = $ShipBody/CanonRoot/BarrelRoot/BarrelSprite2D
 
 @onready var ship_body: Node2D = $ShipBody
+@onready var shot_point: Node2D = $ShipBody/CanonRoot/BarrelRoot/ShotPoint
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -34,6 +35,10 @@ func _process(DT : float) -> void:
 	SineX += sin((TIME + 24) * 0.3) * 1.34
 	
 	ship_body.position.x = SineX
+	
+	var SineD = sin((TIME + 11) * 0.5) * 1.5;
+	
+	ship_body.rotation_degrees = SineD
 
 func _input(event):
 	if event is InputEventMouseButton:
@@ -79,7 +84,23 @@ func _process_barrel_aiming(DT):
 
 func _on_clicked():
 	if GameController.This.MouseIsOnButton: return
-	_shoot()
+	if GameController.This.SELECTED_PROJECTILE:
+		_shoot()
+
+func _can_shoot_query():
+	if GameController.This.SELECTED_PROJECTILE == Projectile:
+		if GameController.This.SELECTED_PROJECTILE.CapResourcePrice <= GameController.This.CurrentResources:
+			_shoot()
 
 func _shoot():
 	CurrentBarrelInsetPosition = BarrelShotOffset
+	var LookingAt = MousePos
+	
+	var Shot : Projectile = GameController.This.SELECTED_PROJECTILE.instantiate()
+	self.add_child(GameController.This)
+	
+	var Velocity = shot_point.global_position.direction_to(LookingAt)
+	
+	Shot.global_position = shot_point.global_position
+	Shot.linear_velocity = Velocity
+	Shot.InitialVelocity = Velocity
