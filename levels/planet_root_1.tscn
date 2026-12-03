@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://chjvoiu640qcn"]
 
-[ext_resource type="Script" uid="uid://ca2ydig1ilqjj" path="res://planet_root.gd" id="1_olmjc"]
+[ext_resource type="Script" uid="uid://ca2ydig1ilqjj" path="res://level_root.gd" id="1_olmjc"]
 [ext_resource type="Texture2D" uid="uid://v1a6thgedk2r" path="res://game_images/spacebg.png" id="2_27r8d"]
 [ext_resource type="Texture2D" uid="uid://bpeba4eyej468" path="res://game_images/starsbg.png" id="3_c33pk"]
 [ext_resource type="Texture2D" uid="uid://64ww17vcy2n0" path="res://game_images/big_blur.png" id="4_pp18g"]
@@ -21,6 +21,8 @@ size = Vector2(929.3482, 293.66705)
 
 [node name="PlanetRoot" type="Node2D" unique_id=297576868 node_paths=PackedStringArray("CameraFocusPoint")]
 script = ExtResource("1_olmjc")
+LevelResources = 30
+LevelKillGoal = 30
 CameraFocusPoint = NodePath("Focus")
 
 [node name="Focus" type="Node2D" parent="." unique_id=1460089546]

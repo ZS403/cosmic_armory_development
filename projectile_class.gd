@@ -21,14 +21,18 @@ class_name Projectile
 @export var GravityInfluence : float = 1.0
 @export var Force : float = 1.0
 @export var Damage : float = 4.0
+@export var Lifetime : float = 15.0
 
 @export var InitialVelocity : Vector2 = Vector2.ZERO
 @export var CollisionExplosion : Explosion
 @export var CollisionLimit : int = 1
 
+@export var CapName : String = ""
 @export var CapResourcePrice : int = 1
 @export var CapArt : Texture = null
 @export var CapColor : Color = Color.ANTIQUE_WHITE
+
+@onready var timer: Timer = $Timer
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -46,6 +50,9 @@ var LastFramePosition : Vector2 = Vector2.ZERO
 func _ready() -> void:
 	self.mass = Weight
 	self.gravity_scale = GravityInfluence
+	
+	timer.wait_time = Lifetime
+	timer.start()
 
 func _process(delta: float) -> void:
 	pass
@@ -73,13 +80,19 @@ func _on_body_shape_entered(body_rid: RID, Body : Node, body_shape_index: int, l
 	self.Collisions += 1
 	
 	if self.Collisions >= CollisionLimit:
-		if CollisionExplosion:
-			CollisionExplosion.Active = true
-			self.call_deferred("_situate_explosion")
+		_death_sequence()
+
+func _death_sequence():
+	if CollisionExplosion:
+		CollisionExplosion.Active = true
+		self.call_deferred("_situate_explosion")
 		self.queue_free()
 
 func _situate_explosion():
 	CollisionExplosion.reparent(GameController.This, true)
+
+func _on_timer_timeout() -> void:
+	_death_sequence()
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 

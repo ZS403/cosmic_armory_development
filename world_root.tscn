@@ -7,7 +7,7 @@
 
 [node name="GameController" type="Node2D" unique_id=1104468223]
 script = ExtResource("1_0pku2")
-SELECTED_LOADOUT = Array[PackedScene]([ExtResource("3_3sann"), ExtResource("3_3sann"), ExtResource("3_3sann"), null, null, null])
+SELECTED_LOADOUT = Array[PackedScene]([ExtResource("3_3sann"), ExtResource("3_3sann"), ExtResource("3_3sann"), ExtResource("3_3sann"), ExtResource("3_3sann"), ExtResource("3_3sann")])
 
 [node name="UI_Root" parent="." unique_id=1453647320 instance=ExtResource("3_5crvj")]
 
@@ -18,3 +18,10 @@ position = Vector2(0, 169.17)
 position = Vector2(576, 323)
 position_smoothing_enabled = true
 position_smoothing_speed = 5.4
+
+[node name="Delay" type="Timer" parent="." unique_id=825459816]
+wait_time = 0.055
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Delay" to="." method="_on_delay_timeout"]

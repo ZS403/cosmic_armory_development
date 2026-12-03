@@ -1,9 +1,12 @@
 extends Node2D
-class_name PlanetRoot
+class_name LevelRoot
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+
+@export var LevelResources : int = 0
+@export var LevelKillGoal : int = 0
 
 @export var CameraFocusPoint : Node2D = null
 
@@ -16,5 +19,5 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(DT : float) -> void:
 	pass

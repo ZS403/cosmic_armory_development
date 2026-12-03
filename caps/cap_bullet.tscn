@@ -23,7 +23,9 @@ contact_monitor = true
 max_contacts_reported = 10
 script = ExtResource("1_mflbl")
 Force = 17.39
+Lifetime = 15.54
 CollisionExplosion = NodePath("Explosion")
+CapName = "Bullet"
 CapArt = ExtResource("2_qybu2")
 CapColor = Color(0.9963439, 0.6475567, 0, 1)
 
@@ -48,7 +50,12 @@ Duration = 0.043
 shape = SubResource("CircleShape2D_o361s")
 disabled = true
 
+[node name="Timer" type="Timer" parent="." unique_id=431224332]
+wait_time = 0.897
+one_shot = true
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
 [connection signal="body_entered" from="Explosion" to="Explosion" method="_on_body_entered"]
 [connection signal="body_exited" from="Explosion" to="Explosion" method="_on_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

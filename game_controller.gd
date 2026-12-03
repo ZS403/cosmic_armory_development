@@ -5,15 +5,23 @@ static var This : GameController = null
 static var CurrentGravity = 30.0
 static var MouseIsOnButton : bool = false
 
-var CurrentResources = 0
-var CurrentLevel : PlanetRoot = null
+var CurrentResources = 0:
+	set(New):
+		CurrentResources = max(0, New)
+		
+		if CurrentResources == 0:
+			GUIController.This._ran_out_of_resources()
+	
+var CurrentKills = 0
+
+var CurrentLevel : LevelRoot = null
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
 @export var SELECTED_LOADOUT : Array[PackedScene] = []
-@export var SELECTED_PROJECTILE : Projectile = null
+@export var SELECTED_PROJECTILE : PackedScene = null
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -58,10 +66,15 @@ func _process(delta: float) -> void:
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
+@onready var delay: Timer = $Delay
+
 func _load_level(Level : PackedScene):
 	if CurrentLevel: CurrentLevel.queue_free()
-	
 	CurrentLevel = PLANET_ROOT_1.instantiate()
-	self.add_child(CurrentLevel)
 	
+	CurrentKills = 0
+	CurrentResources = CurrentLevel.LevelResources
+	self.add_child(CurrentLevel)
+
+func _on_delay_timeout() -> void:
 	GUIController.This._sync_slots()

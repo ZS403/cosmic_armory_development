@@ -83,24 +83,32 @@ func _process_barrel_aiming(DT):
 	LastLookingAt = LookingAt
 
 func _on_clicked():
-	if GameController.This.MouseIsOnButton: return
-	if GameController.This.SELECTED_PROJECTILE:
-		_shoot()
+	if GameController.This.MouseIsOnButton: 
+		print("CANNOT SHOOT! mouse is on button")
+		return
+	
+	var Shot = _can_shoot_query()
+	if Shot is Projectile: _shoot(Shot)
 
 func _can_shoot_query():
-	if GameController.This.SELECTED_PROJECTILE == Projectile:
-		if GameController.This.SELECTED_PROJECTILE.CapResourcePrice <= GameController.This.CurrentResources:
-			_shoot()
+	if GameController.This.SELECTED_PROJECTILE is PackedScene:
+		var Proj : Projectile = GameController.This.SELECTED_PROJECTILE.instantiate()
+		
+		if Proj.CapResourcePrice <= GameController.This.CurrentResources:
+			return (Proj)
 
-func _shoot():
+func _shoot(Proj : Projectile):
+	print("SHOOTING !")
+	
 	CurrentBarrelInsetPosition = BarrelShotOffset
 	var LookingAt = MousePos
 	
-	var Shot : Projectile = GameController.This.SELECTED_PROJECTILE.instantiate()
-	self.add_child(GameController.This)
+	GameController.This.add_child(Proj)
 	
 	var Velocity = shot_point.global_position.direction_to(LookingAt)
 	
-	Shot.global_position = shot_point.global_position
-	Shot.linear_velocity = Velocity
-	Shot.InitialVelocity = Velocity
+	Proj.global_position = shot_point.global_position
+	Proj.linear_velocity = Velocity
+	Proj.InitialVelocity = Velocity
+	
+	GameController.This.CurrentResources -= Proj.CapResourcePrice
