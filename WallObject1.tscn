@@ -3,17 +3,25 @@
 [ext_resource type="Script" uid="uid://j1bu22ymwcx" path="res://game_rigidbody.gd" id="1_8u2i2"]
 [ext_resource type="Texture2D" uid="uid://emstvnnrcgky" path="res://game_images/wall1.png" id="2_fihxr"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rkmmq"]
+rough = true
+bounce = 0.33
+absorbent = true
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0pku2"]
+custom_solver_bias = 1.0
 size = Vector2(16, 80)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fihxr"]
 load_path = "res://.godot/imported/broken1.png-e84fa19d810e7fbd02649a67f9d1c428.ctex"
 
-[node name="Wall" type="RigidBody2D" unique_id=429086308]
+[node name="Wall" type="RigidBody2D" unique_id=429086308 node_paths=PackedStringArray("BrokenSprite")]
 collision_layer = 2
 collision_mask = 3
-mass = 4.781
+mass = 0.631
+physics_material_override = SubResource("PhysicsMaterial_rkmmq")
 script = ExtResource("1_8u2i2")
+BrokenSprite = NodePath("BrokenSprite")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1001111900]
 position = Vector2(0, 1.9073486e-06)

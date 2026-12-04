@@ -2,7 +2,8 @@ extends RigidBody2D
 class_name GameRigidBody
 
 var CollisionShape : CollisionShape2D = null
-@onready var broken_sprite: Sprite2D = $BrokenSprite
+
+@export  var BrokenSprite: Sprite2D = null
 
 @export var MaxHealth : float = 5.0
 @export var Health : float = 5.0:
@@ -71,6 +72,7 @@ func _process(delta: float) -> void:
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
 func _set_broken_sprite(integer : int):
+	if not BrokenSprite: return
 	var Chosen = null
 	
 	if integer == 1:
@@ -80,4 +82,4 @@ func _set_broken_sprite(integer : int):
 	elif integer == 3:
 		Chosen = BROKEN_3
 	
-	broken_sprite.texture = Chosen
+	BrokenSprite.texture = Chosen

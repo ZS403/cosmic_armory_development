@@ -19,6 +19,8 @@ class_name Projectile
 
 @export var Weight : float = 1.0
 @export var GravityInfluence : float = 1.0
+
+@export var Speed : float = 1.0
 @export var Force : float = 1.0
 @export var Damage : float = 4.0
 @export var Lifetime : float = 15.0
@@ -50,6 +52,9 @@ var LastFramePosition : Vector2 = Vector2.ZERO
 func _ready() -> void:
 	self.mass = Weight
 	self.gravity_scale = GravityInfluence
+	
+	var LookingAt = self.global_position + InitialVelocity
+	VisualRoot.look_at(LookingAt)
 	
 	timer.wait_time = Lifetime
 	timer.start()
@@ -89,7 +94,7 @@ func _death_sequence():
 		self.queue_free()
 
 func _situate_explosion():
-	CollisionExplosion.reparent(GameController.This, true)
+	CollisionExplosion.reparent(GameController.This.ProjectileParent, true)
 
 func _on_timer_timeout() -> void:
 	_death_sequence()

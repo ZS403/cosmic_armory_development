@@ -5,7 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://bt6n0aq12cmbn" path="res://game_images/capbullet.png" id="2_qybu2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mflbl"]
-radius = 3.5
+custom_solver_bias = 1.0
+radius = 15.75
 
 [sub_resource type="Gradient" id="Gradient_mflbl"]
 colors = PackedColorArray(0, 0, 0, 0, 0.9137255, 1, 0.5372549, 1)
@@ -22,7 +23,8 @@ collision_mask = 3
 contact_monitor = true
 max_contacts_reported = 10
 script = ExtResource("1_mflbl")
-Force = 17.39
+Speed = 2.4699999999999998
+Force = 30.34
 Lifetime = 15.54
 CollisionExplosion = NodePath("Explosion")
 CapName = "Bullet"
@@ -34,17 +36,20 @@ shape = SubResource("CircleShape2D_mflbl")
 debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
 
 [node name="VisualRoot" type="Node2D" parent="." unique_id=1122685903]
+z_index = 20
 
 [node name="Sprite2D" type="Sprite2D" parent="VisualRoot" unique_id=493130700]
-position = Vector2(-26, 0)
-scale = Vector2(0.925, 0.1)
+z_index = 20
+position = Vector2(-32.7, 0)
+scale = Vector2(1.1343751, 0.1)
 texture = SubResource("GradientTexture2D_o361s")
 
 [node name="Explosion" type="Area2D" parent="." unique_id=1341019732]
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("2_o361s")
-Duration = 0.043
+Duration = 0.028
+Damage = 6.755
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=1526595495]
 shape = SubResource("CircleShape2D_o361s")

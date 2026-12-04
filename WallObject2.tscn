@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://fdti0nb8hrfx"]
+
+[ext_resource type="Script" uid="uid://j1bu22ymwcx" path="res://game_rigidbody.gd" id="1_uyjr5"]
+[ext_resource type="Texture2D" uid="uid://brbjhm74ond55" path="res://game_images/biggerwall1.png" id="2_uyjr5"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fihxr"]
+friction = 0.79
+rough = true
+bounce = 0.59
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0pku2"]
+custom_solver_bias = 1.0
+size = Vector2(28, 92)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uyjr5"]
+load_path = "res://.godot/imported/broken1.png-e84fa19d810e7fbd02649a67f9d1c428.ctex"
+
+[node name="Wall2" type="RigidBody2D" unique_id=429086308 node_paths=PackedStringArray("BrokenSprite")]
+collision_layer = 2
+collision_mask = 3
+mass = 0.657
+physics_material_override = SubResource("PhysicsMaterial_fihxr")
+script = ExtResource("1_uyjr5")
+BrokenSprite = NodePath("BrokenSprite")
+MaxHealth = 16.0
+Health = 16.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1001111900]
+position = Vector2(0, 1.9073486e-06)
+shape = SubResource("RectangleShape2D_0pku2")
+debug_color = Color(0.4482211, 0.59703106, 0, 0.41960785)
+
+[node name="Biggerwall1" type="Sprite2D" parent="." unique_id=32713583]
+texture = ExtResource("2_uyjr5")
+
+[node name="BrokenSprite" type="Sprite2D" parent="." unique_id=1205557645]
+position = Vector2(0, -2.1457672e-06)
+scale = Vector2(0.56, 1.84)
+texture = SubResource("CompressedTexture2D_uyjr5")

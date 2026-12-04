@@ -49,10 +49,13 @@ static var This : GUIController = null
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
+@onready var reset_button: Button = $RESET/ResetButton
+
 func _ready() -> void:
 	GUIController.This = self
 	
 	_sync_slots()
+	reset_button.button_down.connect(_reset_pressed)
 
 func _process(DT : float) -> void:
 	for Con in PROJECTILE_CONTAINERS:
@@ -78,10 +81,15 @@ func _process(DT : float) -> void:
 
 @onready var ran_out: Panel = $RAN_OUT
 
-func _ran_out_of_resources():
-	ran_out.visible = true
-	h_flow_container.visible = false
-	capsule_name.visible = false
+func _ran_out_of_resources(Bool : bool):
+	if Bool == true:
+		ran_out.visible = true
+		h_flow_container.visible = false
+		capsule_name.visible = false
+	else:
+		ran_out.visible = false
+		h_flow_container.visible = true
+		capsule_name.visible = true
 
 func _sync_slots() -> void:
 	var Counter = 0
@@ -101,3 +109,6 @@ func _sync_slots() -> void:
 		
 		Con._sync_visual()
 		Counter += 1
+
+func _reset_pressed():
+	GameController.This._reset_level()

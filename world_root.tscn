@@ -9,6 +9,8 @@
 script = ExtResource("1_0pku2")
 SELECTED_LOADOUT = Array[PackedScene]([ExtResource("3_3sann"), ExtResource("3_3sann"), ExtResource("3_3sann"), ExtResource("3_3sann"), ExtResource("3_3sann"), ExtResource("3_3sann")])
 
+[node name="PROJECTILE_PARENT" type="Node2D" parent="." unique_id=1232172900]
+
 [node name="UI_Root" parent="." unique_id=1453647320 instance=ExtResource("3_5crvj")]
 
 [node name="ShipRoot" parent="." unique_id=694269702 instance=ExtResource("1_fo4su")]

@@ -10,10 +10,11 @@ var CurrentResources = 0:
 		CurrentResources = max(0, New)
 		
 		if CurrentResources == 0:
-			GUIController.This._ran_out_of_resources()
+			GUIController.This._ran_out_of_resources(true)
 	
 var CurrentKills = 0
 
+var CurrentLevelPacked : PackedScene = null
 var CurrentLevel : LevelRoot = null
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -28,6 +29,7 @@ var CurrentLevel : LevelRoot = null
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
 @onready var ShipRoot : Node2D = $ShipRoot
+@onready var ProjectileParent : Node2D = $PROJECTILE_PARENT
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -70,11 +72,23 @@ func _process(delta: float) -> void:
 
 func _load_level(Level : PackedScene):
 	if CurrentLevel: CurrentLevel.queue_free()
-	CurrentLevel = PLANET_ROOT_1.instantiate()
+	
+	for A in GameController.This.ProjectileParent.get_children():
+		if A is Projectile:
+			A.queue_free()
+	
+	CurrentLevelPacked = Level
+	CurrentLevel = Level.instantiate()
 	
 	CurrentKills = 0
 	CurrentResources = CurrentLevel.LevelResources
 	self.add_child(CurrentLevel)
+	
+	GUIController.This._ran_out_of_resources(false)
+
+func _reset_level():
+	if CurrentLevelPacked:
+		_load_level(CurrentLevelPacked)
 
 func _on_delay_timeout() -> void:
 	GUIController.This._sync_slots()

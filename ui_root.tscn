@@ -62,6 +62,34 @@ border_width_bottom = 39
 border_color = Color(0.13027391, 2.466701e-06, 0.09905214, 1)
 border_blend = true
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5aggc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pppj3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ecgko"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d76j7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wdk7d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_omih6"]
+bg_color = Color(0.7175723, 0.31349915, 0, 1)
+skew = Vector2(-0.705, 0)
+border_width_left = 40
+border_width_top = 40
+border_width_right = 40
+border_width_bottom = 39
+border_color = Color(0.47108775, 0.0151271885, 1.4439226e-07, 1)
+border_blend = true
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yeqjh"]
+bg_color = Color(1, 0.56666666, 0, 1)
+skew = Vector2(-0.705, 0)
+border_width_top = 281
+border_color = Color(0.79079187, 0, 0.1324333, 1)
+border_blend = true
+
 [node name="UI_Root" type="Control" unique_id=1453647320]
 layout_mode = 3
 anchors_preset = 0
@@ -271,3 +299,42 @@ modulate = Color(0.7459508, 3.017798e-05, 0.18765524, 1)
 position = Vector2(56.999966, 25.999998)
 scale = Vector2(0.7179488, 0.71794873)
 texture = ExtResource("5_sif21")
+
+[node name="ResetButton" type="Button" parent="RESET" unique_id=1257904643]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 111.0
+offset_bottom = 55.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5aggc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pppj3")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ecgko")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_d76j7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wdk7d")
+action_mode = 0
+
+[node name="FireButton" type="Panel" parent="." unique_id=687308405]
+z_index = 4
+layout_mode = 0
+offset_left = -82.0
+offset_top = 539.0
+offset_right = 308.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_omih6")
+
+[node name="SwingBar" type="Panel" parent="." unique_id=788009347]
+layout_mode = 0
+offset_left = 314.0
+offset_top = 539.0
+offset_right = 362.0
+offset_bottom = 648.00006
+theme_override_styles/panel = SubResource("StyleBoxFlat_ta1kb")
+
+[node name="BarPanel" type="Panel" parent="SwingBar" unique_id=2105831940]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 42.0
+offset_bottom = 106.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, 3)
+offset_transform_pivot = Vector2(-107, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_yeqjh")
