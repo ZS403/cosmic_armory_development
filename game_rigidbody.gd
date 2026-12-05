@@ -5,6 +5,7 @@ var CollisionShape : CollisionShape2D = null
 
 @export  var BrokenSprite: Sprite2D = null
 
+@export var Debug : bool = false
 @export var MaxHealth : float = 5.0
 @export var Health : float = 5.0:
 	set(new_health):
@@ -53,14 +54,16 @@ func _process(delta: float) -> void:
 	if LastFrameVelocity == Vector2.ZERO: 
 		LastFrameVelocity = Vel
 	
-	var VelocityLength = self.linear_velocity.length()
-	var OldVelocityLength = LastFrameVelocity.length()
+	var VelocityLength = abs(self.linear_velocity.length()) + abs(self.angular_velocity)
+	var OldVelocityLength = abs(LastFrameVelocity.length()) + abs(self.angular_velocity)
 	
-	if OldVelocityLength > 170 and VelocityLength < 30:
-		var Diff = abs(OldVelocityLength - VelocityLength)
-		var DiffRatio = smoothstep(100, 1500, Diff)
+	var Diff = abs(OldVelocityLength - VelocityLength)
+	
+	if Diff > 200:
+		var DiffRatio = smoothstep(100, 1200, Diff)
+		if Debug: print(Diff)
 		
-		var Damage = DiffRatio * 5.0
+		var Damage = DiffRatio * 45.0
 		
 		print("damage dealt: ", Damage)
 		Health -= Damage

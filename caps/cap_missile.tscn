@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://4kafctj7u51m"]
+
+[ext_resource type="Script" uid="uid://bmhc37xd4627i" path="res://projectile_class.gd" id="1_wog46"]
+[ext_resource type="Texture2D" uid="uid://d1einil7swaxg" path="res://game_images/capmissile.png" id="2_41bay"]
+[ext_resource type="Script" uid="uid://hkbrp2xyemv6" path="res://explosion_class.gd" id="3_7y2nu"]
+[ext_resource type="Texture2D" uid="uid://c4sq0bk7cq2o8" path="res://game_images/missile.png" id="4_41bay"]
+[ext_resource type="Texture2D" uid="uid://d0e272ceqli56" path="res://game_images/explosion_sheet.png" id="5_7y2nu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mflbl"]
+custom_solver_bias = 1.0
+radius = 15.75
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o361s"]
+radius = 120.29
+
+[node name="CapMissile" type="RigidBody2D" unique_id=1949552945 node_paths=PackedStringArray("CollisionExplosion")]
+collision_layer = 4
+collision_mask = 3
+contact_monitor = true
+max_contacts_reported = 10
+script = ExtResource("1_wog46")
+Speed = 1.65
+Force = 44.71
+Damage = 15.0
+Lifetime = 15.54
+CollisionExplosion = NodePath("Explosion")
+CapName = "Bullet"
+CapArt = ExtResource("2_41bay")
+CapColor = Color(0.9280803, 0.259356, 5.7756904e-07, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517380716]
+shape = SubResource("CircleShape2D_mflbl")
+debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1155858709]
+position = Vector2(-31.24, 0)
+shape = SubResource("CircleShape2D_mflbl")
+debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
+
+[node name="VisualRoot" type="Node2D" parent="." unique_id=1122685903]
+z_index = 20
+
+[node name="Missile" type="Sprite2D" parent="VisualRoot" unique_id=1880042567]
+position = Vector2(-16, 0)
+texture = ExtResource("4_41bay")
+
+[node name="Explosion" type="Area2D" parent="." unique_id=1341019732 node_paths=PackedStringArray("Anim")]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("3_7y2nu")
+Duration = 0.508
+Force = 1.0
+Damage = 11.0
+Anim = NodePath("ExplosionSheet")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=1526595495]
+shape = SubResource("CircleShape2D_o361s")
+disabled = true
+
+[node name="ExplosionSheet" type="Sprite2D" parent="Explosion" unique_id=95304038]
+visible = false
+position = Vector2(2, -2)
+texture = ExtResource("5_7y2nu")
+hframes = 5
+
+[node name="Timer" type="Timer" parent="." unique_id=431224332]
+wait_time = 0.897
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="body_entered" from="Explosion" to="Explosion" method="_on_body_entered"]
+[connection signal="body_exited" from="Explosion" to="Explosion" method="_on_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

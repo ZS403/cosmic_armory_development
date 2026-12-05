@@ -9,6 +9,8 @@ class_name Explosion
 @export var Force : float
 @export var Damage : float = 1.0
 
+@export var Anim : Sprite2D = null
+
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -23,6 +25,13 @@ var Active_FramesElapsed : int = 0
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
+func _ready() -> void:
+	if Anim:
+		Anim.visible = true
+
+var FrameTime = 0.0
+var AnimFramePoint = 0.1
+
 func _process(DT : float):
 	if not Active: return
 	CollisionShape.disabled = false
@@ -33,6 +42,12 @@ func _process(DT : float):
 	if Active_TimeElapsed > Duration:
 		if Active_FramesElapsed < 1: return
 		self.queue_free()
+	
+	FrameTime += DT
+	if FrameTime > AnimFramePoint:
+		if Anim: 
+			Anim.frame += 1
+			FrameTime = 0
 
 func _physics_process(delta: float) -> void:
 	if not Active: return
