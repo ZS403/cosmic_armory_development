@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://ba1sbse8wr5a6"]
+
+[ext_resource type="Script" uid="uid://bmhc37xd4627i" path="res://projectile_class.gd" id="1_wg0j6"]
+[ext_resource type="Texture2D" uid="uid://dlgt1ke4635e7" path="res://game_images/capsupernova.png" id="2_wg0j6"]
+[ext_resource type="Script" uid="uid://hkbrp2xyemv6" path="res://explosion_class.gd" id="4_gkqro"]
+[ext_resource type="Texture2D" uid="uid://cfikrwuctr1r6" path="res://game_images/explosion_sheet2.png" id="4_wg0j6"]
+[ext_resource type="Texture2D" uid="uid://dd4cp1331gx4" path="res://game_images/cap_supernova.png" id="5_wg0j6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o361s"]
+radius = 207.38
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wg0j6"]
+blend_mode = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mflbl"]
+custom_solver_bias = 1.0
+radius = 15.75
+
+[node name="CapForce" type="RigidBody2D" unique_id=1949552945 node_paths=PackedStringArray("CollisionExplosion")]
+collision_layer = 4
+collision_mask = 3
+contact_monitor = true
+max_contacts_reported = 10
+script = ExtResource("1_wg0j6")
+GravityInfluence = 0.685
+Speed = 0.765
+Force = 44.66
+Damage = 1.0
+Lifetime = 15.54
+Spin = 11.265
+CollisionExplosion = NodePath("Explosion")
+CapName = "Force Capsule"
+CapResourcePrice = 3
+CapArt = ExtResource("2_wg0j6")
+CapColor = Color(0.48271936, 0.43747842, 1, 1)
+
+[node name="Explosion" type="Area2D" parent="." unique_id=1341019732 node_paths=PackedStringArray("Anim")]
+z_index = 14
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("4_gkqro")
+Duration = 0.333
+Force = 0.5
+Damage = 0.0
+Anim = NodePath("ExplosionSheet")
+AnimTickSpeed = 0.05
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=1526595495]
+shape = SubResource("CircleShape2D_o361s")
+disabled = true
+
+[node name="ExplosionSheet" type="Sprite2D" parent="Explosion" unique_id=95304038]
+visible = false
+modulate = Color(1.5642495e-07, 0.07024955, 0.10801826, 1)
+z_index = 17
+material = SubResource("CanvasItemMaterial_wg0j6")
+scale = Vector2(3.875, 3.875)
+texture = ExtResource("4_wg0j6")
+hframes = 6
+frame = 1
+region_rect = Rect2(50, 0, 0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517380716]
+shape = SubResource("CircleShape2D_mflbl")
+debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=881401084]
+position = Vector2(-15.1, 0)
+shape = SubResource("CircleShape2D_mflbl")
+debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=813031032]
+position = Vector2(-47.055, 0)
+shape = SubResource("CircleShape2D_mflbl")
+debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1155858709]
+position = Vector2(-31.24, 0)
+shape = SubResource("CircleShape2D_mflbl")
+debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
+
+[node name="VisualRoot" type="Node2D" parent="." unique_id=1122685903]
+z_index = 20
+
+[node name="CapSupernova" type="Sprite2D" parent="VisualRoot" unique_id=2081965544]
+z_index = 1
+position = Vector2(0, -1)
+scale = Vector2(0.405, 0.405)
+texture = ExtResource("5_wg0j6")
+
+[node name="Timer" type="Timer" parent="." unique_id=431224332]
+wait_time = 0.897
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="body_entered" from="Explosion" to="Explosion" method="_on_body_entered"]
+[connection signal="body_exited" from="Explosion" to="Explosion" method="_on_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

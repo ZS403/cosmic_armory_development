@@ -5,10 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://4kafctj7u51m" path="res://caps/cap_missile.tscn" id="2_bpw3s"]
 [ext_resource type="PackedScene" uid="uid://ddrhfue64346a" path="res://caps/cap_bullet.tscn" id="3_3sann"]
 [ext_resource type="PackedScene" uid="uid://1rjtviq80dl1" path="res://ui_root.tscn" id="3_5crvj"]
+[ext_resource type="PackedScene" uid="uid://ba1sbse8wr5a6" path="res://caps/cap_supernova.tscn" id="4_8dww3"]
 
 [node name="GameController" type="Node2D" unique_id=1104468223]
 script = ExtResource("1_0pku2")
-SELECTED_LOADOUT = Array[PackedScene]([ExtResource("2_bpw3s"), ExtResource("3_3sann"), ExtResource("3_3sann"), ExtResource("3_3sann"), ExtResource("3_3sann"), ExtResource("3_3sann")])
+SELECTED_LOADOUT = Array[PackedScene]([ExtResource("2_bpw3s"), ExtResource("3_3sann"), ExtResource("4_8dww3"), ExtResource("3_3sann"), ExtResource("3_3sann"), ExtResource("3_3sann")])
 
 [node name="PROJECTILE_PARENT" type="Node2D" parent="." unique_id=1232172900]
 

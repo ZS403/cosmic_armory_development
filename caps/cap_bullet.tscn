@@ -8,15 +8,22 @@
 custom_solver_bias = 1.0
 radius = 5.0990195
 
+[sub_resource type="Gradient" id="Gradient_qybu2"]
+offsets = PackedFloat32Array(0, 0.8493789, 0.9984472)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.92156863, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6sj62"]
+gradient = SubResource("Gradient_qybu2")
+
 [sub_resource type="Gradient" id="Gradient_mflbl"]
-offsets = PackedFloat32Array(0, 0.8493789, 1)
+offsets = PackedFloat32Array(0, 0.8493789, 0.9984472)
 colors = PackedColorArray(0, 0, 0, 0, 0.92, 0.36800003, 0.09200002, 0.92156863, 1, 0.9336739, 0.09528979, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_o361s"]
 gradient = SubResource("Gradient_mflbl")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o361s"]
-radius = 49.03
+radius = 30.56
 
 [node name="CapBullet" type="RigidBody2D" unique_id=1949552945 node_paths=PackedStringArray("CollisionExplosion")]
 collision_layer = 4
@@ -49,6 +56,12 @@ debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
 [node name="VisualRoot" type="Node2D" parent="." unique_id=1122685903]
 z_index = 20
 
+[node name="Sprite2D2" type="Sprite2D" parent="VisualRoot" unique_id=1996588184]
+z_index = 20
+position = Vector2(-31.500002, 5.9604645e-08)
+scale = Vector2(1.171875, 0.15625)
+texture = SubResource("GradientTexture2D_6sj62")
+
 [node name="Sprite2D" type="Sprite2D" parent="VisualRoot" unique_id=493130700]
 z_index = 20
 position = Vector2(-32.7, 0)
@@ -59,8 +72,8 @@ texture = SubResource("GradientTexture2D_o361s")
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("2_o361s")
-Duration = 0.028
-Damage = 6.755
+Duration = 0.103
+Damage = 0.875
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=1526595495]
 shape = SubResource("CircleShape2D_o361s")

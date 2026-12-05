@@ -10,6 +10,7 @@ class_name Explosion
 @export var Damage : float = 1.0
 
 @export var Anim : Sprite2D = null
+@export var AnimTickSpeed : float = 0.1
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -25,34 +26,42 @@ var Active_FramesElapsed : int = 0
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
-func _ready() -> void:
+var FrameTime = 0.0
+
+func _start_explosion():
 	if Anim:
 		Anim.visible = true
-
-var FrameTime = 0.0
-var AnimFramePoint = 0.1
+		Anim.rotation = randf() * 360.0
 
 func _process(DT : float):
 	if not Active: return
 	CollisionShape.disabled = false
 	Active_TimeElapsed += DT
 	
+	FrameTime += DT
+	if FrameTime > AnimTickSpeed:
+		
+		if Anim: 
+			Anim.frame += 1
+			if Anim.frame == Anim.hframes: 
+				Anim.visible = false
+		FrameTime = 0
+	
 	Active_FramesElapsed += 1
 	
 	if Active_TimeElapsed > Duration:
 		if Active_FramesElapsed < 1: return
+		if Anim and Anim.visible == true: return
+		
 		self.queue_free()
-	
-	FrameTime += DT
-	if FrameTime > AnimFramePoint:
-		if Anim: 
-			Anim.frame += 1
-			FrameTime = 0
 
 func _physics_process(delta: float) -> void:
 	if not Active: return
 	
 	var FPS = 1.0 / delta;
+	
+	if Active_TimeElapsed > Duration:
+		return
 	
 	for RBody : RigidBody2D in self.get_overlapping_bodies():
 		if RBody is not GameRigidBody: continue
@@ -70,11 +79,11 @@ func _physics_process(delta: float) -> void:
 		
 		var Direction = (CollidedPosition - self.global_position)
 		
-		RigidBody.Health -= (Damage * ClosenessToMid)
+		RigidBody.Health -= (Damage * ClosenessToMid * delta)
 		
 		print("EXPLOSION FORCE ACTIVE!")
 		
-		RigidBody.apply_impulse(Direction * (Force), self.global_position)
+		RigidBody.apply_impulse(Direction * (Force) * delta, self.global_position)
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
