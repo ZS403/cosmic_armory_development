@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cn6m4mbm8thvm"]
 
-[ext_resource type="Script" uid="uid://cqui4y5d6kh3a" path="res://levels/alien.gd" id="1_816kv"]
+[ext_resource type="Script" uid="uid://cqui4y5d6kh3a" path="res://alien.gd" id="1_816kv"]
 [ext_resource type="Script" uid="uid://hkbrp2xyemv6" path="res://explosion_class.gd" id="2_uphwn"]
 [ext_resource type="Texture2D" uid="uid://ess17rg8rsf1" path="res://game_images/alien1.png" id="3_wk2vo"]
 
@@ -21,8 +21,8 @@ contact_monitor = true
 max_contacts_reported = 50
 script = ExtResource("1_816kv")
 DeathExplosion = NodePath("Explosion")
-MaxHealth = 1.0
-Health = 1.0
+MaxHealth = 3.0
+Health = 3.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=342703906]
 position = Vector2(-0.5, -1)

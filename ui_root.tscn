@@ -58,19 +58,6 @@ border_width_bottom = 39
 border_color = Color(0.13027391, 2.466701e-06, 0.09905214, 1)
 border_blend = true
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e676h"]
-bg_color = Color(3.308989e-07, 0.2688686, 0.124003835, 1)
-skew = Vector2(-0.705, 0)
-border_width_left = 40
-border_width_top = 40
-border_width_right = 40
-border_width_bottom = 39
-border_color = Color(0, 0.93286806, 0.64198923, 1)
-border_blend = true
-
-[sub_resource type="SystemFont" id="SystemFont_ecgko"]
-font_names = PackedStringArray("Roboto")
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_omih6"]
 bg_color = Color(0, 0, 0, 1)
 skew = Vector2(-0.705, 0)
@@ -86,6 +73,9 @@ border_width_right = 92
 border_width_bottom = 218
 border_color = Color(1, 0.4166667, 0, 1)
 border_blend = true
+
+[sub_resource type="SystemFont" id="SystemFont_ecgko"]
+font_names = PackedStringArray("Roboto")
 
 [sub_resource type="Animation" id="Animation_omih6"]
 length = 0.001
@@ -316,6 +306,16 @@ _data = {
 &"shoot": SubResource("Animation_yeqjh")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e676h"]
+bg_color = Color(3.308989e-07, 0.2688686, 0.124003835, 1)
+skew = Vector2(-0.705, 0)
+border_width_left = 40
+border_width_top = 40
+border_width_right = 40
+border_width_bottom = 39
+border_color = Color(0, 0.93286806, 0.64198923, 1)
+border_blend = true
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ta1kb"]
 bg_color = Color(0, 0, 0, 1)
 skew = Vector2(-0.705, 0)
@@ -331,6 +331,7 @@ border_color = Color(0.79079187, 0, 0.1324333, 1)
 border_blend = true
 
 [node name="UI_Root" type="Control" unique_id=1453647320]
+z_index = 232
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1153.0
@@ -374,6 +375,7 @@ offset_left = -112.0
 offset_top = -2.0
 offset_right = 1268.0
 offset_bottom = 137.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_35ggv")
 
 [node name="HotbarPanel" type="Panel" parent="." unique_id=1577590212]
@@ -387,8 +389,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_5aggc")
 layout_mode = 0
 offset_left = 94.585
 offset_top = 56.0
-offset_right = 1092.585
+offset_right = 770.585
 offset_bottom = 347.0
+mouse_filter = 2
 last_wrap_alignment = 1
 
 [node name="RegularFireContainer" parent="HotbarPanel/HFlowContainer" unique_id=13779589 instance=ExtResource("4_yeqjh")]
@@ -514,6 +517,7 @@ layout_mode = 0
 offset_left = 3.0
 offset_right = 103.0
 offset_bottom = 55.0
+mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_5aggc")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_pppj3")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_ecgko")
@@ -541,52 +545,13 @@ layout_mode = 0
 offset_left = 3.0
 offset_right = 111.0
 offset_bottom = 55.0
+mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_5aggc")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_pppj3")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_ecgko")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_d76j7")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_wdk7d")
 action_mode = 0
-
-[node name="NEXT_LEVEL" type="Panel" parent="." unique_id=40625522]
-visible = false
-z_index = 4
-layout_mode = 0
-offset_left = 778.625
-offset_top = 58.21
-offset_right = 1001.0
-offset_bottom = 112.20996
-offset_transform_enabled = true
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_e676h")
-
-[node name="NEXT_LVL_BUTTON" type="Button" parent="NEXT_LEVEL" unique_id=1180129766]
-layout_mode = 0
-offset_left = 9.640015
-offset_top = -1.4400024
-offset_right = 231.64001
-offset_bottom = 53.560028
-mouse_filter = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_5aggc")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_pppj3")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_ecgko")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_d76j7")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_wdk7d")
-action_mode = 0
-
-[node name="RichTextLabel2" type="RichTextLabel" parent="NEXT_LEVEL" unique_id=377818075]
-layout_mode = 0
-offset_left = 20.0
-offset_right = 201.64001
-offset_bottom = 53.559998
-theme_override_colors/default_color = Color(0.7742, 0.98, 0.89082, 1)
-theme_override_colors/font_outline_color = Color(7.70092e-07, 0.306343, 0.15920633, 1)
-theme_override_constants/outline_size = 12
-theme_override_fonts/normal_font = SubResource("SystemFont_ecgko")
-theme_override_font_sizes/normal_font_size = 23
-text = "[NEXT LEVEL >]"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="FireButton" type="Panel" parent="." unique_id=687308405]
 z_index = 4
@@ -628,6 +593,7 @@ offset_left = 82.0
 offset_top = 4.0
 offset_right = 395.0
 offset_bottom = 109.0
+mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_5aggc")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_pppj3")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_ecgko")
@@ -637,6 +603,49 @@ action_mode = 0
 
 [node name="ShootAnimator" type="AnimationPlayer" parent="FireButton" unique_id=2026829093]
 libraries/ = SubResource("AnimationLibrary_mm7js")
+
+[node name="NEXT_LEVEL" type="Panel" parent="." unique_id=40625522]
+visible = false
+z_index = 4
+layout_mode = 0
+offset_left = 778.625
+offset_top = 58.21
+offset_right = 1001.0
+offset_bottom = 112.20997
+offset_transform_enabled = true
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e676h")
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="NEXT_LEVEL" unique_id=377818075]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 201.64001
+offset_bottom = 53.559998
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.7742, 0.98, 0.89082, 1)
+theme_override_colors/font_outline_color = Color(7.70092e-07, 0.306343, 0.15920633, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/normal_font = SubResource("SystemFont_ecgko")
+theme_override_font_sizes/normal_font_size = 23
+text = "[NEXT LEVEL >]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NEXT_LVL_BUTTON" type="Button" parent="." unique_id=1180129766]
+visible = false
+z_index = 702
+layout_mode = 0
+offset_left = 772.0
+offset_top = 56.76999
+offset_right = 1028.0
+offset_bottom = 111.77002
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5aggc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pppj3")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ecgko")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_d76j7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wdk7d")
+action_mode = 0
 
 [node name="SwingBar" type="Panel" parent="." unique_id=788009347]
 layout_mode = 0
@@ -657,4 +666,4 @@ offset_transform_pivot = Vector2(-107, 0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_yeqjh")
 
 [connection signal="pressed" from="Leave/LeaveButton" to="." method="_on_leave_button_pressed"]
-[connection signal="pressed" from="NEXT_LEVEL/NEXT_LVL_BUTTON" to="." method="_on_next_lvl_button_pressed"]
+[connection signal="pressed" from="NEXT_LVL_BUTTON" to="." method="_on_next_lvl_button_pressed"]

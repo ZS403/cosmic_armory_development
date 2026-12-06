@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://bdegna0h0b26y"]
+
+[ext_resource type="Script" uid="uid://ca2ydig1ilqjj" path="res://level_root.gd" id="1_86igv"]
+[ext_resource type="Texture2D" uid="uid://v1a6thgedk2r" path="res://game_images/spacebg.png" id="2_7bv1c"]
+[ext_resource type="PackedScene" uid="uid://cwxws6k3h3dc3" path="res://levels/planet_root_3.tscn" id="2_v4foe"]
+[ext_resource type="Texture2D" uid="uid://bpeba4eyej468" path="res://game_images/starsbg.png" id="3_v4foe"]
+[ext_resource type="Texture2D" uid="uid://64ww17vcy2n0" path="res://game_images/big_blur.png" id="4_5br31"]
+[ext_resource type="Texture2D" uid="uid://chdj383bn1p7o" path="res://game_images/platform.png" id="5_pwkg7"]
+[ext_resource type="Texture2D" uid="uid://chp1g34vda7ai" path="res://game_images/planet_surface.png" id="6_jmkqf"]
+[ext_resource type="PackedScene" uid="uid://6y8f6b1akltd" path="res://CrateObject.tscn" id="7_rqt3w"]
+[ext_resource type="PackedScene" uid="uid://fdti0nb8hrfx" path="res://WallObject2.tscn" id="8_gkpt1"]
+[ext_resource type="PackedScene" uid="uid://bdt2563g14755" path="res://WallObject1.tscn" id="9_vemrv"]
+[ext_resource type="PackedScene" uid="uid://cn6m4mbm8thvm" path="res://alien.tscn" id="10_kq15g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xuhna"]
+size = Vector2(501.875, 269.4316)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_35ggv"]
+size = Vector2(263.71417, 271.59424)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ta1kb"]
+size = Vector2(394.86316, 289.23633)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65c7v"]
+size = Vector2(929.3482, 293.66705)
+
+[node name="PlanetRoot" type="Node2D" unique_id=297576868 node_paths=PackedStringArray("CameraFocusPoint")]
+script = ExtResource("1_86igv")
+LevelResources = 9
+LevelKillGoal = 3
+LevelSequel = ExtResource("2_v4foe")
+CameraFocusPoint = NodePath("Parts")
+
+[node name="Parts" type="Node2D" parent="." unique_id=1460089546]
+visible = false
+position = Vector2(1434, 311)
+
+[node name="Spacebg" type="Sprite2D" parent="." unique_id=938032815]
+modulate = Color(0.30151084, 0.22022295, 0, 1)
+z_index = -4096
+position = Vector2(708.00006, 331)
+scale = Vector2(1.8801454, 1.7066422)
+texture = ExtResource("2_7bv1c")
+
+[node name="Starsbg" type="Sprite2D" parent="." unique_id=533367782]
+z_index = -85
+position = Vector2(576.4999, 342.00003)
+scale = Vector2(1.6234868, 1.6051661)
+texture = ExtResource("3_v4foe")
+
+[node name="BigBlur" type="Sprite2D" parent="." unique_id=1255317930]
+modulate = Color(1, 0.81, 0.81, 0.6039216)
+z_index = -49
+position = Vector2(1117.25, 871)
+scale = Vector2(3.430625, 0.94125)
+texture = ExtResource("4_5br31")
+
+[node name="Platform" type="Sprite2D" parent="." unique_id=1638622164]
+position = Vector2(915, 598)
+scale = Vector2(1.3474575, 1.3474576)
+texture = ExtResource("5_pwkg7")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=280806253]
+position = Vector2(236, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1588008057]
+position = Vector2(919.125, 751.2842)
+shape = SubResource("RectangleShape2D_xuhna")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=599623468]
+position = Vector2(678.0625, 713)
+shape = SubResource("RectangleShape2D_xuhna")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=154890127]
+position = Vector2(586.15015, 758.5983)
+rotation = -0.04886922
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_35ggv")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1634391997]
+position = Vector2(269.32007, 796.549)
+rotation = -0.12042773
+scale = Vector2(0.99999917, 0.99999917)
+shape = SubResource("RectangleShape2D_ta1kb")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1209710995]
+position = Vector2(-362.52136, 924.4026)
+rotation = -0.22863813
+scale = Vector2(0.999999, 0.999999)
+shape = SubResource("RectangleShape2D_65c7v")
+
+[node name="PlanetSurface" type="Sprite2D" parent="StaticBody2D" unique_id=280534820]
+modulate = Color(1, 0.8277093, 0.7836172, 1)
+position = Vector2(319.25, 455)
+scale = Vector2(1.3968009, 1)
+texture = ExtResource("6_jmkqf")
+
+[node name="Crate1" parent="." unique_id=429086308 instance=ExtResource("7_rqt3w")]
+position = Vector2(698, 548)
+
+[node name="Crate2" parent="." unique_id=1348420088 instance=ExtResource("7_rqt3w")]
+position = Vector2(755, 547)
+
+[node name="Crate3" parent="." unique_id=1214144646 instance=ExtResource("7_rqt3w")]
+position = Vector2(728, 494)
+
+[node name="Crate4" parent="." unique_id=2114756085 instance=ExtResource("7_rqt3w")]
+position = Vector2(1069, 546)
+
+[node name="Crate5" parent="." unique_id=411807708 instance=ExtResource("7_rqt3w")]
+position = Vector2(1011, 547)
+
+[node name="Crate6" parent="." unique_id=1300322256 instance=ExtResource("7_rqt3w")]
+position = Vector2(880, 319)
+
+[node name="Wall2" parent="." unique_id=531411585 instance=ExtResource("8_gkpt1")]
+position = Vector2(850, 529)
+
+[node name="Wall3" parent="." unique_id=1728042140 instance=ExtResource("8_gkpt1")]
+position = Vector2(911, 529)
+
+[node name="Wall" parent="." unique_id=1454005124 instance=ExtResource("9_vemrv")]
+position = Vector2(882, 471)
+rotation = 1.5707964
+
+[node name="Wall4" parent="." unique_id=1213378074 instance=ExtResource("8_gkpt1")]
+position = Vector2(851, 414)
+
+[node name="Wall5" parent="." unique_id=189248990 instance=ExtResource("8_gkpt1")]
+position = Vector2(912, 414)
+
+[node name="Wall6" parent="." unique_id=1136036089 instance=ExtResource("9_vemrv")]
+position = Vector2(883, 356)
+rotation = 1.5707964
+
+[node name="Alien" parent="." unique_id=1821264082 instance=ExtResource("10_kq15g")]
+position = Vector2(882, 447)
+
+[node name="Alien2" parent="." unique_id=1650565287 instance=ExtResource("10_kq15g")]
+position = Vector2(882, 562)
+
+[node name="Alien3" parent="." unique_id=13784924 instance=ExtResource("10_kq15g")]
+position = Vector2(882, 276)

@@ -142,32 +142,38 @@ func _gameplay_screen_open():
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
-const PLANET_ROOT_1 = preload("uid://chjvoiu640qcn")
+const PLANET_ROOT_1 = preload("uid://c7yskpjhlsa6i")
+const PLANET_ROOT_2 = preload("uid://bdegna0h0b26y")
+const PLANET_ROOT_3 = preload("uid://cwxws6k3h3dc3")
+const PLANET_ROOT_4 = preload("uid://ckx2nowg0wxd0")
+const PLANET_ROOT_5 = preload("uid://chjvoiu640qcn")
+const PLANET_ROOT_6 = preload("uid://bmx7wdah20evc")
+const PLANET_ROOT_7 = preload("uid://vipun4y7p62a")
+const PLANET_ROOT_8 = preload("uid://ct8rneptw7hyv")
 
 func _on_lv_1_pressed() -> void:
-	print("PLAYED 1")
 	_load_level(PLANET_ROOT_1)
 
 func _on_lv_2_pressed() -> void:
-	_load_level(PLANET_ROOT_1)
+	_load_level(PLANET_ROOT_2)
 
 func _on_lv_3_pressed() -> void:
-	_load_level(PLANET_ROOT_1)
+	_load_level(PLANET_ROOT_3)
 
 func _on_lv_4_pressed() -> void:
-	_load_level(PLANET_ROOT_1)
+	_load_level(PLANET_ROOT_4)
 
 func _on_lv_5_pressed() -> void:
-	_load_level(PLANET_ROOT_1)
+	_load_level(PLANET_ROOT_5)
 
 func _on_lv_6_pressed() -> void:
-	_load_level(PLANET_ROOT_1)
+	_load_level(PLANET_ROOT_6)
 
 func _on_lv_7_pressed() -> void:
-	_load_level(PLANET_ROOT_1)
+	_load_level(PLANET_ROOT_7)
 
 func _on_lv_8_pressed() -> void:
-	_load_level(PLANET_ROOT_1)
+	_load_level(PLANET_ROOT_8)
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 

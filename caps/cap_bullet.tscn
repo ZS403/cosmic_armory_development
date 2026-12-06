@@ -34,6 +34,7 @@ max_contacts_reported = 10
 script = ExtResource("1_mflbl")
 Speed = 2.47
 Force = 30.34
+Damage = 5.0
 Lifetime = 15.54
 CollisionExplosion = NodePath("Explosion")
 CollisionLimit = 0

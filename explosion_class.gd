@@ -13,6 +13,8 @@ class_name Explosion
 @export var Anim : Sprite2D = null
 @export var AnimTickSpeed : float = 0.1
 
+var BEATEN_LEVELS : Array[PackedScene] = []
+
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -80,16 +82,17 @@ func _physics_process(delta: float) -> void:
 		var Distance = self.global_position.distance_to(CollidedPosition)
 		var ClosenessToMid = smoothstep(CollisionShape.shape.radius, 0.0, Distance)
 		
-		var Direction = (CollidedPosition - self.global_position)
+		var ForceDirection = (CollidedPosition - self.global_position)
 		
 		RigidBody.Health -= (Damage * ClosenessToMid * delta)
 		
 		if FromPlayer and RigidBody is AlienRigidBody:
-			RigidBody.Health -= Damage * 4.0
+			RigidBody.Health -= Damage * 1.0
+			ForceDirection *= 0.2
 		
 		#print("EXPLOSION FORCE ACTIVE!")
 		
-		RigidBody.apply_impulse(Direction * (Force) * delta, self.global_position)
+		RigidBody.apply_impulse(ForceDirection * (Force) * delta, self.global_position)
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 

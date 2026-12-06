@@ -24,8 +24,8 @@ max_contacts_reported = 10
 script = ExtResource("1_wg0j6")
 GravityInfluence = 0.685
 Speed = 0.765
-Force = 44.66
-Damage = 1.0
+Force = 4.93
+Damage = 0.695
 Lifetime = 15.54
 Spin = 11.265
 CollisionExplosion = NodePath("Explosion")
@@ -40,8 +40,8 @@ z_index = 14
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("4_gkqro")
-Duration = 0.333
-Force = 0.5
+Duration = 0.188
+Force = 0.505
 Damage = 0.0
 Anim = NodePath("ExplosionSheet")
 AnimTickSpeed = 0.05
@@ -67,16 +67,6 @@ debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=881401084]
 position = Vector2(-15.1, 0)
-shape = SubResource("CircleShape2D_mflbl")
-debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
-
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=813031032]
-position = Vector2(-47.055, 0)
-shape = SubResource("CircleShape2D_mflbl")
-debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1155858709]
-position = Vector2(-31.24, 0)
 shape = SubResource("CircleShape2D_mflbl")
 debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
 

@@ -309,6 +309,7 @@ vertical_alignment = 1
 [node name="Button" type="Button" parent="." unique_id=1769973705]
 custom_minimum_size = Vector2(110, 110)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ngltu")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_a6ebd")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_jrknt")

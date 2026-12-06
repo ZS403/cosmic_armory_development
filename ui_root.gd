@@ -33,7 +33,7 @@ static var This : GUIController = null
 
 @export var SELECTED_CONTAINER : CapsuleContainer = null:
 	set(New):
-		print("SELECTED_CONTAINER CHANGED!")
+		#print("SELECTED_CONTAINER CHANGED!")
 		if New is CapsuleContainer and New.ProjectileInSlot is PackedScene:
 			GameController.This.SELECTED_PROJECTILE = New.ProjectileInSlot
 			
@@ -52,6 +52,7 @@ static var This : GUIController = null
 @onready var reset_button: Button = $RESET/ResetButton
 @onready var shoot_button: Button = $FireButton/ShootButton
 @onready var next_level: Panel = $NEXT_LEVEL
+@onready var next_lvl_button: Button = $NEXT_LVL_BUTTON
 
 func _ready() -> void:
 	GUIController.This = self
@@ -70,8 +71,10 @@ func _process(_DT : float) -> void:
 		deaths_label.text = var_to_str(GameController.This.CurrentKills) + "/" + var_to_str(GameController.This.CurrentLevel.LevelKillGoal)
 		if GameController.This.CurrentKills >= GameController.This.CurrentLevel.LevelKillGoal:
 			next_level.visible = true
+			next_lvl_button.visible = true
 		else:
 			next_level.visible = false
+			next_lvl_button.visible = false
 	
 	if HOVERING_CONTAINER:
 		GameController.This.MouseIsOnButton = true
@@ -127,7 +130,10 @@ func _on_leave_button_pressed() -> void:
 	GameController.This._open_level_select()
 
 func _on_next_lvl_button_pressed() -> void:
-	if GameController.This.CurrentLevel == PackedScene:
+	print("NEXT LEVEL PRESSED ", GameController.This.CurrentLevel.LevelSequel)
+	if GameController.This.CurrentLevel.LevelSequel is PackedScene:
+		print("LOADING NEXT LEVEL.....")
 		GameController.This._load_level(GameController.This.CurrentLevel.LevelSequel)
 	else:
+		print("NO SEQUEL LEVEL SET?")
 		GameController.This._open_level_select()

@@ -10,13 +10,10 @@ func _on_body_entered(body: Node) -> void:
 	if body is GameRigidBody:
 		Speed += body.LastFrameVelocity.length()
 	
-	print("ALIEN BODY DETECTED")
-	
-	Speed *= 1.0
-	
 	var ForceRatio = smoothstep(0, 1000, Speed)
-	if Debug: print(ForceRatio)
+	#if Debug: print(ForceRatio)
 	
 	var Damage = ForceRatio * 5.0
 	
-	Health -= Damage
+	if GameController.This.LOADED_TIME + 0.8 < Time.get_unix_time_from_system():
+		Health -= Damage
