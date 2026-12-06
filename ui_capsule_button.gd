@@ -21,7 +21,7 @@ class_name CapsuleContainer
 func _ready() -> void:
 	_sync_visual()
 
-func _process(DT : float) -> void:
+func _process(_DT : float) -> void:
 	if button.is_hovered():
 		GUIController.This.HOVERING_CONTAINER = self
 	else:

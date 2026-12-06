@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://fdti0nb8hrfx" path="res://WallObject2.tscn" id="7_gjgn5"]
 [ext_resource type="PackedScene" uid="uid://6y8f6b1akltd" path="res://CrateObject.tscn" id="8_rkmmq"]
 [ext_resource type="PackedScene" uid="uid://cn6m4mbm8thvm" path="res://alien.tscn" id="9_ph70s"]
+[ext_resource type="PackedScene" uid="uid://duasued742gq6" path="res://RampObject1.tscn" id="10_gdpfl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xuhna"]
 size = Vector2(417.75, 269.4316)
@@ -22,10 +23,20 @@ size = Vector2(394.86316, 289.23633)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_65c7v"]
 size = Vector2(929.3482, 293.66705)
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_q2bpi"]
+rough = true
+bounce = 0.33
+absorbent = true
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gdpfl"]
+rough = true
+bounce = 0.33
+absorbent = true
+
 [node name="PlanetRoot" type="Node2D" unique_id=297576868 node_paths=PackedStringArray("CameraFocusPoint")]
 script = ExtResource("1_olmjc")
 LevelResources = 10
-LevelKillGoal = 30
+LevelKillGoal = 5
 CameraFocusPoint = NodePath("Focus")
 
 [node name="Focus" type="Node2D" parent="." unique_id=1460089546]
@@ -155,11 +166,11 @@ position = Vector2(1172, 406)
 rotation = -1.579523
 
 [node name="Wall19" parent="." unique_id=1725914365 instance=ExtResource("7_gjgn5")]
-position = Vector2(962.99994, 377)
+position = Vector2(961.99994, 380)
 rotation = -1.579523
 
 [node name="Wall20" parent="." unique_id=583240116 instance=ExtResource("7_gjgn5")]
-position = Vector2(1096, 377)
+position = Vector2(1097, 378.99997)
 rotation = -1.579523
 
 [node name="Wall21" parent="." unique_id=1315880564 instance=ExtResource("7_gjgn5")]
@@ -170,7 +181,7 @@ rotation = -1.579523
 position = Vector2(906, 568)
 
 [node name="Wall13" parent="." unique_id=1576386562 instance=ExtResource("7_gjgn5")]
-position = Vector2(840, 602)
+position = Vector2(841.00006, 601)
 rotation = -1.6091936
 
 [node name="Wall14" parent="." unique_id=407358389 instance=ExtResource("7_gjgn5")]
@@ -178,7 +189,7 @@ position = Vector2(1213, 594)
 rotation = -1.6091936
 
 [node name="Crate1" parent="." unique_id=2132882562 instance=ExtResource("8_rkmmq")]
-position = Vector2(861, 558)
+position = Vector2(862, 555)
 
 [node name="Crate6" parent="." unique_id=216239976 instance=ExtResource("8_rkmmq")]
 position = Vector2(870, 370)
@@ -205,11 +216,49 @@ position = Vector2(1024, 486)
 position = Vector2(928, 472)
 
 [node name="Alien" parent="." unique_id=1821264082 instance=ExtResource("9_ph70s")]
-position = Vector2(988, 595.565)
+position = Vector2(986, 597)
 
 [node name="Alien3" parent="." unique_id=850812347 instance=ExtResource("9_ph70s")]
-position = Vector2(674, 610)
+position = Vector2(815, 570)
+Debug = true
+
+[node name="Alien4" parent="." unique_id=75203276 instance=ExtResource("9_ph70s")]
+position = Vector2(1004, 315)
+Debug = true
+
+[node name="Alien7" parent="." unique_id=1027356958 instance=ExtResource("9_ph70s")]
+position = Vector2(1030, 314)
+Debug = true
+
+[node name="Alien8" parent="." unique_id=235975752 instance=ExtResource("9_ph70s")]
+position = Vector2(1056, 314)
+Debug = true
+
+[node name="Alien5" parent="." unique_id=1696091162 instance=ExtResource("9_ph70s")]
+position = Vector2(941, 293)
+Debug = true
+
+[node name="Alien6" parent="." unique_id=872350857 instance=ExtResource("9_ph70s")]
+position = Vector2(1118, 291)
 Debug = true
 
 [node name="Alien2" parent="." unique_id=1337682077 instance=ExtResource("9_ph70s")]
-position = Vector2(1058, 594)
+position = Vector2(1059, 596)
+
+[node name="Ramp" parent="." unique_id=515240478 instance=ExtResource("10_gdpfl")]
+position = Vector2(774, 601)
+
+[node name="Ramp2" parent="." unique_id=2077653708 instance=ExtResource("10_gdpfl")]
+position = Vector2(1284.9999, 598)
+rotation = 1.5917403
+
+[node name="Ramp3" parent="." unique_id=1422822005 instance=ExtResource("10_gdpfl")]
+position = Vector2(876, 323)
+mass = 0.291
+physics_material_override = SubResource("PhysicsMaterial_q2bpi")
+
+[node name="Ramp4" parent="." unique_id=1479773471 instance=ExtResource("10_gdpfl")]
+position = Vector2(1190.9999, 315.99997)
+rotation = 1.5498524
+mass = 0.297
+physics_material_override = SubResource("PhysicsMaterial_gdpfl")

@@ -12,7 +12,7 @@ func _on_body_entered(body: Node) -> void:
 	
 	print("ALIEN BODY DETECTED")
 	
-	Speed *= 2.0
+	Speed *= 1.0
 	
 	var ForceRatio = smoothstep(0, 1000, Speed)
 	if Debug: print(ForceRatio)

@@ -48,7 +48,6 @@ scale = Vector2(0.52000004, 2.3200002)
 texture = SubResource("CompressedTexture2D_fihxr")
 
 [node name="Explosion" type="Area2D" parent="." unique_id=541605786 node_paths=PackedStringArray("Anim")]
-visible = false
 z_index = 12
 collision_layer = 4
 collision_mask = 2
@@ -60,10 +59,12 @@ Anim = NodePath("ExplosionSheet")
 AnimTickSpeed = 0.05
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=719070688]
+visible = false
 shape = SubResource("CircleShape2D_5r17m")
 disabled = true
 
 [node name="ExplosionSheet" type="Sprite2D" parent="Explosion" unique_id=606167643]
+visible = false
 position = Vector2(-2.000002, 3.499989)
 scale = Vector2(1.04, 2.7299998)
 texture = ExtResource("4_hqh1h")

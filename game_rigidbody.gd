@@ -10,12 +10,18 @@ var CollisionShape : CollisionShape2D = null
 @export var MaxHealth : float = 5.0
 @export var Health : float = 5.0:
 	set(new_health):
+		#if GameController.This.LOADED_TIME + 0.8 > Time.get_unix_time_from_system():
+			#print("IGNORE DAMAGE!")
+			#new_health = Health
+		
 		Health = clamp(new_health, 0.0, MaxHealth)
 		
 		if Health < 0.001:
 			self.call_deferred("_situate_explosion")
 			self._super_on_death()
 			self.queue_free()
+			
+			Health = 99999
 			return
 		
 		var RatioToFullHealth = (Health / MaxHealth)
@@ -26,9 +32,9 @@ var CollisionShape : CollisionShape2D = null
 		
 		if RatioToFullHealth < 0.3:
 			_set_broken_sprite(3)
-		elif RatioToFullHealth < 0.6:
+		elif RatioToFullHealth < 0.5:
 			_set_broken_sprite(2)
-		elif RatioToFullHealth < 0.8:
+		elif RatioToFullHealth < 0.7:
 			_set_broken_sprite(1)
 	get:
 		return Health
@@ -54,7 +60,7 @@ func _ready() -> void:
 	
 	_set_broken_sprite(0)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var Vel = self.linear_velocity
 	if LastFrameVelocity == Vector2.ZERO: 
 		LastFrameVelocity = Vel
@@ -101,9 +107,10 @@ func _on_body_entered(body: Node) -> void:
 	var ForceRatio = smoothstep(0, 1000, Speed)
 	if Debug: print(ForceRatio)
 	
-	var Damage = ForceRatio * 5.0
+	var Damage = ForceRatio * 0.1
 	
-	Health -= Damage
+	if GameController.This.LOADED_TIME + 0.5 < Time.get_unix_time_from_system():
+		Health -= Damage
 
 func _situate_explosion():
 	if not DeathExplosion: return

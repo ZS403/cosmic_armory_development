@@ -8,6 +8,7 @@ class_name Explosion
 @export var Duration : float
 @export var Force : float
 @export var Damage : float = 1.0
+@export var FromPlayer : bool = false
 
 @export var Anim : Sprite2D = null
 @export var AnimTickSpeed : float = 0.1
@@ -60,7 +61,7 @@ func _process(DT : float):
 func _physics_process(delta: float) -> void:
 	if not Active: return
 	
-	var FPS = 1.0 / delta;
+	#var FPS = 1.0 / delta;
 	
 	if Active_TimeElapsed > Duration:
 		return
@@ -83,8 +84,8 @@ func _physics_process(delta: float) -> void:
 		
 		RigidBody.Health -= (Damage * ClosenessToMid * delta)
 		
-		if RigidBody is AlienRigidBody:
-			RigidBody.Health -= delta * 4.0
+		if FromPlayer and RigidBody is AlienRigidBody:
+			RigidBody.Health -= Damage * 4.0
 		
 		#print("EXPLOSION FORCE ACTIVE!")
 		

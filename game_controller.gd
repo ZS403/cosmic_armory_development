@@ -73,7 +73,11 @@ func _ready() -> void:
 
 @onready var delay: Timer = $Delay
 
+var LOADED_TIME = 0
+
 func _load_level(Level : Variant):
+	LOADED_TIME = Time.get_unix_time_from_system()
+	
 	_gameplay_screen_open()
 	if CurrentLevel: CurrentLevel.queue_free()
 	CurrentLevelPacked = null

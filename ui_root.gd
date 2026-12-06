@@ -51,6 +51,7 @@ static var This : GUIController = null
 
 @onready var reset_button: Button = $RESET/ResetButton
 @onready var shoot_button: Button = $FireButton/ShootButton
+@onready var next_level: Panel = $NEXT_LEVEL
 
 func _ready() -> void:
 	GUIController.This = self
@@ -59,18 +60,18 @@ func _ready() -> void:
 	reset_button.button_down.connect(_reset_pressed)
 	shoot_button.button_down.connect(_shoot_pressed)
 
-func _process(DT : float) -> void:
+func _process(_DT : float) -> void:
 	for Con in PROJECTILE_CONTAINERS:
 		if Con is not CapsuleContainer: continue
-		
-		#if SELECTED_CONTAINER == Con:
-			#Con.top_level = true
-		#else:
-			#Con.top_level = false
 	
 	if GameController.This.CurrentLevel:
 		resource_label.text = var_to_str(GameController.This.CurrentResources)
+		
 		deaths_label.text = var_to_str(GameController.This.CurrentKills) + "/" + var_to_str(GameController.This.CurrentLevel.LevelKillGoal)
+		if GameController.This.CurrentKills >= GameController.This.CurrentLevel.LevelKillGoal:
+			next_level.visible = true
+		else:
+			next_level.visible = false
 	
 	if HOVERING_CONTAINER:
 		GameController.This.MouseIsOnButton = true
@@ -124,3 +125,9 @@ func _shoot_pressed():
 
 func _on_leave_button_pressed() -> void:
 	GameController.This._open_level_select()
+
+func _on_next_lvl_button_pressed() -> void:
+	if GameController.This.CurrentLevel == PackedScene:
+		GameController.This._load_level(GameController.This.CurrentLevel.LevelSequel)
+	else:
+		GameController.This._open_level_select()

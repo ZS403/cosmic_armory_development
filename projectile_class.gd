@@ -80,7 +80,7 @@ func _physics_process(DT : float) -> void:
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
-func _on_body_shape_entered(body_rid: RID, Body : Node, body_shape_index: int, local_shape_index: int) -> void:
+func _on_body_shape_entered(_body_rid: RID, Body : Node, _body_shape_index: int, _local_shape_index: int) -> void:
 	if Body is GameRigidBody: 
 		Body.apply_impulse(-CurrentFrameVelocity.normalized() * Force, self.global_position)
 		Body.Health -= (Damage)
@@ -99,6 +99,7 @@ func _death_sequence():
 func _situate_explosion():
 	CollisionExplosion.reparent(GameController.This.ExplosionParent, true)
 	CollisionExplosion._start_explosion()
+	CollisionExplosion.FromPlayer = true
 
 func _on_timer_timeout() -> void:
 	_death_sequence()
@@ -110,11 +111,11 @@ func _on_timer_timeout() -> void:
 func _super_on_fire():
 	pass
 
-func _super_on_process(DT : float):
+func _super_on_process(_DT : float):
 	pass
 
-func _super_on_physics_process(DT : float):
+func _super_on_physics_process(_DT : float):
 	pass
 
-func _super_on_collision(Body : Node):
+func _super_on_collision(_Body : Node):
 	pass

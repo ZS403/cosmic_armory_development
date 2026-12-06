@@ -28,20 +28,6 @@ border_width_bottom = 39
 border_color = Color(0.06053038, 0.06053035, 0.060530283, 1)
 border_blend = true
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ta1kb"]
-bg_color = Color(0, 0, 0, 1)
-skew = Vector2(-0.705, 0)
-border_width_top = 25
-border_color = Color(0.14044744, 0.14044744, 0.14044744, 1)
-border_blend = true
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntps4"]
-bg_color = Color(0.73237574, 0.4420758, 0.4365741, 1)
-skew = Vector2(-0.705, 0)
-border_width_top = 25
-border_color = Color(0.95599574, 0, 0.19240484, 1)
-border_blend = true
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkqfw"]
 bg_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
 skew = Vector2(-0.705, 0)
@@ -72,6 +58,19 @@ border_width_bottom = 39
 border_color = Color(0.13027391, 2.466701e-06, 0.09905214, 1)
 border_blend = true
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e676h"]
+bg_color = Color(3.308989e-07, 0.2688686, 0.124003835, 1)
+skew = Vector2(-0.705, 0)
+border_width_left = 40
+border_width_top = 40
+border_width_right = 40
+border_width_bottom = 39
+border_color = Color(0, 0.93286806, 0.64198923, 1)
+border_blend = true
+
+[sub_resource type="SystemFont" id="SystemFont_ecgko"]
+font_names = PackedStringArray("Roboto")
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_omih6"]
 bg_color = Color(0, 0, 0, 1)
 skew = Vector2(-0.705, 0)
@@ -87,9 +86,6 @@ border_width_right = 92
 border_width_bottom = 218
 border_color = Color(1, 0.4166667, 0, 1)
 border_blend = true
-
-[sub_resource type="SystemFont" id="SystemFont_ecgko"]
-font_names = PackedStringArray("Roboto")
 
 [sub_resource type="Animation" id="Animation_omih6"]
 length = 0.001
@@ -320,6 +316,13 @@ _data = {
 &"shoot": SubResource("Animation_yeqjh")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ta1kb"]
+bg_color = Color(0, 0, 0, 1)
+skew = Vector2(-0.705, 0)
+border_width_top = 25
+border_color = Color(0.14044744, 0.14044744, 0.14044744, 1)
+border_blend = true
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yeqjh"]
 bg_color = Color(1, 0.56666666, 0, 1)
 skew = Vector2(-0.705, 0)
@@ -491,24 +494,6 @@ tab_size = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BarParent" type="Panel" parent="DeathsPanel" unique_id=1476459926]
-layout_mode = 0
-offset_left = 27.414978
-offset_top = 57.0
-offset_right = 249.41498
-offset_bottom = 72.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_ta1kb")
-
-[node name="BarPanel" type="Panel" parent="DeathsPanel/BarParent" unique_id=1938444458]
-layout_mode = 0
-offset_left = 1.0
-offset_right = 215.0
-offset_bottom = 9.0
-offset_transform_enabled = true
-offset_transform_position = Vector2(3, 3)
-offset_transform_pivot = Vector2(-107, 0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_ntps4")
-
 [node name="Leave" type="Panel" parent="." unique_id=1600880659]
 z_index = 4
 layout_mode = 0
@@ -562,6 +547,46 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_ecgko")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_d76j7")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_wdk7d")
 action_mode = 0
+
+[node name="NEXT_LEVEL" type="Panel" parent="." unique_id=40625522]
+visible = false
+z_index = 4
+layout_mode = 0
+offset_left = 778.625
+offset_top = 58.21
+offset_right = 1001.0
+offset_bottom = 112.20996
+offset_transform_enabled = true
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e676h")
+
+[node name="NEXT_LVL_BUTTON" type="Button" parent="NEXT_LEVEL" unique_id=1180129766]
+layout_mode = 0
+offset_left = 9.640015
+offset_top = -1.4400024
+offset_right = 231.64001
+offset_bottom = 53.560028
+mouse_filter = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5aggc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pppj3")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ecgko")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_d76j7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wdk7d")
+action_mode = 0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="NEXT_LEVEL" unique_id=377818075]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 201.64001
+offset_bottom = 53.559998
+theme_override_colors/default_color = Color(0.7742, 0.98, 0.89082, 1)
+theme_override_colors/font_outline_color = Color(7.70092e-07, 0.306343, 0.15920633, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/normal_font = SubResource("SystemFont_ecgko")
+theme_override_font_sizes/normal_font_size = 23
+text = "[NEXT LEVEL >]"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="FireButton" type="Panel" parent="." unique_id=687308405]
 z_index = 4
@@ -632,3 +657,4 @@ offset_transform_pivot = Vector2(-107, 0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_yeqjh")
 
 [connection signal="pressed" from="Leave/LeaveButton" to="." method="_on_leave_button_pressed"]
+[connection signal="pressed" from="NEXT_LEVEL/NEXT_LVL_BUTTON" to="." method="_on_next_lvl_button_pressed"]

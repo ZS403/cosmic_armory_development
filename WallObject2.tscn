@@ -24,7 +24,7 @@ radius = 120.29
 [node name="Wall2" type="RigidBody2D" unique_id=429086308 node_paths=PackedStringArray("BrokenSprite", "DeathExplosion")]
 collision_layer = 2
 collision_mask = 3
-mass = 0.657
+mass = 0.283
 physics_material_override = SubResource("PhysicsMaterial_fihxr")
 contact_monitor = true
 max_contacts_reported = 4
@@ -53,12 +53,12 @@ collision_layer = 4
 collision_mask = 2
 script = ExtResource("3_te0lj")
 Duration = 0.903
-Force = 0.03
-Damage = 0.025
+Damage = 0.0
 Anim = NodePath("ExplosionSheet")
 AnimTickSpeed = 0.05
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=939569620]
+visible = false
 shape = SubResource("CircleShape2D_o7ld3")
 disabled = true
 debug_color = Color(0, 0.5950001, 0.7, 0)
