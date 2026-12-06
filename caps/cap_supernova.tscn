@@ -29,6 +29,7 @@ Damage = 1.0
 Lifetime = 15.54
 Spin = 11.265
 CollisionExplosion = NodePath("Explosion")
+CollisionLimit = 0
 CapName = "Force Capsule"
 CapResourcePrice = 3
 CapArt = ExtResource("2_wg0j6")

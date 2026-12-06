@@ -52,16 +52,6 @@ border_width_bottom = 39
 border_color = Color(0, 0, 0, 1)
 border_blend = true
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2apv3"]
-bg_color = Color(0.8436556, 0.0001584705, 0.18034545, 1)
-skew = Vector2(-0.705, 0)
-border_width_left = 40
-border_width_top = 40
-border_width_right = 40
-border_width_bottom = 39
-border_color = Color(0.13027391, 2.466701e-06, 0.09905214, 1)
-border_blend = true
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5aggc"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pppj3"]
@@ -72,16 +62,263 @@ border_blend = true
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wdk7d"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_omih6"]
-bg_color = Color(0.7175723, 0.31349915, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2apv3"]
+bg_color = Color(0.8436556, 0.0001584705, 0.18034545, 1)
 skew = Vector2(-0.705, 0)
 border_width_left = 40
 border_width_top = 40
 border_width_right = 40
 border_width_bottom = 39
-border_color = Color(0.47108775, 0.0151271885, 1.4439226e-07, 1)
+border_color = Color(0.13027391, 2.466701e-06, 0.09905214, 1)
 border_blend = true
-corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_omih6"]
+bg_color = Color(0, 0, 0, 1)
+skew = Vector2(-0.705, 0)
+border_width_top = 25
+border_color = Color(0.14044744, 0.14044744, 0.14044744, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mm7js"]
+bg_color = Color(0.8890248, 0, 0.057770565, 1)
+skew = Vector2(-0.705, 0)
+border_width_top = 281
+border_width_right = 92
+border_width_bottom = 218
+border_color = Color(1, 0.4166667, 0, 1)
+border_blend = true
+
+[sub_resource type="SystemFont" id="SystemFont_ecgko"]
+font_names = PackedStringArray("Roboto")
+
+[sub_resource type="Animation" id="Animation_omih6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BarPanel:theme_override_styles/panel:border_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.4166667, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BarPanel:theme_override_styles/panel:bg_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.8890248, 0, 0.057770565, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../SwingBar/BarPanel2:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3, 3)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RichTextLabel:theme_override_colors/default_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.90991986, 0, 0.11681735, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RichTextLabel:theme_override_colors/font_outline_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.99607843, 0.5529412, 0.003921569, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BarPanel:offset_transform_scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("RichTextLabel:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../SwingBar/BarPanel2:theme_override_styles/panel:border_color")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.79079187, 0, 0.1324333, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../SwingBar/BarPanel2:theme_override_styles/panel:bg_color")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.56666666, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_yeqjh"]
+resource_name = "shoot"
+length = 0.33499999999999996
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BarPanel:theme_override_styles/panel:border_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 0.4166667, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BarPanel:theme_override_styles/panel:bg_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.3713992, 0, 0.009110814, 1), Color(0.8890248, 0, 0.057770565, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../SwingBar/BarPanel2:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 17.753113),
+"update": 0,
+"values": [Vector2(72.89, 101.81), Vector2(3, 3)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RichTextLabel:theme_override_colors/default_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.135),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.90991986, 0, 0.11681735, 1), Color(0.90991986, 0, 0.11681735, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RichTextLabel:theme_override_colors/font_outline_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.135),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.99607843, 0.5529412, 0.003921569, 1), Color(0.99607843, 0.5529412, 0.003921569, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BarPanel:offset_transform_scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.925, 0.765), Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("RichTextLabel:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.135),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.681773, 0.2394639, 2.8878452e-07, 1), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../SwingBar/BarPanel2:theme_override_styles/panel:border_color")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.335),
+"transitions": PackedFloat32Array(1, 17.753113),
+"update": 0,
+"values": [Color(0.7393703, 1.7134547e-05, 0.51598537, 1), Color(0.79079187, 0, 0.1324333, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../SwingBar/BarPanel2:theme_override_styles/panel:bg_color")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 17.753113),
+"update": 0,
+"values": [Color(1, 0.5330258, 0.5466048, 1), Color(1, 0.56666666, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mm7js"]
+_data = {
+&"RESET": SubResource("Animation_omih6"),
+&"shoot": SubResource("Animation_yeqjh")
+}
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yeqjh"]
 bg_color = Color(1, 0.56666666, 0, 1)
@@ -272,19 +509,32 @@ offset_transform_position = Vector2(3, 3)
 offset_transform_pivot = Vector2(-107, 0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_ntps4")
 
-[node name="MENU" type="Panel" parent="." unique_id=1600880659]
+[node name="Leave" type="Panel" parent="." unique_id=1600880659]
 z_index = 4
 layout_mode = 0
 offset_left = 1079.0
 offset_right = 1223.0
 offset_bottom = 54.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_jkqfw")
 
-[node name="Settings" type="Sprite2D" parent="MENU" unique_id=1188487940]
-modulate = Color(0.3553136, 0.35531354, 0.35531357, 1)
-position = Vector2(45.999996, 26.000004)
-scale = Vector2(0.7499999, 0.7499999)
+[node name="Leave" type="Sprite2D" parent="Leave" unique_id=1188487940]
+modulate = Color(0.43134022, 0.43134025, 0.43134025, 1)
+position = Vector2(43.874966, 28.125034)
+scale = Vector2(0.69551194, 0.69551194)
 texture = ExtResource("5_omih6")
+
+[node name="LeaveButton" type="Button" parent="Leave" unique_id=365904352]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 103.0
+offset_bottom = 55.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5aggc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pppj3")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ecgko")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_d76j7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wdk7d")
+action_mode = 0
 
 [node name="RESET" type="Panel" parent="." unique_id=1627386615]
 z_index = 4
@@ -292,6 +542,7 @@ layout_mode = 0
 offset_left = 965.0
 offset_right = 1075.0
 offset_bottom = 54.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2apv3")
 
 [node name="Reset" type="Sprite2D" parent="RESET" unique_id=462607463]
@@ -321,6 +572,47 @@ offset_right = 308.0
 offset_bottom = 648.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_omih6")
 
+[node name="BarPanel" type="Panel" parent="FireButton" unique_id=2105831940]
+layout_mode = 0
+offset_left = -72.0
+offset_right = 384.0
+offset_bottom = 106.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, 3)
+offset_transform_pivot = Vector2(-107, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_mm7js")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="FireButton" unique_id=346368508]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 14.0
+offset_right = 346.0
+offset_bottom = 97.0
+theme_override_colors/default_color = Color(0.90991986, 0, 0.11681735, 1)
+theme_override_colors/font_outline_color = Color(0.99607843, 0.5529412, 0.003921569, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/normal_font = SubResource("SystemFont_ecgko")
+theme_override_font_sizes/normal_font_size = 54
+text = "[ SHOOT ]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShootButton" type="Button" parent="FireButton" unique_id=1326378750]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 4.0
+offset_right = 395.0
+offset_bottom = 109.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5aggc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pppj3")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ecgko")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_d76j7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wdk7d")
+action_mode = 0
+
+[node name="ShootAnimator" type="AnimationPlayer" parent="FireButton" unique_id=2026829093]
+libraries/ = SubResource("AnimationLibrary_mm7js")
+
 [node name="SwingBar" type="Panel" parent="." unique_id=788009347]
 layout_mode = 0
 offset_left = 314.0
@@ -329,7 +621,7 @@ offset_right = 362.0
 offset_bottom = 648.00006
 theme_override_styles/panel = SubResource("StyleBoxFlat_ta1kb")
 
-[node name="BarPanel" type="Panel" parent="SwingBar" unique_id=2105831940]
+[node name="BarPanel2" type="Panel" parent="SwingBar" unique_id=453799461]
 layout_mode = 0
 offset_left = 2.0
 offset_right = 42.0
@@ -338,3 +630,5 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(3, 3)
 offset_transform_pivot = Vector2(-107, 0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_yeqjh")
+
+[connection signal="pressed" from="Leave/LeaveButton" to="." method="_on_leave_button_pressed"]

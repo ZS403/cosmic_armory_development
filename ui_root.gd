@@ -50,12 +50,14 @@ static var This : GUIController = null
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
 @onready var reset_button: Button = $RESET/ResetButton
+@onready var shoot_button: Button = $FireButton/ShootButton
 
 func _ready() -> void:
 	GUIController.This = self
 	
 	_sync_slots()
 	reset_button.button_down.connect(_reset_pressed)
+	shoot_button.button_down.connect(_shoot_pressed)
 
 func _process(DT : float) -> void:
 	for Con in PROJECTILE_CONTAINERS:
@@ -104,7 +106,7 @@ func _sync_slots() -> void:
 		var ProjScene = GameController.This.SELECTED_LOADOUT.get(Counter)
 		
 		if ProjScene: 
-			print("SYNCING PROJECTILE IN SLOT! ", ProjScene)
+			#print("SYNCING PROJECTILE IN SLOT! ", ProjScene)
 			Con.ProjectileInSlot = ProjScene
 		
 		Con._sync_visual()
@@ -112,3 +114,13 @@ func _sync_slots() -> void:
 
 func _reset_pressed():
 	GameController.This._reset_level()
+
+@onready var shoot_animator: AnimationPlayer = $FireButton/ShootAnimator
+
+func _shoot_pressed():
+	if ShipController.This._on_clicked_shoot_button():
+		shoot_animator.play("RESET")
+		shoot_animator.play("shoot")
+
+func _on_leave_button_pressed() -> void:
+	GameController.This._open_level_select()

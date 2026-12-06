@@ -4,6 +4,7 @@ class_name GameRigidBody
 var CollisionShape : CollisionShape2D = null
 
 @export  var BrokenSprite: Sprite2D = null
+@export  var DeathExplosion : Explosion = null
 
 @export var Debug : bool = false
 @export var MaxHealth : float = 5.0
@@ -12,12 +13,14 @@ var CollisionShape : CollisionShape2D = null
 		Health = clamp(new_health, 0.0, MaxHealth)
 		
 		if Health < 0.001:
+			self.call_deferred("_situate_explosion")
+			
 			self.queue_free()
 			return
 		
 		var RatioToFullHealth = (Health / MaxHealth)
 		
-		print("Health: ", Health)
+		#print("Health: ", Health)
 		
 		_set_broken_sprite(0)
 		
@@ -47,6 +50,8 @@ const BROKEN_3 = preload("uid://dgenno7ti2mtc")
 func _ready() -> void:
 	CollisionShape = self.find_child("CollisionShape2D")
 	
+	self.body_entered.connect(_on_body_entered)
+	
 	_set_broken_sprite(0)
 
 func _process(delta: float) -> void:
@@ -54,19 +59,19 @@ func _process(delta: float) -> void:
 	if LastFrameVelocity == Vector2.ZERO: 
 		LastFrameVelocity = Vel
 	
-	var VelocityLength = abs(self.linear_velocity.length()) + abs(self.angular_velocity)
-	var OldVelocityLength = abs(LastFrameVelocity.length()) + abs(self.angular_velocity)
-	
-	var Diff = abs(OldVelocityLength - VelocityLength)
-	
-	if Diff > 200:
-		var DiffRatio = smoothstep(100, 1200, Diff)
-		if Debug: print(Diff)
-		
-		var Damage = DiffRatio * 45.0
-		
-		print("damage dealt: ", Damage)
-		Health -= Damage
+	#var VelocityLength = abs(self.linear_velocity.length()) + abs(self.angular_velocity)
+	#var OldVelocityLength = abs(LastFrameVelocity.length()) + abs(self.angular_velocity)
+	#
+	#var Diff = abs(OldVelocityLength - VelocityLength)
+	#
+	#if Diff > 200:
+		#var ForceRatio = smoothstep(100, 1200, Diff)
+		#if Debug: print(Diff)
+		#
+		#var Damage = ForceRatio * 45.0
+		#
+		#print("damage dealt: ", Damage)
+		#Health -= Damage
 	
 	LastFrameVelocity = self.linear_velocity
 
@@ -86,3 +91,21 @@ func _set_broken_sprite(integer : int):
 		Chosen = BROKEN_3
 	
 	BrokenSprite.texture = Chosen
+
+func _on_body_entered(body: Node) -> void:
+	var Speed = abs(self.linear_velocity.length()) + abs(self.angular_velocity)
+	
+	if body is GameRigidBody:
+		Speed += body.LastFrameVelocity.length()
+	
+	var ForceRatio = smoothstep(0, 1000, Speed)
+	if Debug: print(ForceRatio)
+	
+	var Damage = ForceRatio * 5.0
+	
+	Health -= Damage
+
+func _situate_explosion():
+	if not DeathExplosion: return
+	DeathExplosion.reparent(GameController.This.ExplosionParent, true)
+	DeathExplosion._start_explosion()

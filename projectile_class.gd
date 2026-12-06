@@ -81,7 +81,6 @@ func _physics_process(DT : float) -> void:
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
 func _on_body_shape_entered(body_rid: RID, Body : Node, body_shape_index: int, local_shape_index: int) -> void:
-	print(Body.name)
 	if Body is GameRigidBody: 
 		Body.apply_impulse(-CurrentFrameVelocity.normalized() * Force, self.global_position)
 		Body.Health -= (Damage)
@@ -98,7 +97,7 @@ func _death_sequence():
 		self.queue_free()
 
 func _situate_explosion():
-	CollisionExplosion.reparent(GameController.This.ProjectileParent, true)
+	CollisionExplosion.reparent(GameController.This.ExplosionParent, true)
 	CollisionExplosion._start_explosion()
 
 func _on_timer_timeout() -> void:

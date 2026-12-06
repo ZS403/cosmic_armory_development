@@ -30,6 +30,7 @@ var CurrentLevel : LevelRoot = null
 
 @onready var ShipRoot : Node2D = $ShipRoot
 @onready var ProjectileParent : Node2D = $PROJECTILE_PARENT
+@onready var ExplosionParent : Node2D = $EXPLOSION_PARENT
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -53,16 +54,18 @@ enum SECONDARY_GAME_STAGES {
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
-const PLANET_ROOT_1 = preload("uid://chjvoiu640qcn")
+@onready var play_button: Button = $MainMenuUI/PlayButton
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 	This = self
 	
-	_load_level(PLANET_ROOT_1)
+	play_button.button_down.connect(_on_play_button_button_down)
+	
+	#_load_level(PLANET_ROOT_1)
 
-func _process(delta: float) -> void:
-	pass
+#func _process(delta: float) -> void:
+#	pass
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -70,21 +73,28 @@ func _process(delta: float) -> void:
 
 @onready var delay: Timer = $Delay
 
-func _load_level(Level : PackedScene):
+func _load_level(Level : Variant):
+	_gameplay_screen_open()
 	if CurrentLevel: CurrentLevel.queue_free()
+	CurrentLevelPacked = null
 	
 	for A in GameController.This.ProjectileParent.get_children():
 		if A is Projectile:
 			A.queue_free()
 	
-	CurrentLevelPacked = Level
-	CurrentLevel = Level.instantiate()
+	for A in GameController.This.ExplosionParent.get_children():
+		if A is Explosion:
+			A.queue_free()
 	
 	CurrentKills = 0
-	CurrentResources = CurrentLevel.LevelResources
-	self.add_child(CurrentLevel)
-	
 	GUIController.This._ran_out_of_resources(false)
+	
+	if Level is PackedScene: 
+		CurrentLevelPacked = Level
+		CurrentLevel = Level.instantiate()
+		
+		CurrentResources = CurrentLevel.LevelResources
+		self.add_child(CurrentLevel)
 
 func _reset_level():
 	if CurrentLevelPacked:
@@ -92,3 +102,72 @@ func _reset_level():
 
 func _on_delay_timeout() -> void:
 	GUIController.This._sync_slots()
+
+@onready var main_menu_ui: Control = $MainMenuUI
+@onready var level_select_ui: Control = $LevelSelectUI
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+
+@onready var game_ui_root: GUIController = $GameUI_Root
+@onready var ship_root: ShipController = $ShipRoot
+
+func _on_play_button_button_down() -> void:
+	print("Play button pressed")
+	main_menu_ui.visible = false
+	game_ui_root.visible = false
+	_open_level_select()
+
+func _open_level_select():
+	_load_level(null)
+	
+	main_menu_ui.visible = false
+	game_ui_root.visible = false
+	ship_root.visible = false
+	level_select_ui.visible = true
+
+func _gameplay_screen_open():
+	main_menu_ui.visible = false
+	level_select_ui.visible = false
+	
+	game_ui_root.visible = true
+	ship_root.visible = true
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+
+const PLANET_ROOT_1 = preload("uid://chjvoiu640qcn")
+
+func _on_lv_1_pressed() -> void:
+	print("PLAYED 1")
+	_load_level(PLANET_ROOT_1)
+
+func _on_lv_2_pressed() -> void:
+	_load_level(PLANET_ROOT_1)
+
+func _on_lv_3_pressed() -> void:
+	_load_level(PLANET_ROOT_1)
+
+func _on_lv_4_pressed() -> void:
+	_load_level(PLANET_ROOT_1)
+
+func _on_lv_5_pressed() -> void:
+	_load_level(PLANET_ROOT_1)
+
+func _on_lv_6_pressed() -> void:
+	_load_level(PLANET_ROOT_1)
+
+func _on_lv_7_pressed() -> void:
+	_load_level(PLANET_ROOT_1)
+
+func _on_lv_8_pressed() -> void:
+	_load_level(PLANET_ROOT_1)
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+
+func _on_quit_button_pressed() -> void:
+	self.get_tree().quit(0)

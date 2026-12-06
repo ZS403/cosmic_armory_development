@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bdt2563g14755" path="res://WallObject1.tscn" id="6_dirj6"]
 [ext_resource type="PackedScene" uid="uid://fdti0nb8hrfx" path="res://WallObject2.tscn" id="7_gjgn5"]
 [ext_resource type="PackedScene" uid="uid://6y8f6b1akltd" path="res://CrateObject.tscn" id="8_rkmmq"]
+[ext_resource type="Script" uid="uid://cqui4y5d6kh3a" path="res://levels/alien.gd" id="9_ph70s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xuhna"]
 size = Vector2(417.75, 269.4316)
@@ -21,9 +22,11 @@ size = Vector2(394.86316, 289.23633)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_65c7v"]
 size = Vector2(929.3482, 293.66705)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5aggc"]
+
 [node name="PlanetRoot" type="Node2D" unique_id=297576868 node_paths=PackedStringArray("CameraFocusPoint")]
 script = ExtResource("1_olmjc")
-LevelResources = 30
+LevelResources = 10
 LevelKillGoal = 30
 CameraFocusPoint = NodePath("Focus")
 
@@ -172,6 +175,11 @@ position = Vector2(906, 568)
 position = Vector2(840, 602)
 rotation = -1.6091936
 
+[node name="Wall28" parent="." unique_id=134557100 instance=ExtResource("7_gjgn5")]
+position = Vector2(678.00006, 606)
+rotation = -1.6091936
+Debug = true
+
 [node name="Wall14" parent="." unique_id=407358389 instance=ExtResource("7_gjgn5")]
 position = Vector2(1213, 594)
 rotation = -1.6091936
@@ -181,6 +189,9 @@ position = Vector2(861, 558)
 
 [node name="Crate6" parent="." unique_id=216239976 instance=ExtResource("8_rkmmq")]
 position = Vector2(870, 370)
+
+[node name="Crate10" parent="." unique_id=1254900335 instance=ExtResource("8_rkmmq")]
+position = Vector2(683, 413)
 
 [node name="Crate7" parent="." unique_id=712800306 instance=ExtResource("8_rkmmq")]
 position = Vector2(1199, 364)
@@ -202,3 +213,9 @@ position = Vector2(1024, 486)
 
 [node name="Crate4" parent="." unique_id=1450169707 instance=ExtResource("8_rkmmq")]
 position = Vector2(928, 472)
+
+[node name="Alien" type="RigidBody2D" parent="." unique_id=632720820]
+script = ExtResource("9_ph70s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Alien" unique_id=1357445072]
+shape = SubResource("RectangleShape2D_5aggc")

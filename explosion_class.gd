@@ -31,6 +31,7 @@ var FrameTime = 0.0
 func _start_explosion():
 	if Anim:
 		Anim.visible = true
+		Active = true
 		Anim.rotation = randf() * 360.0
 
 func _process(DT : float):
@@ -41,10 +42,11 @@ func _process(DT : float):
 	FrameTime += DT
 	if FrameTime > AnimTickSpeed:
 		
-		if Anim: 
-			Anim.frame += 1
-			if Anim.frame == Anim.hframes: 
+		if Anim and Anim.visible == true: 
+			if Anim.frame == 5: 
 				Anim.visible = false
+			else:
+				Anim.frame += 1
 		FrameTime = 0
 	
 	Active_FramesElapsed += 1
@@ -81,7 +83,7 @@ func _physics_process(delta: float) -> void:
 		
 		RigidBody.Health -= (Damage * ClosenessToMid * delta)
 		
-		print("EXPLOSION FORCE ACTIVE!")
+		#print("EXPLOSION FORCE ACTIVE!")
 		
 		RigidBody.apply_impulse(Direction * (Force) * delta, self.global_position)
 

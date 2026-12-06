@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://d0e272ceqli56" path="res://game_images/explosion_sheet.png" id="5_7y2nu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o361s"]
-radius = 120.29
+radius = 125.25574
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mflbl"]
 custom_solver_bias = 1.0
@@ -24,8 +24,9 @@ Force = 44.71
 Damage = 15.0
 Lifetime = 15.54
 CollisionExplosion = NodePath("Explosion")
+CollisionLimit = 0
 CapName = "Missile"
-CapResourcePrice = 5
+CapResourcePrice = 3
 CapArt = ExtResource("2_41bay")
 CapColor = Color(0.9280803, 0.259356, 5.7756904e-07, 1)
 
@@ -35,8 +36,8 @@ collision_layer = 4
 collision_mask = 2
 script = ExtResource("3_7y2nu")
 Duration = 0.133
-Force = 3.9
-Damage = 0.225
+Force = 1.055
+Damage = 0.135
 Anim = NodePath("ExplosionSheet")
 AnimTickSpeed = 0.05
 
@@ -46,7 +47,8 @@ disabled = true
 
 [node name="ExplosionSheet" type="Sprite2D" parent="Explosion" unique_id=95304038]
 visible = false
-scale = Vector2(1.635, 1.635)
+position = Vector2(0.9999981, 0.9999981)
+scale = Vector2(2.54, 2.54)
 texture = ExtResource("5_7y2nu")
 hframes = 6
 region_rect = Rect2(50, 0, 0, 0)
@@ -74,7 +76,8 @@ debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
 z_index = 20
 
 [node name="Missile" type="Sprite2D" parent="VisualRoot" unique_id=1880042567]
-position = Vector2(-16, 0)
+position = Vector2(-19.281246, 0)
+scale = Vector2(1.0548077, 0.648)
 texture = ExtResource("4_41bay")
 
 [node name="Timer" type="Timer" parent="." unique_id=431224332]

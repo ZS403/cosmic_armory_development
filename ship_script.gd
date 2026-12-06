@@ -1,4 +1,5 @@
 extends Node2D
+class_name ShipController
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -15,12 +16,14 @@ var MousePos : Vector2 = Vector2.ZERO
 @onready var aim_line: Line2D = $ShipBody/CanonRoot/BarrelRoot/BarrelSprite2D/VisualShotPoint/AimLine
 @onready var canon_animation_player: AnimationPlayer = $ShipBody/CanonRoot/CanonAnimationPlayer
 
+static var This : ShipController = null
+
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 
 func _ready() -> void:
-	pass
+	This = self
 
 func _process(DT : float) -> void:
 	_process_barrel_aiming(DT)
@@ -49,13 +52,13 @@ func _process(DT : float) -> void:
 	ship_body.rotation_degrees = SineD
 	
 
-func _input(event):
-	if event is InputEventMouseButton:
+#func _input(event):
+	#if event is InputEventMouseButton:
 		#print("Mouse Click/Unclick at: ", event.position)
-		if event.pressed:
-			_on_clicked()
-	elif event is InputEventMouseMotion:
-		MousePos = event.position
+		#if event.pressed:
+			#_on_clicked()
+	#elif event is InputEventMouseMotion:
+	#	MousePos = event.position
 		#print("Mouse Motion at: ", event.position)
 	
 	# Print the size of the viewport.
@@ -83,40 +86,53 @@ func _process_barrel_aiming(DT):
 	if GameController.This.MouseIsOnButton:
 		LookingAt = LastLookingAt
 	
-	var BarrelTrans : Transform2D = BarrelRoot.global_transform
-	var RotatedTrans = BarrelTrans.looking_at(LookingAt).get_rotation()
+	#var BarrelTrans : Transform2D = BarrelRoot.global_transform
+	#var RotatedTrans = BarrelTrans.looking_at(LookingAt).get_rotation()
 	
-	var LerpedRotation = lerp(BarrelRoot.rotation, RotatedTrans, DT * 10.0)
-	BarrelRoot.rotation = LerpedRotation
-	BarrelRoot.rotation_degrees = clampf(BarrelRoot.rotation_degrees, -90, 90)
+	#var LerpedRotation = lerp(BarrelRoot.rotation, RotatedTrans, DT * 10.0)
+	
+	var SineSwing = (sin(Time.get_unix_time_from_system() * 3.2) * 40.0)
+	
+	BarrelRoot.rotation_degrees = SineSwing
+	#BarrelRoot.rotation = LerpedRotation
+	#BarrelRoot.rotation_degrees = clampf(BarrelRoot.rotation_degrees, -90, 90)
 	
 	LastLookingAt = LookingAt
 
-func _on_clicked():
+func _on_clicked_shoot_button():
 	if GameController.This.MouseIsOnButton: 
-		print("CANNOT SHOOT! mouse is on button")
+		#print("CANNOT SHOOT! mouse is on button")
 		return
 	
 	var Shot = _can_shoot_query()
-	if Shot is Projectile: _shoot(Shot)
+	if Shot is Projectile: 
+		_shoot(Shot)
+		return true
+
+var LastShot = 0
+var ShotCooldown = 0.3
 
 func _can_shoot_query():
 	if GameController.This.SELECTED_PROJECTILE is PackedScene:
 		var Proj : Projectile = GameController.This.SELECTED_PROJECTILE.instantiate()
 		
+		if (LastShot + ShotCooldown) > Time.get_unix_time_from_system():
+			return
+		
 		if Proj.CapResourcePrice <= GameController.This.CurrentResources:
+			LastShot = Time.get_unix_time_from_system()
 			return (Proj)
 
 func _shoot(Proj : Projectile):
-	print("SHOOTING !")
+	#print("SHOOTING !")
 	
 	CurrentBarrelInsetPosition = BarrelShotOffset
 	CurrentShipMoveDestination = ShipMoveOffset
-	var LookingAt = MousePos
+	var LookingAt = shot_point.global_position
 	
 	GameController.This.ProjectileParent.add_child(Proj)
 	
-	var Velocity = shot_point.global_position.direction_to(LookingAt) * 1500.0 * Proj.Speed
+	var Velocity = CanonRoot.global_position.direction_to(LookingAt) * 1500.0 * Proj.Speed
 	
 	Proj.global_position = shot_point.global_position
 	Proj.linear_velocity = Velocity
