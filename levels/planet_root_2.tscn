@@ -26,7 +26,7 @@ size = Vector2(929.3482, 293.66705)
 
 [node name="PlanetRoot" type="Node2D" unique_id=297576868 node_paths=PackedStringArray("CameraFocusPoint")]
 script = ExtResource("1_86igv")
-LevelResources = 9
+LevelResources = 12
 LevelKillGoal = 3
 LevelSequel = ExtResource("2_v4foe")
 CameraFocusPoint = NodePath("Parts")
@@ -96,13 +96,13 @@ scale = Vector2(1.3968009, 1)
 texture = ExtResource("6_jmkqf")
 
 [node name="Crate1" parent="." unique_id=429086308 instance=ExtResource("7_rqt3w")]
-position = Vector2(698, 548)
+position = Vector2(492, 614)
 
 [node name="Crate2" parent="." unique_id=1348420088 instance=ExtResource("7_rqt3w")]
-position = Vector2(755, 547)
+position = Vector2(549, 613)
 
 [node name="Crate3" parent="." unique_id=1214144646 instance=ExtResource("7_rqt3w")]
-position = Vector2(728, 494)
+position = Vector2(522, 560)
 
 [node name="Crate4" parent="." unique_id=2114756085 instance=ExtResource("7_rqt3w")]
 position = Vector2(1069, 546)
@@ -141,3 +141,34 @@ position = Vector2(882, 562)
 
 [node name="Alien3" parent="." unique_id=13784924 instance=ExtResource("10_kq15g")]
 position = Vector2(882, 276)
+
+[node name="Control" type="Control" parent="." unique_id=2048732046]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1151.0
+offset_bottom = 649.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control" unique_id=474465065]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 85.0
+offset_right = 719.0
+offset_bottom = 204.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.99394184, 0.38081703, 1.92523e-07, 1)
+theme_override_colors/font_outline_color = Color(1, 0.74867725, 0.2440381, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 13
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "Do note: You have limited resources!"
+fit_content = true
+scroll_active = false
+tab_size = 0
+vertical_alignment = 1

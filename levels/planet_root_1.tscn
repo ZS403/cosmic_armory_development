@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cn6m4mbm8thvm" path="res://alien.tscn" id="9_ph70s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xuhna"]
-size = Vector2(501.875, 269.4316)
+size = Vector2(612.875, 269.4316)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_35ggv"]
 size = Vector2(263.71417, 271.59424)
@@ -26,7 +26,7 @@ size = Vector2(929.3482, 293.66705)
 
 [node name="PlanetRoot" type="Node2D" unique_id=297576868 node_paths=PackedStringArray("CameraFocusPoint")]
 script = ExtResource("1_olmjc")
-LevelResources = 9
+LevelResources = 30
 LevelKillGoal = 3
 LevelSequel = ExtResource("2_q2bpi")
 CameraFocusPoint = NodePath("Parts")
@@ -68,7 +68,7 @@ position = Vector2(919.125, 751.2842)
 shape = SubResource("RectangleShape2D_xuhna")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=599623468]
-position = Vector2(678.0625, 713)
+position = Vector2(733.5625, 713)
 shape = SubResource("RectangleShape2D_xuhna")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=154890127]
@@ -95,35 +95,65 @@ position = Vector2(319.25, 455)
 scale = Vector2(1.3968009, 1)
 texture = ExtResource("5_qlkj5")
 
-[node name="Crate1" parent="." unique_id=429086308 instance=ExtResource("8_rkmmq")]
-position = Vector2(698, 548)
-
-[node name="Crate2" parent="." unique_id=1348420088 instance=ExtResource("8_rkmmq")]
-position = Vector2(755, 547)
-
-[node name="Crate3" parent="." unique_id=1214144646 instance=ExtResource("8_rkmmq")]
-position = Vector2(728, 494)
-
 [node name="Crate7" parent="." unique_id=1497393642 instance=ExtResource("8_rkmmq")]
-position = Vector2(1160, 548)
+position = Vector2(1163, 208)
+
+[node name="Crate11" parent="." unique_id=429086308 instance=ExtResource("8_rkmmq")]
+position = Vector2(1155, 547)
+
+[node name="Crate12" parent="." unique_id=751642769 instance=ExtResource("8_rkmmq")]
+position = Vector2(1150, 491)
+
+[node name="Crate13" parent="." unique_id=1405995226 instance=ExtResource("8_rkmmq")]
+position = Vector2(1156, 435)
+
+[node name="Crate14" parent="." unique_id=1162445234 instance=ExtResource("8_rkmmq")]
+position = Vector2(1151, 376)
+
+[node name="Crate15" parent="." unique_id=462112770 instance=ExtResource("8_rkmmq")]
+position = Vector2(1162, 321)
+
+[node name="Crate16" parent="." unique_id=2078130021 instance=ExtResource("8_rkmmq")]
+position = Vector2(1157, 266)
+
+[node name="Crate17" parent="." unique_id=1418928288 instance=ExtResource("8_rkmmq")]
+position = Vector2(1219, 209)
+
+[node name="Crate18" parent="." unique_id=1370555778 instance=ExtResource("8_rkmmq")]
+position = Vector2(1211, 548)
+
+[node name="Crate19" parent="." unique_id=1440129928 instance=ExtResource("8_rkmmq")]
+position = Vector2(1206, 492)
+
+[node name="Crate20" parent="." unique_id=1683434456 instance=ExtResource("8_rkmmq")]
+position = Vector2(1212, 436)
+
+[node name="Crate21" parent="." unique_id=1277923328 instance=ExtResource("8_rkmmq")]
+position = Vector2(1207, 377)
+
+[node name="Crate22" parent="." unique_id=33864611 instance=ExtResource("8_rkmmq")]
+position = Vector2(1218, 322)
+
+[node name="Crate23" parent="." unique_id=597775864 instance=ExtResource("8_rkmmq")]
+position = Vector2(1213, 267)
 
 [node name="Crate8" parent="." unique_id=1731260632 instance=ExtResource("8_rkmmq")]
-position = Vector2(523, 610)
+position = Vector2(522, 617)
 
 [node name="Crate9" parent="." unique_id=1182144535 instance=ExtResource("8_rkmmq")]
 position = Vector2(461, 618)
 
 [node name="Crate10" parent="." unique_id=1519214527 instance=ExtResource("8_rkmmq")]
-position = Vector2(488, 560)
-
-[node name="Crate4" parent="." unique_id=2114756085 instance=ExtResource("8_rkmmq")]
-position = Vector2(1069, 546)
-
-[node name="Crate5" parent="." unique_id=411807708 instance=ExtResource("8_rkmmq")]
-position = Vector2(1011, 547)
+position = Vector2(491, 562)
 
 [node name="Crate6" parent="." unique_id=1300322256 instance=ExtResource("8_rkmmq")]
-position = Vector2(880, 319)
+position = Vector2(701, 551)
+
+[node name="Crate24" parent="." unique_id=381705030 instance=ExtResource("8_rkmmq")]
+position = Vector2(1020, 434)
+
+[node name="Crate25" parent="." unique_id=1859822815 instance=ExtResource("8_rkmmq")]
+position = Vector2(1020, 379)
 
 [node name="Wall2" parent="." unique_id=531411585 instance=ExtResource("7_gjgn5")]
 position = Vector2(850, 529)
@@ -136,22 +166,97 @@ position = Vector2(882, 471)
 rotation = 1.5707964
 
 [node name="Wall4" parent="." unique_id=1213378074 instance=ExtResource("7_gjgn5")]
-position = Vector2(851, 414)
+position = Vector2(990, 529)
 
 [node name="Wall5" parent="." unique_id=189248990 instance=ExtResource("7_gjgn5")]
-position = Vector2(912, 414)
+position = Vector2(1051, 529)
 
 [node name="Wall6" parent="." unique_id=1136036089 instance=ExtResource("6_dirj6")]
-position = Vector2(883, 356)
+position = Vector2(1022, 471)
 rotation = 1.5707964
 
 [node name="Alien" parent="." unique_id=1821264082 instance=ExtResource("9_ph70s")]
-position = Vector2(882, 447)
+position = Vector2(1021, 336)
 
 [node name="Alien2" parent="." unique_id=1650565287 instance=ExtResource("9_ph70s")]
-position = Vector2(882, 562)
+position = Vector2(880, 444)
 MaxHealth = 2.0
 Health = 2.0
 
 [node name="Alien3" parent="." unique_id=13784924 instance=ExtResource("9_ph70s")]
-position = Vector2(882, 276)
+position = Vector2(702, 509)
+
+[node name="Control" type="Control" parent="." unique_id=1386405244]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1151.0
+offset_bottom = 649.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control" unique_id=1734045437]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 85.0
+offset_right = 555.0
+offset_bottom = 204.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.4974739, 0.4974736, 0.49747366, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 13
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "^  Select a projectile by clicking on it!"
+fit_content = true
+scroll_active = false
+tab_size = 0
+vertical_alignment = 1
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="Control" unique_id=1299860953]
+layout_mode = 0
+offset_left = 561.0
+offset_top = 266.0
+offset_right = 1155.0
+offset_bottom = 385.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.11083345, 0.95, 0, 1)
+theme_override_colors/font_outline_color = Color(0.4974739, 0.4974736, 0.49747366, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 13
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "Kill these green guys to win."
+fit_content = true
+scroll_active = false
+tab_size = 0
+vertical_alignment = 1
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="Control" unique_id=1670543379]
+layout_mode = 0
+offset_left = 923.0
+offset_top = 19.0
+offset_right = 1517.0
+offset_bottom = 138.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.95, 0, 0.34833345, 1)
+theme_override_colors/font_outline_color = Color(0.22308841, 0.120361425, 1.2032688e-08, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 13
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "Reset level ^"
+fit_content = true
+scroll_active = false
+tab_size = 0
+vertical_alignment = 1

@@ -137,3 +137,8 @@ func _on_next_lvl_button_pressed() -> void:
 	else:
 		print("NO SEQUEL LEVEL SET?")
 		GameController.This._open_level_select()
+
+@onready var fade_animation_player: AnimationPlayer = $FADE/FadeAnimationPlayer
+
+func _fade_ui():
+	fade_animation_player.play("FADE")

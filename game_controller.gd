@@ -132,6 +132,8 @@ func _open_level_select():
 	level_select_ui.visible = true
 
 func _gameplay_screen_open():
+	GUIController.This._fade_ui()
+	
 	main_menu_ui.visible = false
 	level_select_ui.visible = false
 	
