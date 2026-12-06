@@ -14,7 +14,7 @@ var CollisionShape : CollisionShape2D = null
 		
 		if Health < 0.001:
 			self.call_deferred("_situate_explosion")
-			
+			self._super_on_death()
 			self.queue_free()
 			return
 		
@@ -109,3 +109,10 @@ func _situate_explosion():
 	if not DeathExplosion: return
 	DeathExplosion.reparent(GameController.This.ExplosionParent, true)
 	DeathExplosion._start_explosion()
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
+
+func _super_on_death():
+	pass

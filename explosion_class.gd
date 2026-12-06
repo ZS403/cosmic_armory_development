@@ -83,6 +83,9 @@ func _physics_process(delta: float) -> void:
 		
 		RigidBody.Health -= (Damage * ClosenessToMid * delta)
 		
+		if RigidBody is AlienRigidBody:
+			RigidBody.Health -= delta * 4.0
+		
 		#print("EXPLOSION FORCE ACTIVE!")
 		
 		RigidBody.apply_impulse(Direction * (Force) * delta, self.global_position)

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cn6m4mbm8thvm"]
+
+[ext_resource type="Script" uid="uid://cqui4y5d6kh3a" path="res://levels/alien.gd" id="1_816kv"]
+[ext_resource type="Script" uid="uid://hkbrp2xyemv6" path="res://explosion_class.gd" id="2_uphwn"]
+[ext_resource type="Texture2D" uid="uid://ess17rg8rsf1" path="res://game_images/alien1.png" id="3_wk2vo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5aggc"]
+size = Vector2(23, 30)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g5epv"]
+radius = 120.29
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1tq5k"]
+load_path = "res://.godot/imported/explosion_sheet3.png-6be2852233890870ed1c19d2e0ed725e.ctex"
+
+[node name="Alien" type="RigidBody2D" unique_id=1821264082 node_paths=PackedStringArray("DeathExplosion")]
+mass = 0.307
+contact_monitor = true
+max_contacts_reported = 50
+script = ExtResource("1_816kv")
+DeathExplosion = NodePath("Explosion")
+MaxHealth = 1.0
+Health = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=342703906]
+position = Vector2(-0.5, -1)
+shape = SubResource("RectangleShape2D_5aggc")
+
+[node name="Explosion" type="Area2D" parent="." unique_id=154572662 node_paths=PackedStringArray("Anim")]
+z_index = 12
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("2_uphwn")
+Duration = 0.903
+Force = 0.03
+Damage = 0.025
+Anim = NodePath("ExplosionSheet")
+AnimTickSpeed = 0.05
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=2048272456]
+shape = SubResource("CircleShape2D_g5epv")
+disabled = true
+debug_color = Color(0, 0.5950001, 0.7, 0)
+
+[node name="ExplosionSheet" type="Sprite2D" parent="Explosion" unique_id=1298393585]
+visible = false
+position = Vector2(-4, 0)
+scale = Vector2(1.01, 1.01)
+texture = SubResource("CompressedTexture2D_1tq5k")
+hframes = 6
+region_rect = Rect2(50, 0, 0, 0)
+
+[node name="Alien1" type="Sprite2D" parent="." unique_id=1062186718]
+position = Vector2(0, -1)
+scale = Vector2(0.485, 0.485)
+texture = ExtResource("3_wk2vo")
+
+[connection signal="body_entered" from="Explosion" to="Explosion" method="_on_body_entered"]
+[connection signal="body_exited" from="Explosion" to="Explosion" method="_on_body_exited"]

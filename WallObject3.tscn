@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://b3kqvk5ybyyrd"]
+
+[ext_resource type="Script" uid="uid://j1bu22ymwcx" path="res://game_rigidbody.gd" id="1_y7bmt"]
+[ext_resource type="Texture2D" uid="uid://cogmd3231qx2m" path="res://game_images/wall3.png" id="2_y7bmt"]
+[ext_resource type="Script" uid="uid://hkbrp2xyemv6" path="res://explosion_class.gd" id="3_cgbc3"]
+[ext_resource type="Texture2D" uid="uid://d0e272ceqli56" path="res://game_images/explosion_sheet.png" id="4_hqh1h"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rkmmq"]
+rough = true
+bounce = 0.33
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0pku2"]
+custom_solver_bias = 1.0
+size = Vector2(23, 112)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fihxr"]
+load_path = "res://.godot/imported/broken1.png-e84fa19d810e7fbd02649a67f9d1c428.ctex"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5r17m"]
+radius = 120.29
+
+[node name="Wall" type="RigidBody2D" unique_id=429086308 node_paths=PackedStringArray("BrokenSprite", "DeathExplosion")]
+collision_layer = 2
+collision_mask = 3
+mass = 1.224
+physics_material_override = SubResource("PhysicsMaterial_rkmmq")
+contact_monitor = true
+max_contacts_reported = 5
+script = ExtResource("1_y7bmt")
+BrokenSprite = NodePath("BrokenSprite")
+DeathExplosion = NodePath("Explosion")
+MaxHealth = 18.0
+Health = 18.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1001111900]
+position = Vector2(-0.5, 1.9073486e-06)
+shape = SubResource("RectangleShape2D_0pku2")
+debug_color = Color(0.4482211, 0.59703106, 0, 0.41960785)
+
+[node name="Wall3" type="Sprite2D" parent="." unique_id=1434240166]
+texture = ExtResource("2_y7bmt")
+
+[node name="BrokenSprite" type="Sprite2D" parent="." unique_id=1205557645]
+modulate = Color(0.49712604, 0.962845, 0.99999994, 1)
+position = Vector2(0, -1.9073486e-06)
+scale = Vector2(0.52000004, 2.3200002)
+texture = SubResource("CompressedTexture2D_fihxr")
+
+[node name="Explosion" type="Area2D" parent="." unique_id=541605786 node_paths=PackedStringArray("Anim")]
+visible = false
+z_index = 12
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("3_cgbc3")
+Duration = 0.903
+Force = 0.03
+Damage = 0.025
+Anim = NodePath("ExplosionSheet")
+AnimTickSpeed = 0.05
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=719070688]
+shape = SubResource("CircleShape2D_5r17m")
+disabled = true
+
+[node name="ExplosionSheet" type="Sprite2D" parent="Explosion" unique_id=606167643]
+position = Vector2(-2.000002, 3.499989)
+scale = Vector2(1.04, 2.7299998)
+texture = ExtResource("4_hqh1h")
+hframes = 6
+region_rect = Rect2(50, 0, 0, 0)
+
+[connection signal="body_entered" from="Explosion" to="Explosion" method="_on_body_entered"]
+[connection signal="body_exited" from="Explosion" to="Explosion" method="_on_body_exited"]
