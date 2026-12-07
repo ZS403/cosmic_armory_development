@@ -178,7 +178,7 @@ position = Vector2(1085, 454)
 rotation = 1.5707964
 
 [node name="Crate7" parent="." unique_id=795895644 instance=ExtResource("7_3chrj")]
-position = Vector2(806, 291)
+position = Vector2(803, 302)
 
 [node name="Crate9" parent="." unique_id=1063609010 instance=ExtResource("7_3chrj")]
 position = Vector2(913, 443)
@@ -209,40 +209,40 @@ mass = 0.232
 position = Vector2(587, 316)
 
 [node name="Wall11" parent="." unique_id=1308308028 instance=ExtResource("8_4nmlx")]
-position = Vector2(688, 525)
+position = Vector2(688, 532)
 
 [node name="Wall12" parent="." unique_id=1140040450 instance=ExtResource("8_4nmlx")]
-position = Vector2(749, 525)
+position = Vector2(749, 532)
 
 [node name="Wall13" parent="." unique_id=1686527691 instance=ExtResource("9_ehsbr")]
-position = Vector2(720, 467)
+position = Vector2(720, 476)
 rotation = 1.5707964
 
 [node name="Wall14" parent="." unique_id=552109149 instance=ExtResource("8_4nmlx")]
-position = Vector2(774, 384)
+position = Vector2(773, 394)
 
 [node name="Wall15" parent="." unique_id=2035841470 instance=ExtResource("8_4nmlx")]
-position = Vector2(835, 384)
+position = Vector2(834, 394)
 
 [node name="Wall16" parent="." unique_id=52087500 instance=ExtResource("9_ehsbr")]
-position = Vector2(806, 326)
+position = Vector2(805, 337)
 rotation = 1.5707964
 
 [node name="Wall17" parent="." unique_id=1661292851 instance=ExtResource("8_4nmlx")]
-position = Vector2(789, 526)
+position = Vector2(789, 533)
 
 [node name="Wall18" parent="." unique_id=1738668644 instance=ExtResource("8_4nmlx")]
-position = Vector2(850, 526)
+position = Vector2(850, 533)
 
 [node name="Wall19" parent="." unique_id=95869253 instance=ExtResource("9_ehsbr")]
-position = Vector2(821, 468)
+position = Vector2(820, 476)
 rotation = 1.5707964
 
 [node name="Alien4" parent="." unique_id=2077277901 instance=ExtResource("10_r22ws")]
 position = Vector2(821, 563)
 
 [node name="Alien10" parent="." unique_id=1325733061 instance=ExtResource("10_r22ws")]
-position = Vector2(804, 416)
+position = Vector2(804, 426)
 
 [node name="Alien11" parent="." unique_id=625635008 instance=ExtResource("10_r22ws")]
 position = Vector2(1089, 424)
@@ -254,10 +254,10 @@ position = Vector2(495, 458)
 position = Vector2(717, 563)
 
 [node name="Alien6" parent="." unique_id=1689407851 instance=ExtResource("10_r22ws")]
-position = Vector2(807, 249)
+position = Vector2(803, 261)
 
 [node name="Wall20" parent="." unique_id=105014973 instance=ExtResource("13_t6yvq")]
-position = Vector2(802, 444)
+position = Vector2(802, 454)
 rotation = 1.5707964
 
 [node name="Crate8" parent="." unique_id=1858980927 instance=ExtResource("7_3chrj")]
@@ -332,13 +332,13 @@ position = Vector2(991, 331)
 position = Vector2(998, 282)
 
 [node name="Crate21" parent="." unique_id=1068584349 instance=ExtResource("7_3chrj")]
-position = Vector2(704, 430)
+position = Vector2(704, 437)
 
 [node name="Crate22" parent="." unique_id=660612085 instance=ExtResource("7_3chrj")]
-position = Vector2(704, 377)
+position = Vector2(704, 384)
 
 [node name="Ramp4" parent="." unique_id=2082645637 instance=ExtResource("14_6853n")]
-position = Vector2(710, 329)
+position = Vector2(710, 336)
 
 [node name="Ramp6" parent="." unique_id=1962899233 instance=ExtResource("14_6853n")]
 position = Vector2(648, 593)

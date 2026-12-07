@@ -33,9 +33,9 @@ z_index = 12
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("2_uphwn")
-Duration = 0.903
-Force = 0.03
-Damage = 0.025
+Duration = 0.168
+Force = 0.015
+Damage = 0.02
 Anim = NodePath("ExplosionSheet")
 AnimTickSpeed = 0.05
 
