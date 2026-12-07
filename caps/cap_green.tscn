@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://bn1g6vqdetk38"]
+
+[ext_resource type="Script" uid="uid://bmhc37xd4627i" path="res://projectile_class.gd" id="1_mlw2p"]
+[ext_resource type="Texture2D" uid="uid://bypr87pahi0jl" path="res://game_images/capart_green.png" id="2_mlw2p"]
+[ext_resource type="Script" uid="uid://hkbrp2xyemv6" path="res://explosion_class.gd" id="3_n2lj4"]
+[ext_resource type="Texture2D" uid="uid://cfikrwuctr1r6" path="res://game_images/explosion_sheet2.png" id="4_mpn3x"]
+[ext_resource type="Texture2D" uid="uid://dllcgs13mfkuq" path="res://game_images/cap_green.png" id="5_kknax"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o361s"]
+radius = 39.051247
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wg0j6"]
+blend_mode = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mflbl"]
+custom_solver_bias = 1.0
+radius = 12.0
+
+[node name="CapForce" type="RigidBody2D" unique_id=1949552945 node_paths=PackedStringArray("CollisionExplosion", "ConstantExplosion")]
+collision_layer = 4
+collision_mask = 3
+contact_monitor = true
+max_contacts_reported = 61
+script = ExtResource("1_mlw2p")
+GravityInfluence = 0.96
+Speed = 0.485
+Force = 0.995
+Damage = 29.07
+Lifetime = 5.0
+Spin = 77.12
+CollisionExplosion = NodePath("End")
+ConstantExplosion = NodePath("Explosion")
+CollisionLimit = 50
+CapName = "Burrow Capsule"
+CapResourcePrice = 7
+CapArt = ExtResource("2_mlw2p")
+CapColor = Color(4.3317675e-07, 0.7941265, 0.36639977, 1)
+
+[node name="Explosion" type="Area2D" parent="." unique_id=1341019732 node_paths=PackedStringArray("Anim")]
+z_index = 14
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("3_n2lj4")
+Duration = 44.508
+Force = 0.075
+Damage = 0.115
+Anim = NodePath("ExplosionSheet")
+AnimTickSpeed = 0.075
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=1526595495]
+shape = SubResource("CircleShape2D_o361s")
+disabled = true
+
+[node name="ExplosionSheet" type="Sprite2D" parent="Explosion" unique_id=95304038]
+visible = false
+modulate = Color(2.8878452e-07, 0.903897, 0.25972134, 1)
+z_index = 5
+material = SubResource("CanvasItemMaterial_wg0j6")
+position = Vector2(5, 0)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("4_mpn3x")
+hframes = 6
+region_rect = Rect2(50, 0, 0, 0)
+
+[node name="End" type="Area2D" parent="." unique_id=491087244 node_paths=PackedStringArray("Anim")]
+z_index = 14
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("3_n2lj4")
+Duration = 0.1
+Force = 4.305
+Damage = 0.0
+Anim = NodePath("ExplosionSheet")
+AnimTickSpeed = 0.075
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="End" unique_id=225313369]
+shape = SubResource("CircleShape2D_o361s")
+disabled = true
+
+[node name="ExplosionSheet" type="Sprite2D" parent="End" unique_id=1736535701]
+visible = false
+modulate = Color(0.49605346, 1, 0.5312963, 1)
+z_index = 5
+material = SubResource("CanvasItemMaterial_wg0j6")
+position = Vector2(5, 0)
+scale = Vector2(1.33, 1.33)
+texture = ExtResource("4_mpn3x")
+hframes = 6
+region_rect = Rect2(50, 0, 0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517380716]
+shape = SubResource("CircleShape2D_mflbl")
+debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
+
+[node name="VisualRoot" type="Node2D" parent="." unique_id=1122685903]
+z_index = 20
+
+[node name="CapGreen" type="Sprite2D" parent="VisualRoot" unique_id=1213164143]
+position = Vector2(1.1920929e-07, -1.0000001)
+scale = Vector2(0.40625, 0.40625)
+texture = ExtResource("5_kknax")
+
+[node name="Timer" type="Timer" parent="." unique_id=431224332]
+wait_time = 0.897
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="body_entered" from="Explosion" to="Explosion" method="_on_body_entered"]
+[connection signal="body_exited" from="Explosion" to="Explosion" method="_on_body_exited"]
+[connection signal="body_entered" from="End" to="End" method="_on_body_entered"]
+[connection signal="body_exited" from="End" to="End" method="_on_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

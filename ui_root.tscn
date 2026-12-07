@@ -122,6 +122,7 @@ border_blend = true
 
 [sub_resource type="SystemFont" id="SystemFont_ecgko"]
 font_names = PackedStringArray("Roboto")
+subpixel_positioning = 0
 
 [sub_resource type="Animation" id="Animation_omih6"]
 length = 0.001
@@ -435,6 +436,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_35ggv")
 
 [node name="FADE" type="Panel" parent="." unique_id=344401822]
+visible = false
 z_index = 1138
 layout_mode = 0
 offset_left = -44.0
@@ -743,6 +745,25 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(3, 3)
 offset_transform_pivot = Vector2(-107, 0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_yeqjh")
+
+[node name="CapsuleName2" type="RichTextLabel" parent="." unique_id=1944201962]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 512.0
+offset_right = 334.0
+offset_bottom = 539.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 9
+theme_override_fonts/normal_font = SubResource("SystemFont_pppj3")
+theme_override_font_sizes/normal_font_size = 17
+text = "LEVEL NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="Leave/LeaveButton" to="." method="_on_leave_button_pressed"]
 [connection signal="pressed" from="NEXT_LVL_BUTTON" to="." method="_on_next_lvl_button_pressed"]

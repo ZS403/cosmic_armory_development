@@ -24,10 +24,10 @@ radius = 120.29
 [node name="Crate1" type="RigidBody2D" unique_id=429086308 node_paths=PackedStringArray("BrokenSprite", "DeathExplosion")]
 collision_layer = 2
 collision_mask = 3
-mass = 0.581
+mass = 0.327
 physics_material_override = SubResource("PhysicsMaterial_uyjr5")
 contact_monitor = true
-max_contacts_reported = 5
+max_contacts_reported = 190
 script = ExtResource("1_v4iro")
 BrokenSprite = NodePath("BrokenSprite")
 DeathExplosion = NodePath("Explosion")

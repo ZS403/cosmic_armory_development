@@ -28,6 +28,7 @@ class_name Projectile
 @export var Spin : float = 0
 @export var InitialVelocity : Vector2 = Vector2.ZERO
 @export var CollisionExplosion : Explosion
+@export var ConstantExplosion : Explosion
 @export var CollisionLimit : int = 1
 
 @export var CapName : String = ""
@@ -62,9 +63,24 @@ func _ready() -> void:
 	
 	timer.wait_time = Lifetime
 	timer.start()
+	
+	if ConstantExplosion:
+		#self._situate_explosion()
+		ConstantExplosion.reparent(GameController.This.ExplosionParent, true)
+		ConstantExplosion._start_explosion()
+		ConstantExplosion.FromPlayer = true
+
+var ResetConstantExplosionTime = 0.0
 
 func _physics_process(DT : float) -> void:
 	var Diff = self.global_position - LastFramePosition
+	
+	if ConstantExplosion:
+		ConstantExplosion.global_position = self.global_position
+		
+		if ResetConstantExplosionTime + 0.35 < Time.get_unix_time_from_system():
+			ConstantExplosion.Anim.frame = 0
+			ResetConstantExplosionTime = Time.get_unix_time_from_system()
 	
 	CurrentFrameVelocity = Diff
 	

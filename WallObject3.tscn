@@ -23,15 +23,15 @@ radius = 120.29
 [node name="Wall" type="RigidBody2D" unique_id=429086308 node_paths=PackedStringArray("BrokenSprite", "DeathExplosion")]
 collision_layer = 2
 collision_mask = 3
-mass = 1.224
+mass = 0.868
 physics_material_override = SubResource("PhysicsMaterial_rkmmq")
 contact_monitor = true
-max_contacts_reported = 5
+max_contacts_reported = 155
 script = ExtResource("1_y7bmt")
 BrokenSprite = NodePath("BrokenSprite")
 DeathExplosion = NodePath("Explosion")
-MaxHealth = 18.0
-Health = 18.0
+MaxHealth = 29.0
+Health = 29.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1001111900]
 position = Vector2(-0.5, 1.9073486e-06)

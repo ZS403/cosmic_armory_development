@@ -7,7 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://d0e272ceqli56" path="res://game_images/explosion_sheet.png" id="5_7y2nu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o361s"]
-radius = 125.25574
+custom_solver_bias = 1.0
+radius = 115.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mflbl"]
 custom_solver_bias = 1.0
@@ -17,16 +18,16 @@ radius = 15.75
 collision_layer = 4
 collision_mask = 3
 contact_monitor = true
-max_contacts_reported = 10
+max_contacts_reported = 57
 script = ExtResource("1_wog46")
 Speed = 1.65
-Force = 44.71
+Force = 30.39
 Damage = 15.0
 Lifetime = 15.54
 CollisionExplosion = NodePath("Explosion")
 CollisionLimit = 0
 CapName = "Missile"
-CapResourcePrice = 3
+CapResourcePrice = 4
 CapArt = ExtResource("2_41bay")
 CapColor = Color(0.9280803, 0.259356, 5.7756904e-07, 1)
 
@@ -36,7 +37,7 @@ collision_layer = 4
 collision_mask = 2
 script = ExtResource("3_7y2nu")
 Duration = 0.133
-Force = 1.055
+Force = 0.385
 Damage = 0.135
 Anim = NodePath("ExplosionSheet")
 AnimTickSpeed = 0.05

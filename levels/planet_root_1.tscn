@@ -11,6 +11,13 @@
 [ext_resource type="PackedScene" uid="uid://fdti0nb8hrfx" path="res://WallObject2.tscn" id="7_gjgn5"]
 [ext_resource type="PackedScene" uid="uid://6y8f6b1akltd" path="res://CrateObject.tscn" id="8_rkmmq"]
 [ext_resource type="PackedScene" uid="uid://cn6m4mbm8thvm" path="res://alien.tscn" id="9_ph70s"]
+[ext_resource type="Script" uid="uid://hkbrp2xyemv6" path="res://explosion_class.gd" id="12_weq2f"]
+[ext_resource type="PackedScene" uid="uid://duasued742gq6" path="res://RampObject1.tscn" id="13_vx352"]
+[ext_resource type="PackedScene" uid="uid://dcas2yewmh7cx" path="res://RampObject2.tscn" id="14_tvifn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mxgxm"]
+custom_solver_bias = 0.305
+radius = 481.14966
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xuhna"]
 size = Vector2(612.875, 269.4316)
@@ -31,8 +38,23 @@ LevelKillGoal = 3
 LevelSequel = ExtResource("2_q2bpi")
 CameraFocusPoint = NodePath("Parts")
 
+[node name="Explosion" type="Area2D" parent="." unique_id=1788436197]
+z_index = 12
+collision_layer = 4
+collision_mask = 2
+input_pickable = false
+script = ExtResource("12_weq2f")
+Duration = 99999999.0
+Damage = 999.0
+AnimTickSpeed = 999999.0
+Active = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=2134002065]
+position = Vector2(1713, 714)
+shape = SubResource("CircleShape2D_mxgxm")
+disabled = true
+
 [node name="Parts" type="Node2D" parent="." unique_id=1460089546]
-visible = false
 position = Vector2(1434, 311)
 
 [node name="Spacebg" type="Sprite2D" parent="." unique_id=938032815]
@@ -117,25 +139,25 @@ position = Vector2(1162, 321)
 position = Vector2(1157, 266)
 
 [node name="Crate17" parent="." unique_id=1418928288 instance=ExtResource("8_rkmmq")]
-position = Vector2(1219, 209)
+position = Vector2(1217, 212)
 
 [node name="Crate18" parent="." unique_id=1370555778 instance=ExtResource("8_rkmmq")]
-position = Vector2(1211, 548)
+position = Vector2(1209, 551)
 
 [node name="Crate19" parent="." unique_id=1440129928 instance=ExtResource("8_rkmmq")]
-position = Vector2(1206, 492)
+position = Vector2(1204, 495)
 
 [node name="Crate20" parent="." unique_id=1683434456 instance=ExtResource("8_rkmmq")]
-position = Vector2(1212, 436)
+position = Vector2(1210, 439)
 
 [node name="Crate21" parent="." unique_id=1277923328 instance=ExtResource("8_rkmmq")]
-position = Vector2(1207, 377)
+position = Vector2(1205, 380)
 
 [node name="Crate22" parent="." unique_id=33864611 instance=ExtResource("8_rkmmq")]
-position = Vector2(1218, 322)
+position = Vector2(1216, 325)
 
 [node name="Crate23" parent="." unique_id=597775864 instance=ExtResource("8_rkmmq")]
-position = Vector2(1213, 267)
+position = Vector2(1211, 270)
 
 [node name="Crate8" parent="." unique_id=1731260632 instance=ExtResource("8_rkmmq")]
 position = Vector2(522, 617)
@@ -180,8 +202,6 @@ position = Vector2(1021, 336)
 
 [node name="Alien2" parent="." unique_id=1650565287 instance=ExtResource("9_ph70s")]
 position = Vector2(880, 444)
-MaxHealth = 2.0
-Health = 2.0
 
 [node name="Alien3" parent="." unique_id=13784924 instance=ExtResource("9_ph70s")]
 position = Vector2(702, 509)
@@ -260,3 +280,15 @@ fit_content = true
 scroll_active = false
 tab_size = 0
 vertical_alignment = 1
+
+[node name="Ramp" parent="." unique_id=990507669 instance=ExtResource("13_vx352")]
+position = Vector2(813, 556)
+
+[node name="Ramp2" parent="." unique_id=2083869523 instance=ExtResource("13_vx352")]
+position = Vector2(1108, 556)
+
+[node name="Ramp3" parent="." unique_id=505227945 instance=ExtResource("14_tvifn")]
+position = Vector2(644, 614)
+
+[connection signal="body_entered" from="Explosion" to="Explosion" method="_on_body_entered"]
+[connection signal="body_exited" from="Explosion" to="Explosion" method="_on_body_exited"]

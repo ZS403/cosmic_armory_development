@@ -18,11 +18,11 @@ collision_layer = 2
 collision_mask = 3
 mass = 0.166
 contact_monitor = true
-max_contacts_reported = 50
+max_contacts_reported = 137
 script = ExtResource("1_816kv")
 DeathExplosion = NodePath("Explosion")
-MaxHealth = 3.0
-Health = 3.0
+MaxHealth = 2.0
+Health = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=342703906]
 position = Vector2(-0.5, -1)

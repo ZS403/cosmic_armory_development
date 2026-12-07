@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://dcas2yewmh7cx"]
+
+[ext_resource type="Script" uid="uid://j1bu22ymwcx" path="res://game_rigidbody.gd" id="1_oy6xc"]
+[ext_resource type="Script" uid="uid://hkbrp2xyemv6" path="res://explosion_class.gd" id="3_snwns"]
+[ext_resource type="Texture2D" uid="uid://d0e272ceqli56" path="res://game_images/explosion_sheet.png" id="4_nnass"]
+[ext_resource type="Texture2D" uid="uid://c6wnmgnqyhr0t" path="res://game_images/ramp2.png" id="4_oy6xc"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rkmmq"]
+friction = 0.8
+rough = true
+bounce = 0.33
+absorbent = true
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_g4wse"]
+custom_solver_bias = 1.0
+points = PackedVector2Array(-32.235, 17.97, 18.855, -34.52, 18.38, 17.95)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5r17m"]
+radius = 120.29
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fihxr"]
+load_path = "res://.godot/imported/broken1.png-e84fa19d810e7fbd02649a67f9d1c428.ctex"
+
+[node name="Ramp" type="RigidBody2D" unique_id=429086308 node_paths=PackedStringArray("BrokenSprite", "DeathExplosion")]
+collision_layer = 2
+collision_mask = 3
+mass = 0.361
+physics_material_override = SubResource("PhysicsMaterial_rkmmq")
+contact_monitor = true
+max_contacts_reported = 77
+script = ExtResource("1_oy6xc")
+BrokenSprite = NodePath("BrokenSprite")
+DeathExplosion = NodePath("Explosion")
+MaxHealth = 20.0
+Health = 20.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1001111900]
+position = Vector2(0, 1.9073486e-06)
+shape = SubResource("ConvexPolygonShape2D_g4wse")
+debug_color = Color(0.4482211, 0.59703106, 0, 0.41960785)
+
+[node name="Explosion" type="Area2D" parent="." unique_id=541605786 node_paths=PackedStringArray("Anim")]
+z_index = 12
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("3_snwns")
+Duration = 0.903
+Force = 0.03
+Damage = 0.005
+Anim = NodePath("ExplosionSheet")
+AnimTickSpeed = 0.05
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=719070688]
+visible = false
+shape = SubResource("CircleShape2D_5r17m")
+disabled = true
+debug_color = Color(0, 0.5950001, 0.7, 0)
+
+[node name="ExplosionSheet" type="Sprite2D" parent="Explosion" unique_id=606167643]
+visible = false
+position = Vector2(-2.000002, 3.999992)
+scale = Vector2(1.04, 2.34)
+texture = ExtResource("4_nnass")
+hframes = 6
+region_rect = Rect2(50, 0, 0, 0)
+
+[node name="BrokenSprite" type="Sprite2D" parent="." unique_id=1205557645]
+position = Vector2(4.000001, 5.0000005)
+scale = Vector2(0.48000005, 0.52)
+texture = SubResource("CompressedTexture2D_fihxr")
+
+[node name="Ramp2" type="Sprite2D" parent="." unique_id=1030623407]
+position = Vector2(-7, -6)
+texture = ExtResource("4_oy6xc")
+
+[connection signal="body_entered" from="Explosion" to="Explosion" method="_on_body_entered"]
+[connection signal="body_exited" from="Explosion" to="Explosion" method="_on_body_exited"]

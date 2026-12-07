@@ -6,11 +6,16 @@
 [ext_resource type="Texture2D" uid="uid://bpeba4eyej468" path="res://game_images/starsbg.png" id="3_g7i7q"]
 [ext_resource type="Texture2D" uid="uid://64ww17vcy2n0" path="res://game_images/big_blur.png" id="4_5yv3h"]
 [ext_resource type="Texture2D" uid="uid://chp1g34vda7ai" path="res://game_images/planet_surface.png" id="5_in14k"]
+[ext_resource type="Texture2D" uid="uid://chdj383bn1p7o" path="res://game_images/platform.png" id="6_bnpop"]
 [ext_resource type="PackedScene" uid="uid://bdt2563g14755" path="res://WallObject1.tscn" id="6_h62un"]
 [ext_resource type="PackedScene" uid="uid://fdti0nb8hrfx" path="res://WallObject2.tscn" id="7_bnpop"]
 [ext_resource type="PackedScene" uid="uid://6y8f6b1akltd" path="res://CrateObject.tscn" id="8_pba3r"]
 [ext_resource type="PackedScene" uid="uid://cn6m4mbm8thvm" path="res://alien.tscn" id="9_adnc7"]
 [ext_resource type="PackedScene" uid="uid://duasued742gq6" path="res://RampObject1.tscn" id="10_1c61p"]
+[ext_resource type="Script" uid="uid://hkbrp2xyemv6" path="res://explosion_class.gd" id="12_g7i7q"]
+[ext_resource type="PackedScene" uid="uid://50m4nojgs4bd" path="res://CrateObject2.tscn" id="14_pba3r"]
+[ext_resource type="PackedScene" uid="uid://dcas2yewmh7cx" path="res://RampObject2.tscn" id="15_adnc7"]
+[ext_resource type="PackedScene" uid="uid://b3kqvk5ybyyrd" path="res://WallObject3.tscn" id="16_bnpop"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xuhna"]
 size = Vector2(417.75, 269.4316)
@@ -24,6 +29,9 @@ size = Vector2(394.86316, 289.23633)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_65c7v"]
 size = Vector2(929.3482, 293.66705)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1c61p"]
+size = Vector2(755.5, 94)
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_q2bpi"]
 rough = true
 bounce = 0.33
@@ -34,15 +42,18 @@ rough = true
 bounce = 0.33
 absorbent = true
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_5yv3h"]
+custom_solver_bias = 0.305
+radius = 481.14966
+
 [node name="PlanetRoot" type="Node2D" unique_id=297576868 node_paths=PackedStringArray("CameraFocusPoint")]
 script = ExtResource("1_0ijip")
-LevelResources = 10
-LevelKillGoal = -1
+LevelResources = 12
+LevelKillGoal = 8
 LevelSequel = ExtResource("2_g7i7q")
 CameraFocusPoint = NodePath("Focus")
 
 [node name="Focus" type="Node2D" parent="." unique_id=1460089546]
-visible = false
 position = Vector2(1434, 311)
 
 [node name="Spacebg" type="Sprite2D" parent="." unique_id=938032815]
@@ -59,7 +70,7 @@ scale = Vector2(1.6234868, 1.6051661)
 texture = ExtResource("3_g7i7q")
 
 [node name="BigBlur" type="Sprite2D" parent="." unique_id=1255317930]
-modulate = Color(1, 0.81, 0.81, 0.6039216)
+modulate = Color(0.9307509, 0.8141581, 1, 0.6039216)
 z_index = -49
 position = Vector2(1117.25, 871)
 scale = Vector2(3.430625, 0.94125)
@@ -90,11 +101,20 @@ rotation = -0.22863813
 scale = Vector2(0.999999, 0.999999)
 shape = SubResource("RectangleShape2D_65c7v")
 
+[node name="Platform" type="Sprite2D" parent="StaticBody2D" unique_id=410082553]
+position = Vector2(224, 666.99994)
+scale = Vector2(1.8197141, 1.724577)
+texture = ExtResource("6_bnpop")
+
 [node name="PlanetSurface" type="Sprite2D" parent="StaticBody2D" unique_id=280534820]
 modulate = Color(1, 0.5240893, 0.6442478, 1)
 position = Vector2(319.25, 455)
 scale = Vector2(1.3968009, 1)
 texture = ExtResource("5_in14k")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=2128951694]
+position = Vector2(262.75, 690)
+shape = SubResource("RectangleShape2D_1c61p")
 
 [node name="Wall" parent="." unique_id=429086308 instance=ExtResource("6_h62un")]
 position = Vector2(949, 571)
@@ -215,11 +235,17 @@ position = Vector2(1126, 469)
 [node name="Crate5" parent="." unique_id=1064684773 instance=ExtResource("8_pba3r")]
 position = Vector2(1024, 486)
 
+[node name="Crate10" parent="." unique_id=1412547422 instance=ExtResource("8_pba3r")]
+position = Vector2(988, 590)
+
+[node name="Crate11" parent="." unique_id=886391318 instance=ExtResource("8_pba3r")]
+position = Vector2(1062, 586)
+
 [node name="Crate4" parent="." unique_id=1450169707 instance=ExtResource("8_pba3r")]
 position = Vector2(928, 472)
 
 [node name="Alien" parent="." unique_id=1821264082 instance=ExtResource("9_adnc7")]
-position = Vector2(986, 597)
+position = Vector2(988, 550)
 
 [node name="Alien3" parent="." unique_id=850812347 instance=ExtResource("9_adnc7")]
 position = Vector2(815, 570)
@@ -238,25 +264,32 @@ position = Vector2(1056, 314)
 Debug = true
 
 [node name="Alien5" parent="." unique_id=1696091162 instance=ExtResource("9_adnc7")]
-position = Vector2(941, 293)
+position = Vector2(955, 294)
 Debug = true
 
 [node name="Alien6" parent="." unique_id=872350857 instance=ExtResource("9_adnc7")]
-position = Vector2(1118, 291)
+position = Vector2(1106, 290)
 Debug = true
 
 [node name="Alien2" parent="." unique_id=1337682077 instance=ExtResource("9_adnc7")]
-position = Vector2(1059, 596)
+position = Vector2(1062, 547)
 
 [node name="Ramp" parent="." unique_id=515240478 instance=ExtResource("10_1c61p")]
 position = Vector2(774, 601)
+
+[node name="Ramp6" parent="." unique_id=1301634448 instance=ExtResource("10_1c61p")]
+position = Vector2(379, 621)
+
+[node name="Ramp7" parent="." unique_id=1862335968 instance=ExtResource("10_1c61p")]
+position = Vector2(546, 621)
+rotation = 1.5707964
 
 [node name="Ramp2" parent="." unique_id=2077653708 instance=ExtResource("10_1c61p")]
 position = Vector2(1284.9999, 598)
 rotation = 1.5917403
 
 [node name="Ramp3" parent="." unique_id=1422822005 instance=ExtResource("10_1c61p")]
-position = Vector2(876, 323)
+position = Vector2(871, 321)
 mass = 0.291
 physics_material_override = SubResource("PhysicsMaterial_q2bpi")
 
@@ -265,3 +298,70 @@ position = Vector2(1190.9999, 315.99997)
 rotation = 1.5498524
 mass = 0.297
 physics_material_override = SubResource("PhysicsMaterial_gdpfl")
+
+[node name="Explosion" type="Area2D" parent="." unique_id=1209047234]
+z_index = 12
+collision_layer = 4
+collision_mask = 2
+input_pickable = false
+script = ExtResource("12_g7i7q")
+Duration = 99999999.0
+Damage = 999.0
+AnimTickSpeed = 999999.0
+Active = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=1958098713]
+position = Vector2(1713, 738)
+shape = SubResource("CircleShape2D_5yv3h")
+disabled = true
+
+[node name="Ramp5" parent="." unique_id=1230323941 instance=ExtResource("15_adnc7")]
+position = Vector2(923, 288)
+
+[node name="Ramp8" parent="." unique_id=1540385501 instance=ExtResource("15_adnc7")]
+position = Vector2(1040, 232)
+
+[node name="Wall34" parent="." unique_id=2129866193 instance=ExtResource("6_h62un")]
+position = Vector2(461, 384)
+rotation = 1.5707964
+
+[node name="Wall35" parent="." unique_id=1415404489 instance=ExtResource("7_bnpop")]
+position = Vector2(416, 597)
+
+[node name="Wall36" parent="." unique_id=503012553 instance=ExtResource("7_bnpop")]
+position = Vector2(506, 597)
+
+[node name="Wall37" parent="." unique_id=952736782 instance=ExtResource("7_bnpop")]
+position = Vector2(461, 524)
+rotation = 1.5707964
+
+[node name="Crate13" parent="." unique_id=444467371 instance=ExtResource("8_pba3r")]
+position = Vector2(460, 566)
+
+[node name="Crate14" parent="." unique_id=1115722931 instance=ExtResource("8_pba3r")]
+position = Vector2(461, 619)
+
+[node name="Crate15" parent="." unique_id=211340325 instance=ExtResource("14_pba3r")]
+position = Vector2(464, 347)
+
+[node name="Crate16" parent="." unique_id=1156241467 instance=ExtResource("14_pba3r")]
+position = Vector2(464, 478)
+
+[node name="Crate17" parent="." unique_id=170170075 instance=ExtResource("14_pba3r")]
+position = Vector2(463, 424)
+
+[node name="Wall38" parent="." unique_id=1769693767 instance=ExtResource("16_bnpop")]
+position = Vector2(418, 451)
+
+[node name="Wall39" parent="." unique_id=113588330 instance=ExtResource("16_bnpop")]
+position = Vector2(508, 450)
+
+[node name="Wall41" parent="." unique_id=1792157626 instance=ExtResource("16_bnpop")]
+position = Vector2(1032, 268)
+rotation = 1.5707964
+
+[node name="Wall40" parent="." unique_id=1695082832 instance=ExtResource("16_bnpop")]
+position = Vector2(460, 263)
+
+[connection signal="body_entered" from="Explosion" to="Explosion" method="_on_body_entered"]
+[connection signal="body_exited" from="Explosion" to="Explosion" method="_on_body_exited"]

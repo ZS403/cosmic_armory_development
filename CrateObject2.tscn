@@ -17,20 +17,20 @@ size = Vector2(50, 50)
 load_path = "res://.godot/imported/broken1.png-e84fa19d810e7fbd02649a67f9d1c428.ctex"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_aus3n"]
-radius = 120.29
+radius = 162.0
 
 [node name="Crate1" type="RigidBody2D" unique_id=429086308 node_paths=PackedStringArray("BrokenSprite", "DeathExplosion")]
 collision_layer = 2
 collision_mask = 3
-mass = 0.236
+mass = 0.319
 physics_material_override = SubResource("PhysicsMaterial_uyjr5")
 contact_monitor = true
-max_contacts_reported = 5
+max_contacts_reported = 137
 script = ExtResource("1_1p5a3")
 BrokenSprite = NodePath("BrokenSprite")
 DeathExplosion = NodePath("Explosion")
-MaxHealth = 8.0
-Health = 8.0
+MaxHealth = 0.24
+Health = 0.24
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1001111900]
 position = Vector2(0, 9.536743e-07)
@@ -47,13 +47,14 @@ z_index = 12
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("2_j8c2g")
-Duration = 0.328
-Force = 0.195
-Damage = 0.2
+Duration = 0.158
+Force = 0.415
+Damage = 3.22
 Anim = NodePath("ExplosionSheet")
 AnimTickSpeed = 0.05
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=1967180172]
+visible = false
 shape = SubResource("CircleShape2D_aus3n")
 disabled = true
 debug_color = Color(0, 0.39950007, 0.47, 0)
@@ -61,7 +62,8 @@ debug_color = Color(0, 0.39950007, 0.47, 0)
 [node name="ExplosionSheet" type="Sprite2D" parent="Explosion" unique_id=2133494272]
 visible = false
 modulate = Color(0.98807436, 0, 0.25031337, 1)
-scale = Vector2(2.15, 2.15)
+z_index = 88
+scale = Vector2(4.24, 4.24)
 texture = ExtResource("3_0syai")
 hframes = 6
 region_rect = Rect2(50, 0, 0, 0)

@@ -3,6 +3,8 @@ class_name GameRigidBody
 
 var CollisionShape : CollisionShape2D = null
 
+var Dying = false
+
 @export  var BrokenSprite: Sprite2D = null
 @export  var DeathExplosion : Explosion = null
 
@@ -13,7 +15,7 @@ var CollisionShape : CollisionShape2D = null
 		#if GameController.This.LOADED_TIME + 0.8 > Time.get_unix_time_from_system():
 			#print("IGNORE DAMAGE!")
 			#new_health = Health
-		
+		if Dying: return
 		Health = clamp(new_health, 0.0, MaxHealth)
 		
 		if Health < 0.001:
@@ -21,6 +23,7 @@ var CollisionShape : CollisionShape2D = null
 			self._super_on_death()
 			self.queue_free()
 			
+			Dying = true
 			Health = 99999
 			return
 		
@@ -61,6 +64,7 @@ func _ready() -> void:
 	_set_broken_sprite(0)
 
 func _process(_delta: float) -> void:
+	if Dying: return
 	var Vel = self.linear_velocity
 	if LastFrameVelocity == Vector2.ZERO: 
 		LastFrameVelocity = Vel
@@ -99,6 +103,7 @@ func _set_broken_sprite(integer : int):
 	BrokenSprite.texture = Chosen
 
 func _on_body_entered(body: Node) -> void:
+	if Dying: return
 	var Speed = abs(self.linear_velocity.length()) + abs(self.angular_velocity)
 	
 	if body is GameRigidBody:

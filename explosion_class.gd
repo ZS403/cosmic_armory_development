@@ -21,7 +21,7 @@ var BEATEN_LEVELS : Array[PackedScene] = []
 
 @onready var CollisionShape : CollisionShape2D = $CollisionShape2D
 
-var Active = false
+@export var Active = false
 var Active_TimeElapsed : float = 0.0
 var Active_FramesElapsed : int = 0
 
@@ -82,17 +82,18 @@ func _physics_process(delta: float) -> void:
 		var Distance = self.global_position.distance_to(CollidedPosition)
 		var ClosenessToMid = smoothstep(CollisionShape.shape.radius, 0.0, Distance)
 		
-		var ForceDirection = (CollidedPosition - self.global_position)
+		var ForceDirection = (CollidedPosition - self.global_position).normalized()
 		
 		RigidBody.Health -= (Damage * ClosenessToMid * delta)
 		
 		if FromPlayer and RigidBody is AlienRigidBody:
-			RigidBody.Health -= Damage * 1.0
+			RigidBody.Health -= Damage * 2.0
 			ForceDirection *= 0.2
 		
 		#print("EXPLOSION FORCE ACTIVE!")
 		
-		RigidBody.apply_impulse(ForceDirection * (Force) * delta, self.global_position)
+		if abs(Force) > 0.0:
+			RigidBody.apply_impulse(-(ForceDirection * 300.0) * (Force) * delta, self.global_position)
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 

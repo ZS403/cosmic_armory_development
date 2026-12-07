@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ddrhfue64346a" path="res://caps/cap_bullet.tscn" id="3_3sann"]
 [ext_resource type="PackedScene" uid="uid://1rjtviq80dl1" path="res://ui_root.tscn" id="3_5crvj"]
 [ext_resource type="PackedScene" uid="uid://ba1sbse8wr5a6" path="res://caps/cap_supernova.tscn" id="4_8dww3"]
+[ext_resource type="PackedScene" uid="uid://bn1g6vqdetk38" path="res://caps/cap_green.tscn" id="5_35ggv"]
 [ext_resource type="Texture2D" uid="uid://bia0mowkguw7e" path="res://ui_images/play.png" id="7_jkqfw"]
 [ext_resource type="Texture2D" uid="uid://v1a6thgedk2r" path="res://game_images/spacebg.png" id="8_jkqfw"]
 
@@ -75,9 +76,10 @@ border_blend = true
 
 [node name="GameController" type="Node2D" unique_id=1104468223]
 script = ExtResource("1_0pku2")
-SELECTED_LOADOUT = Array[PackedScene]([ExtResource("3_3sann"), ExtResource("2_bpw3s"), ExtResource("4_8dww3"), ExtResource("3_3sann"), ExtResource("3_3sann"), ExtResource("3_3sann")])
+SELECTED_LOADOUT = Array[PackedScene]([ExtResource("3_3sann"), ExtResource("2_bpw3s"), ExtResource("4_8dww3"), ExtResource("5_35ggv"), ExtResource("3_3sann"), ExtResource("3_3sann")])
 
 [node name="LevelSelectUI" type="Control" parent="." unique_id=1548940460]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -503,7 +505,6 @@ action_mode = 0
 flat = true
 
 [node name="MainMenuUI" type="Control" parent="." unique_id=1256389029]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

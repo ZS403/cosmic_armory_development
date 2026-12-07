@@ -8,6 +8,10 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_o361s"]
 radius = 30.56
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7y2nu"]
+custom_solver_bias = 1.0
+size = Vector2(83, 20)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_mflbl"]
 custom_solver_bias = 1.0
 radius = 5.0990195
@@ -30,10 +34,10 @@ gradient = SubResource("Gradient_mflbl")
 collision_layer = 4
 collision_mask = 3
 contact_monitor = true
-max_contacts_reported = 10
+max_contacts_reported = 134
 script = ExtResource("1_mflbl")
-Speed = 2.47
-Force = 30.34
+Speed = 1.6800000000000002
+Force = 12.945
 Damage = 5.0
 Lifetime = 15.54
 CollisionExplosion = NodePath("Explosion")
@@ -65,7 +69,8 @@ hframes = 6
 region_rect = Rect2(50, 0, 0, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517380716]
-shape = SubResource("CircleShape2D_mflbl")
+position = Vector2(-31.5, 0)
+shape = SubResource("RectangleShape2D_7y2nu")
 debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1155858709]
