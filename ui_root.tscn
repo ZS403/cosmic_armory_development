@@ -436,7 +436,6 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_35ggv")
 
 [node name="FADE" type="Panel" parent="." unique_id=344401822]
-visible = false
 z_index = 1138
 layout_mode = 0
 offset_left = -44.0
@@ -481,20 +480,18 @@ layout_mode = 2
 [node name="ProjectileContainer4" parent="HotbarPanel/HFlowContainer" unique_id=701991839 instance=ExtResource("4_yeqjh")]
 layout_mode = 2
 
-[node name="ProjectileContainer5" parent="HotbarPanel/HFlowContainer" unique_id=985636395 instance=ExtResource("4_yeqjh")]
-layout_mode = 2
-
 [node name="ResourceSymbol" type="Sprite2D" parent="HotbarPanel" unique_id=1977028262]
-position = Vector2(713.085, 43.5)
-scale = Vector2(0.96250004, 0.96250004)
+position = Vector2(747.585, 73)
+scale = Vector2(0.81649935, 0.81649935)
 texture = ExtResource("2_sif21")
 
 [node name="ResourceLabel" type="RichTextLabel" parent="HotbarPanel" unique_id=645216924]
 layout_mode = 0
-offset_left = 677.085
-offset_top = 10.5
-offset_right = 758.085
-offset_bottom = 74.5
+offset_left = 700.585
+offset_top = 31.000004
+offset_right = 781.585
+offset_bottom = 95.0
+scale = Vector2(1.258, 1.258)
 theme_override_colors/default_color = Color(1, 0.7833333, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 0.45761013, 0.020189695, 1)
 theme_override_colors/font_shadow_color = Color(0.12963259, 0.039895073, 2.1057204e-08, 1)
@@ -502,7 +499,7 @@ theme_override_constants/shadow_outline_size = 22
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/normal_font_size = 46
+theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "0
 "
@@ -514,10 +511,10 @@ vertical_alignment = 1
 
 [node name="CapsuleName" type="RichTextLabel" parent="HotbarPanel" unique_id=169089658]
 layout_mode = 0
-offset_left = 658.585
-offset_top = 82.0
-offset_right = 820.585
-offset_bottom = 114.0
+offset_left = 555.585
+offset_top = -5.0
+offset_right = 739.585
+offset_bottom = 52.0
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
@@ -528,6 +525,25 @@ theme_override_constants/outline_size = 9
 theme_override_fonts/normal_font = SubResource("SystemFont_pppj3")
 theme_override_font_sizes/normal_font_size = 17
 text = "[NON SELECTED]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CapsuleDesc" type="RichTextLabel" parent="HotbarPanel" unique_id=126519440]
+layout_mode = 0
+offset_left = 567.585
+offset_top = 33.0
+offset_right = 718.585
+offset_bottom = 111.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 9
+theme_override_fonts/normal_font = SubResource("SystemFont_pppj3")
+theme_override_font_sizes/normal_font_size = 16
+text = "..."
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -761,7 +777,6 @@ theme_override_constants/shadow_offset_y = 4
 theme_override_constants/outline_size = 9
 theme_override_fonts/normal_font = SubResource("SystemFont_pppj3")
 theme_override_font_sizes/normal_font_size = 17
-text = "LEVEL NAME"
 horizontal_alignment = 1
 vertical_alignment = 1
 

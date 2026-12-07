@@ -32,8 +32,8 @@ radius = 481.14966
 
 [node name="PlanetRoot" type="Node2D" unique_id=297576868 node_paths=PackedStringArray("CameraFocusPoint")]
 script = ExtResource("1_btgts")
-LevelResources = 20
-LevelKillGoal = 4
+LevelResources = 17
+LevelKillGoal = 5
 LevelSequel = ExtResource("2_ku2eo")
 CameraFocusPoint = NodePath("Parts")
 
@@ -54,9 +54,9 @@ scale = Vector2(1.6234868, 1.6051661)
 texture = ExtResource("3_ku2eo")
 
 [node name="BigBlur" type="Sprite2D" parent="." unique_id=1255317930]
-modulate = Color(1, 0.81, 0.81, 0.6039216)
+modulate = Color(0.34155175, 0.9999998, 0.7221605, 0.6039216)
 z_index = -49
-position = Vector2(1117.25, 871)
+position = Vector2(1098, 774)
 scale = Vector2(3.430625, 0.94125)
 texture = ExtResource("4_q0cpl")
 
@@ -116,10 +116,7 @@ position = Vector2(993, 549)
 position = Vector2(827, 495)
 
 [node name="Crate12" parent="." unique_id=1177750829 instance=ExtResource("7_sq5c8")]
-position = Vector2(937, 439)
-
-[node name="Crate13" parent="." unique_id=237373229 instance=ExtResource("7_sq5c8")]
-position = Vector2(882, 437)
+position = Vector2(965, 439)
 
 [node name="Crate14" parent="." unique_id=823930024 instance=ExtResource("7_sq5c8")]
 position = Vector2(1104, 549)
@@ -127,11 +124,8 @@ position = Vector2(1104, 549)
 [node name="Crate15" parent="." unique_id=892678420 instance=ExtResource("7_sq5c8")]
 position = Vector2(1049, 494)
 
-[node name="Crate16" parent="." unique_id=152518504 instance=ExtResource("7_sq5c8")]
-position = Vector2(993, 437)
-
 [node name="Crate17" parent="." unique_id=1831098637 instance=ExtResource("7_sq5c8")]
-position = Vector2(937, 384)
+position = Vector2(908, 437)
 
 [node name="Crate4" parent="." unique_id=2114756085 instance=ExtResource("7_sq5c8")]
 position = Vector2(1049, 548)
@@ -148,7 +142,7 @@ AnimTickSpeed = 999999.0
 Active = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=318357787]
-position = Vector2(1652, 735)
+position = Vector2(1642, 725)
 shape = SubResource("CircleShape2D_q0cpl")
 disabled = true
 
@@ -160,12 +154,6 @@ position = Vector2(777, 498)
 
 [node name="Ramp3" parent="." unique_id=1940653738 instance=ExtResource("10_ku2eo")]
 position = Vector2(832, 444)
-
-[node name="Ramp4" parent="." unique_id=2085672290 instance=ExtResource("10_ku2eo")]
-position = Vector2(889, 388)
-
-[node name="Ramp9" parent="." unique_id=1551325664 instance=ExtResource("10_ku2eo")]
-position = Vector2(914, 178)
 
 [node name="Ramp5" parent="." unique_id=1831331043 instance=ExtResource("10_ku2eo")]
 position = Vector2(1153, 556)
@@ -179,23 +167,18 @@ rotation = 1.5707964
 position = Vector2(1044, 445)
 rotation = 1.5707964
 
-[node name="Ramp8" parent="." unique_id=93170347 instance=ExtResource("10_ku2eo")]
-position = Vector2(987, 390)
-rotation = 1.5707964
-
-[node name="Ramp10" parent="." unique_id=452871386 instance=ExtResource("10_ku2eo")]
-position = Vector2(962, 178)
-rotation = 1.5707964
-
 [node name="Alien" parent="." unique_id=1821264082 instance=ExtResource("10_j611g")]
-position = Vector2(938, 312)
+position = Vector2(937, 365)
+
+[node name="Alien5" parent="." unique_id=1365729671 instance=ExtResource("10_j611g")]
+position = Vector2(940, 242)
 
 [node name="Wall" parent="." unique_id=269435656 instance=ExtResource("12_q0cpl")]
 position = Vector2(934, 508)
 rotation = 1.5707964
 
 [node name="Wall2" parent="." unique_id=577980855 instance=ExtResource("12_q0cpl")]
-position = Vector2(933, 480)
+position = Vector2(935, 479)
 rotation = 1.5707964
 
 [node name="Alien2" parent="." unique_id=1518717641 instance=ExtResource("10_j611g")]
@@ -224,18 +207,28 @@ position = Vector2(676, 97)
 rotation = 1.5707964
 
 [node name="Wall8" parent="." unique_id=1310627228 instance=ExtResource("12_q0cpl")]
-position = Vector2(938, 340)
+position = Vector2(938, 396)
 rotation = 1.5707964
 
-[node name="Wall11" parent="." unique_id=1557877178 instance=ExtResource("12_q0cpl")]
-position = Vector2(938, 214)
+[node name="Wall11" parent="." unique_id=1114206555 instance=ExtResource("12_q0cpl")]
+position = Vector2(938, 271)
 rotation = 1.5707964
 
 [node name="Wall9" parent="." unique_id=149132554 instance=ExtResource("8_qx30c")]
-position = Vector2(895, 277)
+position = Vector2(896, 334)
 
 [node name="Wall10" parent="." unique_id=943143644 instance=ExtResource("8_qx30c")]
-position = Vector2(980, 277)
+position = Vector2(980, 333)
+
+[node name="Wall12" parent="." unique_id=433790513 instance=ExtResource("12_q0cpl")]
+position = Vector2(939, 146)
+rotation = 1.5707964
+
+[node name="Wall13" parent="." unique_id=235519639 instance=ExtResource("8_qx30c")]
+position = Vector2(897, 209)
+
+[node name="Wall14" parent="." unique_id=619798996 instance=ExtResource("8_qx30c")]
+position = Vector2(981, 208)
 
 [connection signal="body_entered" from="Explosion" to="Explosion" method="_on_body_entered"]
 [connection signal="body_exited" from="Explosion" to="Explosion" method="_on_body_exited"]

@@ -32,6 +32,8 @@ class_name Projectile
 @export var CollisionLimit : int = 1
 
 @export var CapName : String = ""
+@export var CapDesc : String = ""
+
 @export var CapResourcePrice : int = 1
 @export var CapArt : Texture = null
 @export var CapColor : Color = Color.ANTIQUE_WHITE

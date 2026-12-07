@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://du800j1s4g4f3"]
+
+[ext_resource type="Script" uid="uid://bmhc37xd4627i" path="res://projectile_class.gd" id="1_o8mx1"]
+[ext_resource type="Texture2D" uid="uid://tcwgf3vbxnc2" path="res://game_images/capart_blackhole.png" id="2_o8mx1"]
+[ext_resource type="Script" uid="uid://hkbrp2xyemv6" path="res://explosion_class.gd" id="3_63ib3"]
+[ext_resource type="Texture2D" uid="uid://dnta77lgkvldn" path="res://game_images/explosion_sheet3.png" id="4_ebhnx"]
+[ext_resource type="Texture2D" uid="uid://64ww17vcy2n0" path="res://game_images/big_blur.png" id="5_63ib3"]
+[ext_resource type="Texture2D" uid="uid://diu86kyieu4uu" path="res://game_images/cap_purple.png" id="5_ebhnx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o361s"]
+radius = 199.16074
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mflbl"]
+custom_solver_bias = 1.0
+radius = 15.75
+
+[node name="CapBlackhole" type="RigidBody2D" unique_id=1949552945 node_paths=PackedStringArray("CollisionExplosion")]
+collision_layer = 4
+collision_mask = 3
+contact_monitor = true
+max_contacts_reported = 61
+script = ExtResource("1_o8mx1")
+GravityInfluence = 0.685
+Speed = 0.885
+Force = 5.48
+Damage = 0.695
+Lifetime = 15.54
+Spin = 11.265
+CollisionExplosion = NodePath("Explosion")
+CollisionLimit = 0
+CapName = "Wormhole Capsule"
+CapDesc = "Spawns a forceful wormhole."
+CapResourcePrice = 16
+CapArt = ExtResource("2_o8mx1")
+CapColor = Color(0.6166668, 0, 1, 1)
+
+[node name="Explosion" type="Area2D" parent="." unique_id=1341019732 node_paths=PackedStringArray("Anim", "BlackholeVisuals")]
+visible = false
+z_index = 14
+collision_layer = 4
+collision_mask = 2
+priority = 168
+script = ExtResource("3_63ib3")
+Duration = 9.288
+Force = -0.205
+Damage = 0.0
+Anim = NodePath("ExplosionSheet")
+AnimTickSpeed = 0.05
+BlackholeVisuals = [NodePath("BigBlur5"), NodePath("BigBlur4"), NodePath("BigBlur3"), NodePath("BigBlur"), NodePath("BigBlur2")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=1526595495]
+shape = SubResource("CircleShape2D_o361s")
+disabled = true
+
+[node name="ExplosionSheet" type="Sprite2D" parent="Explosion" unique_id=95304038]
+modulate = Color(0, 0, 0, 1)
+z_index = 17
+scale = Vector2(6.67, 6.67)
+texture = ExtResource("4_ebhnx")
+hframes = 6
+frame = 1
+region_rect = Rect2(50, 0, 0, 0)
+
+[node name="BigBlur" type="Sprite2D" parent="Explosion" unique_id=1444054260]
+modulate = Color(0.98505574, 0.3163353, 1, 1)
+z_index = -33
+position = Vector2(-3, -3)
+scale = Vector2(0.525, 0.525)
+texture = ExtResource("5_63ib3")
+
+[node name="BigBlur2" type="Sprite2D" parent="Explosion" unique_id=1481504325]
+modulate = Color(0.7090917, 0.00046244025, 0.7272713, 1)
+z_index = -33
+position = Vector2(-3, -3)
+scale = Vector2(0.525, 0.525)
+texture = ExtResource("5_63ib3")
+
+[node name="BigBlur3" type="Sprite2D" parent="Explosion" unique_id=1564255631]
+modulate = Color(0, 0, 0, 1)
+z_index = -19
+position = Vector2(-3, -3)
+scale = Vector2(0.525, 0.525)
+texture = ExtResource("5_63ib3")
+
+[node name="BigBlur4" type="Sprite2D" parent="Explosion" unique_id=40631670]
+modulate = Color(0, 0, 0, 1)
+z_index = -19
+position = Vector2(-3, -3)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_63ib3")
+
+[node name="BigBlur5" type="Sprite2D" parent="Explosion" unique_id=410181410]
+modulate = Color(0, 0, 0, 1)
+z_index = -19
+position = Vector2(-3, -3)
+rotation = 1.2566371
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("5_63ib3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517380716]
+shape = SubResource("CircleShape2D_mflbl")
+debug_color = Color(0.71704084, 0.4821759, 0, 0.41960785)
+
+[node name="VisualRoot" type="Node2D" parent="." unique_id=1122685903]
+z_index = 20
+
+[node name="CapPurple" type="Sprite2D" parent="VisualRoot" unique_id=1029990343]
+modulate = Color(0.9076511, 0.81054074, 1, 1)
+position = Vector2(0.09374952, -1.0000005)
+scale = Vector2(0.40288466, 0.375)
+texture = ExtResource("5_ebhnx")
+
+[node name="Timer" type="Timer" parent="." unique_id=431224332]
+wait_time = 0.897
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="body_entered" from="Explosion" to="Explosion" method="_on_body_entered"]
+[connection signal="body_exited" from="Explosion" to="Explosion" method="_on_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

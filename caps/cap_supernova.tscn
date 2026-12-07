@@ -31,6 +31,7 @@ Spin = 11.265
 CollisionExplosion = NodePath("Explosion")
 CollisionLimit = 0
 CapName = "Force Capsule"
+CapDesc = "Displaces and pushes cluttered objects"
 CapResourcePrice = 3
 CapArt = ExtResource("2_wg0j6")
 CapColor = Color(0.48271936, 0.43747842, 1, 1)

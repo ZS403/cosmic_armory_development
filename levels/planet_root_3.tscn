@@ -34,7 +34,7 @@ radius = 481.14966
 
 [node name="PlanetRoot" type="Node2D" unique_id=297576868 node_paths=PackedStringArray("CameraFocusPoint")]
 script = ExtResource("1_josev")
-LevelResources = 17
+LevelResources = 12
 LevelKillGoal = 6
 LevelSequel = ExtResource("2_wdrth")
 CameraFocusPoint = NodePath("Parts")
@@ -112,9 +112,6 @@ position = Vector2(847, 495)
 
 [node name="Crate9" parent="." unique_id=251433939 instance=ExtResource("7_nsoge")]
 position = Vector2(846, 442)
-
-[node name="Crate10" parent="." unique_id=1383299481 instance=ExtResource("7_nsoge")]
-position = Vector2(848, 389)
 
 [node name="Crate11" parent="." unique_id=1315318983 instance=ExtResource("7_nsoge")]
 position = Vector2(847, 334)
@@ -249,15 +246,52 @@ position = Vector2(719, 212)
 [node name="Crate4" parent="." unique_id=1521366630 instance=ExtResource("14_f1fxd")]
 position = Vector2(1092, 317)
 
+[node name="Crate5" parent="." unique_id=1802480946 instance=ExtResource("14_f1fxd")]
+position = Vector2(848, 390)
+
+[node name="Crate6" parent="." unique_id=1285974112 instance=ExtResource("14_f1fxd")]
+position = Vector2(1014, 434)
+
 [node name="Ramp" parent="." unique_id=548690000 instance=ExtResource("15_k4ueg")]
 position = Vector2(829, 145)
 
 [node name="Ramp3" parent="." unique_id=1925063685 instance=ExtResource("15_k4ueg")]
-position = Vector2(1020, 437)
+position = Vector2(1020, 384)
 
 [node name="Ramp2" parent="." unique_id=1258831375 instance=ExtResource("15_k4ueg")]
 position = Vector2(870, 146)
 rotation = 1.5707964
+
+[node name="Control" type="Control" parent="." unique_id=48066579]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1151.0
+offset_bottom = 649.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control" unique_id=1071482555]
+layout_mode = 0
+offset_left = 482.0
+offset_top = 172.0
+offset_right = 839.0
+offset_bottom = 291.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.99, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.74867725, 0.2440381, 1)
+theme_override_colors/font_shadow_color = Color(0.15641096, 0.049070284, 0, 1)
+theme_override_constants/shadow_outline_size = 17
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "Explosive  ->"
+fit_content = true
+scroll_active = false
+tab_size = 0
+vertical_alignment = 1
 
 [connection signal="body_entered" from="Explosion" to="Explosion" method="_on_body_entered"]
 [connection signal="body_exited" from="Explosion" to="Explosion" method="_on_body_exited"]

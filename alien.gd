@@ -10,7 +10,7 @@ func _on_body_entered(body: Node) -> void:
 	if body is GameRigidBody:
 		Speed += body.LastFrameVelocity.length()
 	
-	var ForceRatio = smoothstep(0, 1000, Speed)
+	var ForceRatio = smoothstep(0, 700, Speed)
 	#if Debug: print(ForceRatio)
 	
 	var Damage = ForceRatio * 5.0

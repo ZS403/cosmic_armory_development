@@ -13,11 +13,11 @@ static var This : GUIController = null
 @onready var projectile_container_2: CapsuleContainer = $HotbarPanel/HFlowContainer/ProjectileContainer2
 @onready var projectile_container_3: CapsuleContainer = $HotbarPanel/HFlowContainer/ProjectileContainer3
 @onready var projectile_container_4: CapsuleContainer = $HotbarPanel/HFlowContainer/ProjectileContainer4
-@onready var projectile_container_5: CapsuleContainer = $HotbarPanel/HFlowContainer/ProjectileContainer5
 
 @onready var deaths_label: RichTextLabel = $DeathsPanel/DeathsLabel
 @onready var resource_label: RichTextLabel = $HotbarPanel/ResourceLabel
 @onready var capsule_name: RichTextLabel = $HotbarPanel/CapsuleName
+@onready var capsule_desc: RichTextLabel = $HotbarPanel/CapsuleDesc
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -28,8 +28,7 @@ static var This : GUIController = null
 	projectile_container_1,
 	projectile_container_2,
 	projectile_container_3,
-	projectile_container_4,
-	projectile_container_5]
+	projectile_container_4]
 
 @export var SELECTED_CONTAINER : CapsuleContainer = null:
 	set(New):
@@ -40,6 +39,9 @@ static var This : GUIController = null
 			var Proj : Projectile = GameController.This.SELECTED_PROJECTILE.instantiate()
 			capsule_name.text = "[" + Proj.CapName.to_upper() + "]"
 			capsule_name.add_theme_color_override("default_color", Proj.CapColor)
+			
+			capsule_desc.text = Proj.CapDesc
+			capsule_desc.add_theme_color_override("default_color", Proj.CapColor)
 			
 			SELECTED_CONTAINER = New
 

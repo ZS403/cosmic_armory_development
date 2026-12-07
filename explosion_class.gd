@@ -13,6 +13,8 @@ class_name Explosion
 @export var Anim : Sprite2D = null
 @export var AnimTickSpeed : float = 0.1
 
+@export var BlackholeVisuals : Array[Sprite2D] = []
+
 var BEATEN_LEVELS : Array[PackedScene] = []
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
@@ -33,6 +35,7 @@ var FrameTime = 0.0
 
 func _start_explosion():
 	if Anim:
+		self.visible = true
 		Anim.visible = true
 		Active = true
 		Anim.rotation = randf() * 360.0
@@ -41,6 +44,16 @@ func _process(DT : float):
 	if not Active: return
 	CollisionShape.disabled = false
 	Active_TimeElapsed += DT
+	
+	if BlackholeVisuals.size() > 0:
+		var Counter = 0
+		for SineThing : Sprite2D in BlackholeVisuals:
+			SineThing.skew = sin((Time.get_unix_time_from_system() + (Counter * 0.4)) * 2.0) * 20.0
+			SineThing.rotate(DT)
+			
+			Counter += 1
+			SineThing.self_modulate.v -= DT * 0.2
+			SineThing.self_modulate.a -= DT * 0.12
 	
 	FrameTime += DT
 	if FrameTime > AnimTickSpeed:

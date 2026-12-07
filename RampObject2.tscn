@@ -9,7 +9,6 @@
 friction = 0.8
 rough = true
 bounce = 0.33
-absorbent = true
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_g4wse"]
 custom_solver_bias = 1.0

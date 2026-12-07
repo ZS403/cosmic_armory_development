@@ -30,14 +30,18 @@ size = Vector2(394.86316, 289.23633)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_65c7v"]
 size = Vector2(929.3482, 293.66705)
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_xfxm7"]
+rough = true
+bounce = 0.16
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_eqtrn"]
 custom_solver_bias = 0.305
 radius = 481.14966
 
 [node name="PlanetRoot" type="Node2D" unique_id=297576868 node_paths=PackedStringArray("CameraFocusPoint")]
 script = ExtResource("1_7h7sg")
-LevelResources = 20
-LevelKillGoal = 8
+LevelResources = 23
+LevelKillGoal = 7
 CameraFocusPoint = NodePath("Parts")
 
 [node name="Parts" type="Node2D" parent="." unique_id=1460089546]
@@ -176,6 +180,7 @@ position = Vector2(554, 392)
 
 [node name="Crate28" parent="." unique_id=508039427 instance=ExtResource("7_5rkmu")]
 position = Vector2(555, 339)
+physics_material_override = SubResource("PhysicsMaterial_xfxm7")
 
 [node name="Wall10" parent="." unique_id=1863648638 instance=ExtResource("8_ymk1q")]
 position = Vector2(670, 387)
@@ -203,19 +208,22 @@ rotation = 1.5707964
 position = Vector2(702, 420)
 
 [node name="Alien5" parent="." unique_id=1383721055 instance=ExtResource("10_4nmg1")]
-position = Vector2(923, 511)
+position = Vector2(925, 510)
 
 [node name="Alien9" parent="." unique_id=396744007 instance=ExtResource("10_4nmg1")]
-position = Vector2(1045, 567)
+position = Vector2(1046, 568)
 
 [node name="Alien6" parent="." unique_id=659612114 instance=ExtResource("10_4nmg1")]
-position = Vector2(923, 362)
+position = Vector2(923, 363)
 
 [node name="Alien8" parent="." unique_id=1880000867 instance=ExtResource("10_4nmg1")]
-position = Vector2(926, 214)
+position = Vector2(926, 213)
 
 [node name="Alien7" parent="." unique_id=687719433 instance=ExtResource("10_4nmg1")]
-position = Vector2(1094, 183)
+position = Vector2(1094, 182)
+
+[node name="Alien11" parent="." unique_id=63097198 instance=ExtResource("10_4nmg1")]
+position = Vector2(593, 567)
 
 [node name="Explosion" type="Area2D" parent="." unique_id=1469346911]
 z_index = 12

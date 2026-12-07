@@ -32,7 +32,7 @@ radius = 481.14966
 
 [node name="PlanetRoot" type="Node2D" unique_id=297576868 node_paths=PackedStringArray("CameraFocusPoint")]
 script = ExtResource("1_86igv")
-LevelResources = 18
+LevelResources = 15
 LevelKillGoal = 5
 LevelSequel = ExtResource("2_v4foe")
 CameraFocusPoint = NodePath("Parts")
@@ -128,6 +128,9 @@ position = Vector2(1011, 547)
 [node name="Crate7" parent="." unique_id=486583610 instance=ExtResource("7_rqt3w")]
 position = Vector2(1039, 492)
 
+[node name="Crate11" parent="." unique_id=1131045839 instance=ExtResource("7_rqt3w")]
+position = Vector2(436, 603)
+
 [node name="Crate6" parent="." unique_id=1300322256 instance=ExtResource("7_rqt3w")]
 position = Vector2(879, 285)
 
@@ -149,7 +152,7 @@ rotation = 1.5707964
 position = Vector2(881, 413)
 
 [node name="Alien2" parent="." unique_id=1650565287 instance=ExtResource("10_kq15g")]
-position = Vector2(717, 559)
+position = Vector2(437, 561)
 
 [node name="Alien3" parent="." unique_id=13784924 instance=ExtResource("10_kq15g")]
 position = Vector2(881, 242)
@@ -171,15 +174,15 @@ mouse_filter = 2
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Control" unique_id=474465065]
 layout_mode = 0
-offset_left = 75.0
-offset_top = 85.0
-offset_right = 719.0
-offset_bottom = 204.0
+offset_left = 462.0
+offset_top = 84.0
+offset_right = 1106.0
+offset_bottom = 203.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.99394184, 0.38081703, 1.92523e-07, 1)
 theme_override_colors/font_outline_color = Color(1, 0.74867725, 0.2440381, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_outline_size = 13
+theme_override_colors/font_shadow_color = Color(0.15641096, 0.049070284, 0, 1)
+theme_override_constants/shadow_outline_size = 17
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
 theme_override_constants/outline_size = 4

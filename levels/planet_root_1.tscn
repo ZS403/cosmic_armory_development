@@ -33,7 +33,7 @@ size = Vector2(929.3482, 293.66705)
 
 [node name="PlanetRoot" type="Node2D" unique_id=297576868 node_paths=PackedStringArray("CameraFocusPoint")]
 script = ExtResource("1_olmjc")
-LevelResources = 30
+LevelResources = 14
 LevelKillGoal = 3
 LevelSequel = ExtResource("2_q2bpi")
 CameraFocusPoint = NodePath("Parts")

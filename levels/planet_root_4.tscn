@@ -32,12 +32,12 @@ size = Vector2(394.86316, 289.23633)
 size = Vector2(929.3482, 293.66705)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cvbph"]
-custom_solver_bias = 0.305
+custom_solver_bias = 1.0
 radius = 481.14966
 
 [node name="PlanetRoot" type="Node2D" unique_id=297576868 node_paths=PackedStringArray("CameraFocusPoint")]
 script = ExtResource("1_kn3fe")
-LevelResources = 19
+LevelResources = 18
 LevelKillGoal = 12
 LevelSequel = ExtResource("2_j7oce")
 CameraFocusPoint = NodePath("Parts")
@@ -60,9 +60,9 @@ scale = Vector2(1.6234868, 1.6051661)
 texture = ExtResource("3_j7oce")
 
 [node name="BigBlur" type="Sprite2D" parent="." unique_id=1255317930]
-modulate = Color(1, 0.81, 0.81, 0.6039216)
+modulate = Color(0.83654076, 0.9269501, 7.70092e-07, 0.6039216)
 z_index = -49
-position = Vector2(1117.25, 871)
+position = Vector2(1169, 739)
 scale = Vector2(3.430625, 0.94125)
 texture = ExtResource("4_cvbph")
 
@@ -148,7 +148,7 @@ position = Vector2(875, 278)
 position = Vector2(560, 303)
 
 [node name="Crate8" parent="." unique_id=980021896 instance=ExtResource("7_45ets")]
-position = Vector2(637, 382)
+position = Vector2(639, 436)
 
 [node name="Wall7" parent="." unique_id=2055585180 instance=ExtResource("8_r1w7b")]
 position = Vector2(530, 533)
@@ -243,19 +243,17 @@ input_pickable = false
 script = ExtResource("12_j7oce")
 Duration = 99999999.0
 Damage = 999.0
+FromPlayer = true
 AnimTickSpeed = 999999.0
 Active = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=1314378607]
-position = Vector2(1634, 673)
+position = Vector2(1595, 373)
 shape = SubResource("CircleShape2D_cvbph")
 disabled = true
 
 [node name="Crate1" parent="." unique_id=2017218114 instance=ExtResource("13_yhlju")]
 position = Vector2(718, 322)
-
-[node name="Crate3" parent="." unique_id=619515071 instance=ExtResource("13_yhlju")]
-position = Vector2(637, 436)
 
 [node name="Crate2" parent="." unique_id=696636084 instance=ExtResource("13_yhlju")]
 position = Vector2(1037, 263)

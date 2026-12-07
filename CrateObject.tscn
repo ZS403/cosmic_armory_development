@@ -7,7 +7,6 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uyjr5"]
 rough = true
 bounce = 0.16
-absorbent = true
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0pku2"]
 size = Vector2(50, 50)
