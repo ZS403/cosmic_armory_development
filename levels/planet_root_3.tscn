@@ -105,22 +105,22 @@ scale = Vector2(1.3968009, 1)
 texture = ExtResource("6_k4ueg")
 
 [node name="Crate7" parent="." unique_id=429086308 instance=ExtResource("7_nsoge")]
-position = Vector2(847, 549)
+position = Vector2(847, 551)
 
 [node name="Crate8" parent="." unique_id=1402410399 instance=ExtResource("7_nsoge")]
-position = Vector2(847, 495)
+position = Vector2(847, 498)
 
 [node name="Crate9" parent="." unique_id=251433939 instance=ExtResource("7_nsoge")]
-position = Vector2(846, 442)
+position = Vector2(847, 446)
 
 [node name="Crate11" parent="." unique_id=1315318983 instance=ExtResource("7_nsoge")]
-position = Vector2(847, 334)
+position = Vector2(847, 340)
 
 [node name="Crate13" parent="." unique_id=439756082 instance=ExtResource("7_nsoge")]
-position = Vector2(848, 278)
+position = Vector2(848, 286)
 
 [node name="Crate15" parent="." unique_id=729855119 instance=ExtResource("7_nsoge")]
-position = Vector2(845, 225)
+position = Vector2(848, 233)
 
 [node name="Wall2" parent="." unique_id=531411585 instance=ExtResource("8_lh1fw")]
 position = Vector2(1056, 528)
@@ -247,7 +247,7 @@ position = Vector2(719, 212)
 position = Vector2(1092, 317)
 
 [node name="Crate5" parent="." unique_id=1802480946 instance=ExtResource("14_f1fxd")]
-position = Vector2(848, 390)
+position = Vector2(848, 393)
 
 [node name="Crate6" parent="." unique_id=1285974112 instance=ExtResource("14_f1fxd")]
 position = Vector2(1014, 434)
@@ -265,8 +265,9 @@ rotation = 1.5707964
 [node name="Control" type="Control" parent="." unique_id=48066579]
 layout_mode = 3
 anchors_preset = 0
+offset_top = 3.0
 offset_right = 1151.0
-offset_bottom = 649.0
+offset_bottom = 652.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2

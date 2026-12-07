@@ -221,7 +221,7 @@ position = Vector2(870, 370)
 position = Vector2(1199, 364)
 
 [node name="Crate8" parent="." unique_id=398042301 instance=ExtResource("8_pba3r")]
-position = Vector2(1116, 333)
+position = Vector2(1117, 337)
 
 [node name="Crate9" parent="." unique_id=424553186 instance=ExtResource("8_pba3r")]
 position = Vector2(940, 335)
@@ -268,7 +268,7 @@ position = Vector2(955, 294)
 Debug = true
 
 [node name="Alien6" parent="." unique_id=872350857 instance=ExtResource("9_adnc7")]
-position = Vector2(1106, 290)
+position = Vector2(1116, 296)
 Debug = true
 
 [node name="Alien2" parent="." unique_id=1337682077 instance=ExtResource("9_adnc7")]
@@ -341,10 +341,10 @@ position = Vector2(461, 619)
 position = Vector2(463, 341)
 
 [node name="Crate16" parent="." unique_id=1156241467 instance=ExtResource("14_pba3r")]
-position = Vector2(464, 478)
+position = Vector2(463, 482)
 
 [node name="Crate17" parent="." unique_id=170170075 instance=ExtResource("14_pba3r")]
-position = Vector2(463, 424)
+position = Vector2(463, 429)
 
 [node name="Wall38" parent="." unique_id=1769693767 instance=ExtResource("16_bnpop")]
 position = Vector2(421, 451)

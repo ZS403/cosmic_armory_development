@@ -132,7 +132,7 @@ position = Vector2(1039, 492)
 position = Vector2(436, 603)
 
 [node name="Crate6" parent="." unique_id=1300322256 instance=ExtResource("7_rqt3w")]
-position = Vector2(879, 285)
+position = Vector2(880, 288)
 
 [node name="Wall4" parent="." unique_id=1213378074 instance=ExtResource("8_gkpt1")]
 position = Vector2(850, 380)
@@ -155,7 +155,7 @@ position = Vector2(881, 413)
 position = Vector2(437, 561)
 
 [node name="Alien3" parent="." unique_id=13784924 instance=ExtResource("10_kq15g")]
-position = Vector2(881, 242)
+position = Vector2(882, 247)
 
 [node name="Alien4" parent="." unique_id=663603493 instance=ExtResource("10_kq15g")]
 position = Vector2(714, 301)
